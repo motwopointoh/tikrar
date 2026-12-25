@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Tikrar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Phone-first single column. Lapis and gold from manuscript illumination; the one loud element is the bead ring that counts repetitions. */
 :root{
@@ -23,8 +23,8 @@
   --gold:#A67C1E; --gold-soft:#F5EACB; --cell:#ECE4D2; --known:#9FB1E8;
   --g1:#F0DC9C; --g2:#CFA748; --g3:#A67C1E; --on-gold:#2B1F06; --glow:rgba(166,124,30,.13); --lat:rgba(166,124,30,.05); --pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M18 18h28v28h-28zM32 12l20 20-20 20-20-20zM-14 -14h28v28h-28zM0 -20l20 20-20 20-20-20zM50 -14h28v28h-28zM64 -20l20 20-20 20-20-20zM-14 50h28v28h-28zM0 44l20 20-20 20-20-20zM50 50h28v28h-28zM64 44l20 20-20 20-20-20zM32 12V0M32 52v12M12 32H0M52 32h12M18 18L8 8M46 18l10-10M18 46L8 56M46 46l10 10%22 fill=%22none%22 stroke=%22%239A7016%22 stroke-opacity=%22.2%22 stroke-width=%221%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%223%22 fill=%22%239A7016%22 fill-opacity=%22.2%22/%3E%3C/svg%3E"); --shade:rgba(96,70,14,.09);
   --good:#1E7F5C; --warn:#B4610F; --bad:#B3303A;
-  --display:"Reem Kufi","Hanken Grotesk",system-ui,sans-serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Cormorant Garamond","Iowan Old Style","Palatino",Georgia,serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --arabic:"Amiri","Traditional Arabic",serif;
   color-scheme:light;
 }
@@ -49,7 +49,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;line-height:1.2}
-h2{font-size:19px} h3{font-size:16px;font-family:var(--body);font-weight:700}
+h2{font-size:22px} h3{font-size:16px;font-family:var(--body);font-weight:700}
 a{color:var(--accent)}
 button,select,input,textarea{font:inherit;color:inherit}
 button,a,select,label{touch-action:manipulation}
@@ -82,11 +82,11 @@ main{padding:8px 0 calc(96px + env(safe-area-inset-bottom))}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
 .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
 .pill.ok{color:var(--good);border-color:var(--good)} .pill.due{color:var(--warn);border-color:var(--warn)} .pill.info{color:var(--accent);border-color:var(--accent)}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block;text-align:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 13px;font-weight:600;font-size:14.5px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block;text-align:center}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.big,.btn.tall{padding:15px 18px;font-size:17px;border-radius:14px}
+.btn.big,.btn.tall{padding:11px 16px;font-size:15.5px;border-radius:12px}
 .btn.tall{display:block;width:100%}
-.btn.count{display:block;width:100%;padding:20px;font-size:19px;border-radius:18px}
+.btn.count{display:block;width:100%;padding:13px;font-size:16.5px;border-radius:14px}
 .btn.ghost{border-color:transparent;color:var(--muted)}
 .btn.danger{color:var(--bad)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -372,7 +372,7 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .rmsg select{flex:none;width:64px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 6px;font-size:14px;font-weight:600;color:var(--ink)}
 .rmsg #r-now{color:var(--ink);font-weight:600}
 .rbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:8px 12px 12px}
-.rbar .btn.pri{padding:14px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .btn.pri{padding:11px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dash{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:16px}
 .dtop{display:flex;align-items:center;gap:16px}
 .dtop svg{flex:none}
@@ -444,7 +444,7 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 .jr .jw{fill:#FFF8E2;stroke:#C9A04A;stroke-width:1.6}.jpal.done .jw{fill:url(#jgold)}
 .jr .jgate{fill:#7A5A1A}
 .jend1{font-family:var(--display);font-size:19px;font-weight:700;fill:#3A2A08}.jend2{font-size:13px;fill:#5A4514}
-@media (prefers-reduced-motion:no-preference){.jstar.tw{animation:jtw 3.2s ease-in-out var(--w) infinite}.jhalo{animation:jha 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@media (prefers-reduced-motion:no-preference){.jhalo{animation:jha 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
 @keyframes jtw{50%{opacity:.15}}@keyframes jha{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.25);opacity:0}}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
 .dhead+.meter{margin:0 0 12px}
@@ -495,13 +495,10 @@ h1,h2,h3,.dwhere h2,.dk b,.pdc b,.tt b,.btn{text-wrap:balance}
 .rng:focus{outline:none}.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}
 .lede{text-wrap:balance}.lede b{white-space:nowrap}
 .rngl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-6px}
-/* a few fixed glints, each on something gold. They do not move */
-.btn.pri,.dash,.title{position:relative}
-.btn.pri::after,.dash::after,.title::before{content:"";position:absolute;width:44px;height:44px;pointer-events:none;background:radial-gradient(circle,#fff 0 5%,rgba(255,255,255,.75) 9%,color-mix(in srgb,var(--g1) 55%,transparent) 20%,transparent 42%),linear-gradient(90deg,transparent,var(--g1) 30%,#fff 50%,var(--g1) 70%,transparent) center/100% 1.5px no-repeat,linear-gradient(transparent,var(--g1) 30%,#fff 50%,var(--g1) 70%,transparent) center/1.5px 100% no-repeat;opacity:.8}
-.btn.pri::after{top:-17px;left:14%}
-.dash::after{top:-17px;left:74%}
-.title::before{left:24px;bottom:-15px;width:36px;height:36px}
 
+
+
+html{font-feature-settings:"lnum"}.title{font-size:38px}.brand h1{font-size:21px}.dstats b,.td b,.tile .v{font-size:29px}.calh b,.pdc b{font-size:22px}.jn{font-size:15px}.jend1{font-size:23px}
 </style>
 </head>
 <body>
@@ -853,7 +850,7 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
       st+='<g class="jst'+(done?" done":now?" now":"")+'">'+(now?'<circle cx="'+p[0]+'" cy="'+(p[1]-4)+'" r="34" class="jhalo"/>':"")+'<ellipse cx="'+p[0]+'" cy="'+(p[1]+22*sc)+'" rx="'+26*sc+'" ry="'+7*sc+'" class="jsh"/><g transform="translate('+p[0]+" "+p[1]+") scale("+sc+')"><path d="M-21 22V-3C-21 -17 -8 -20 0 -31C8 -20 21 -17 21 -3V22Z" class="jarch"/><path d="M-14 22V-1C-14 -11 -6 -14 0 -21C6 -14 14 -11 14 -1V22Z" class="jdoor"/>'+(big?'<path d="M0 -31v-9M-3 -42a4 4 0 1 0 5 -4a3 3 0 1 1 -5 4" class="jfin"/>':"")+'<text y="12" text-anchor="middle" class="jn">'+(j+1)+"</text></g>"+
         '<rect x="'+px+'" y="'+(p[1]-39)+'" width="'+pw+'" height="78" rx="12" class="jpl"/><g transform="translate('+(px+pw-22)+" "+(p[1]-39)+')" class="jmed"><circle r="16"/><g>'+(JUZ_I[j].charAt(0)==="<"?JUZ_I[j]:'<path d="'+JUZ_I[j]+'"/>')+'</g></g><text x="'+(px+12)+'" y="'+(p[1]-18)+'" class="jt1">Juz '+(j+1)+(now?", you are here":"")+'</text><text x="'+(px+12)+'" y="'+(p[1]-1)+'" class="jt0">'+JUZ_T[j]+'</text><text x="'+(px+12)+'" y="'+(p[1]+15)+'" class="jt2">'+esc(a0===a1?SN[a0]:SN[a0]+" to "+SN[a1])+'</text><text x="'+(px+12)+'" y="'+(p[1]+31)+'" class="jt3">'+(done?"Complete":jd[j]?(pc?pc+"% held, done ":"Done ")+fDY(jd[j]):pc+"% held")+"</text></g>"}
     const py=YE+20,pal='<g transform="translate(180 '+py+')" class="jpal'+(cur>=n?" done":"")+'"><circle r="150" cy="40" class="jsun"/><path d="M-120 150V70h240v80zM-120 70l12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10" class="jw"/><path d="M-52 70V40C-52 4 -22 0 0 -34C22 0 52 4 52 40V70Z" class="jw"/><path d="M-108 70V44c0 -16 12 -18 20 -30c8 12 20 14 20 30v26zM68 70V44c0 -16 12 -18 20 -30c8 12 20 14 20 30v26z" class="jw"/><path d="M-146 150V10l8 -22 8 22v140zM130 150V10l8 -22 8 22v140z" class="jw"/><path d="M0 -34v-16M-88 14v-10M88 14v-10M-138 -12v-10M138 -12v-10" class="jfin"/><path d="M-5 -54a7 7 0 1 0 9 -7a5.500 5.500 0 1 1 -9 7" class="jfin"/><path d="M-20 150V112C-20 96 -8 94 0 82C8 94 20 96 20 112V150Z" class="jgate"/><text y="182" text-anchor="middle" class="jend1">The whole Quran</text><text y="202" text-anchor="middle" class="jend2">'+(sim.end?fDY(sim.end):cur>=n?"Complete":"")+"</text></g>";
-    h+='<h2 class="jh">Your journey</h2><p class="sub" style="margin-bottom:10px">From night to sunrise through the thirty juz, in the order of your plan. Scroll and the light travels the road with you.</p><div class="jr"><svg id="jsvg" viewBox="0 0 360 '+H+'" role="img" aria-label="Journey through the thirty juz. '+cur+' complete."><defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070A22"/><stop offset=".3" stop-color="#172466"/><stop offset=".52" stop-color="#4B3C8A"/><stop offset=".68" stop-color="#B8688A"/><stop offset=".8" stop-color="#EDA868"/><stop offset=".92" stop-color="#F8DD9C"/><stop offset="1" stop-color="#FFF4D2"/></linearGradient><linearGradient id="jgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E7AE"/><stop offset=".5" stop-color="#D9B04E"/><stop offset="1" stop-color="#A67C1E"/></linearGradient><radialGradient id="jorbg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFF1B8" stop-opacity=".95"/><stop offset="1" stop-color="#F2C860" stop-opacity="0"/></radialGradient><radialGradient id="jsung"><stop offset="0" stop-color="#FFFDF0" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><rect width="360" height="'+H+'" fill="url(#jsky)"/>'+sky+'<path d="M300 44a26 26 0 1 0 22 40a20 20 0 1 1 -22 -40" class="jmoon"/><text x="180" y="56" text-anchor="middle" class="jbeg">The journey begins</text>'+land+'<path d="'+road+'" class="jr0" transform="translate(0 8)"/><path d="'+road+'" class="jr2" id="jroad"/>'+(dn?'<path d="'+dn+'" class="jr3"/>':"")+'<path d="'+road+'" class="jr4"/>'+pal+st+'<circle id="jorb" r="26" fill="url(#jorbg)" cx="180" cy="96"/></svg></div>';JR={H:H,S:SG};setTimeout(jOrb,0)}
+    h+='<h2 class="jh">Your journey</h2><p class="sub" style="margin-bottom:10px">From night to sunrise through the thirty juz, in the order of your plan.</p><div class="jr"><svg id="jsvg" viewBox="0 0 360 '+H+'" role="img" aria-label="Journey through the thirty juz. '+cur+' complete."><defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070A22"/><stop offset=".3" stop-color="#172466"/><stop offset=".52" stop-color="#4B3C8A"/><stop offset=".68" stop-color="#B8688A"/><stop offset=".8" stop-color="#EDA868"/><stop offset=".92" stop-color="#F8DD9C"/><stop offset="1" stop-color="#FFF4D2"/></linearGradient><linearGradient id="jgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E7AE"/><stop offset=".5" stop-color="#D9B04E"/><stop offset="1" stop-color="#A67C1E"/></linearGradient><radialGradient id="jorbg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFF1B8" stop-opacity=".95"/><stop offset="1" stop-color="#F2C860" stop-opacity="0"/></radialGradient><radialGradient id="jsung"><stop offset="0" stop-color="#FFFDF0" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><rect width="360" height="'+H+'" fill="url(#jsky)"/>'+sky+'<path d="M300 44a26 26 0 1 0 22 40a20 20 0 1 1 -22 -40" class="jmoon"/><text x="180" y="56" text-anchor="middle" class="jbeg">The journey begins</text>'+land+'<path d="'+road+'" class="jr0" transform="translate(0 8)"/><path d="'+road+'" class="jr2" id="jroad"/>'+(dn?'<path d="'+dn+'" class="jr3"/>':"")+'<path d="'+road+'" class="jr4"/>'+pal+st+'</svg></div>'}
   return h}
 function cellHTML(p,t,pgf,mini){let k=0,f=0,s2=0,w=0;const n=pgEnd[p]-pgStart[p]+1;for(let i=pgStart[p];i<=pgEnd[p];i++){const v=C.st[i];if(v===1)k++;else if(v===2){if(diffD(t,C.dt[i])<=30)f++;else s2++}else if(v===3)w++}
   const c=k+f+s2,col=!c?"":f>=s2&&f>=k?"var(--gold)":s2>=k?"var(--accent)":"var(--known)",pc=Math.round(c/n*100);
@@ -962,14 +959,6 @@ function vSettings(){const st=S.settings,sec=ui.sec;let kv=0,kp=0;S.known.forEac
   if(sec==="demo")h+='<div class="gbody"><p class="sub">Loads a pretend month so you can see the charts filled in. Your own record is untouched.</p><button class="btn" data-act="demo">'+(DEMO?"Back to my own data":"Show sample data")+"</button></div>";
   h+="</div></div>";
   return h}
-/* the light on the journey road follows the middle of the screen */
-let JR=null;
-function jOrb(){const sv=$("jsvg"),o=$("jorb");if(!sv||!o||!JR)return;if(reduced()){o.style.display="none";return}const b=sv.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
-  const Sg=JR.S,ty=clamp(clamp((innerHeight*.5-b.top)/b.height,0,1)*JR.H,96,Sg[Sg.length-1][7]);let k=0;while(k<Sg.length-1&&Sg[k][7]<ty)k++;
-  const q=Sg[k],bz=(a,b2,c2,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b2+3*u*t*t*c2+t*t*t*d};let lo=0,hi=1;
-  for(let n=0;n<22;n++){const m=(lo+hi)/2;if(bz(q[1],q[3],q[5],q[7],m)<ty)lo=m;else hi=m}
-  o.setAttribute("cx",bz(q[0],q[2],q[4],q[6],lo).toFixed(1));o.setAttribute("cy",bz(q[1],q[3],q[5],q[7],lo).toFixed(1))}
-addEventListener("scroll",()=>{if(!jOrb.r)jOrb.r=requestAnimationFrame(()=>{jOrb.r=0;jOrb()})},{passive:true});
 /* ---------- render and actions ---------- */
 let RENDERING=false;
 function render(){if(RENDERING)return;RENDERING=true;try{render2()}finally{RENDERING=false}}
