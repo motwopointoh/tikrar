@@ -376,7 +376,7 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(--ink)}
 .dwhere{display:flex;flex-direction:column;min-width:0}
 .dwhere h2{font-size:24px;line-height:1.15}
-.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:14px}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;border-top:1px solid var(--line);padding-top:14px}
 .dstats div{display:flex;flex-direction:column}
 .dstats b{font-family:var(--display);font-size:24px;line-height:1.1}
 .dstats span{font-size:13px;color:var(--muted)}
@@ -396,6 +396,36 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 .jz30 i{display:flex;align-items:flex-end;background:var(--cell);border-radius:3px;overflow:hidden}
 .jz30 u{display:block;width:100%;background:var(--gold)}
 .title.today{margin-top:34px;scroll-margin-top:12px}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 12px 12px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calh b{font-family:var(--display);font-size:18px}.calh .btn{padding:6px 14px;font-size:18px;line-height:1.2}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calg span{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding-bottom:4px}
+.cd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:46px;border:0;background:none;border-radius:12px;color:var(--ink);font:inherit;cursor:pointer;padding:0}
+.cd b{font-weight:600;font-size:15px;line-height:1}.cd i{display:block;width:7px;height:7px}
+.cd.rest b{color:var(--muted);font-weight:400}.cd.past b{color:var(--muted)}
+.cd.now{box-shadow:inset 0 0 0 2px var(--accent)}.cd.sel{background:var(--accent-soft)}
+.cn{border-radius:50%;background:var(--accent)}.cd.past .cn{background:var(--gold)}
+.cr{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.cs{background:var(--gold);transform:rotate(45deg);border-radius:1.5px}
+.call{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding:10px 4px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.call span{display:flex;align-items:center;gap:6px}.call i{display:block;width:7px;height:7px}
+.pdc{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.pdc b{font-family:var(--display);font-size:19px;line-height:1.25}.pdc .sub{line-height:1.6;margin-top:4px}
+.jh{margin:30px 0 4px}
+.jr svg{display:block;width:100%;height:auto}
+.jr path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.jr0{stroke:#0B1230;stroke-opacity:.1;stroke-width:44}
+.jr1{stroke:var(--line);stroke-width:44}.jr2{stroke:var(--cell);stroke-width:44}
+.jr3{stroke:var(--gold-soft);stroke-width:44}
+.jr4{stroke:var(--surface);stroke-width:2.5;stroke-dasharray:9 11;stroke-linecap:butt}
+.jsh{fill:#0B1230;fill-opacity:.14}.jsd{fill:var(--line)}.jtp{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.jn{font-family:var(--display);font-size:13px;font-weight:700;fill:var(--muted)}
+.jst.done .jsd{fill:var(--gold)}.jst.done .jtp{fill:var(--gold-soft);stroke:var(--gold)}.jst.done .jn{fill:var(--ink)}
+.jst.now .jsd{fill:var(--accent)}.jst.now .jtp{fill:var(--accent);stroke:var(--accent)}.jst.now .jn{fill:var(--on-accent)}
+.jr .jpin{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.jt1{font-size:14.5px;font-weight:700;fill:var(--ink)}.jt2{font-size:12.5px;fill:var(--muted)}.jt3{font-size:12.5px;fill:var(--muted)}
+.jst.done .jt3{fill:var(--good)}.jst.now .jt1{fill:var(--accent)}
+.jr .jstar{fill:var(--gold);stroke:none}.jst.end .jtp{stroke:var(--gold)}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
 .dhead+.meter{margin:0 0 12px}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -670,10 +700,10 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   const J={};items.forEach(x=>{J[x[0]]=just(x[0])});ui.prevDone={};items.forEach(x=>{ui.prevDone[x[0]]=x[1]});
   const sim=simulate(),head='<h1 class="title today">Today</h1><p class="lede">'+new Intl.DateTimeFormat("en-AU",{weekday:"long",day:"numeric",month:"long"}).format(pd(t))+"</p>";
   const goBtn=first&&!(rest&&ui.restWork!==t)?'<button class="btn pri count" data-act="jump" data-id="'+first[0]+'">'+(first[0]==="new"?(S.cur.length?"Continue "+esc(rl(S.cur[0].a,S.cur[0].b)):"Start today\'s memorisation"):first[0]==="yest"?"Recite yesterday\'s batches":first[0]==="conn"?"Recite your Connection":"Do older revision")+"</button>":"";
-  const ms=milestones(sim);let h="";
+  const ms=milestones(sim);let h="",wkv=0;for(let i=0;i<N;i++)if(C.st[i]===2&&C.dt[i]&&diffD(t,C.dt[i])<7&&C.dt[i]<=t)wkv++;
   if(!S.settings.setup)h+='<div class="banner"><span><b>Not set up yet.</b> Tell it what you already know and where you are starting.</span><a class="btn" href="#settings">Open settings</a></div>';
   /* dashboard */
-  h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+nf(s.cov)+'</b><span>verses held</span></div><div><b class="num">'+(lg.reps||0)+"</b><span>repetitions today</span></div></div>"+goBtn+"</section>";
+  h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+nf(Math.floor(s.pe+1e-6))+'</b><span>of 604 pages memorised</span></div><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+(rest&&ui.restWork!==t?"Rest day":nd+" of 4")+'</b><span>'+(rest&&ui.restWork!==t?"nothing due":"done today")+'</span></div><div><b class="num">'+nf(wkv)+"</b><span>verses memorised this week</span></div></div>"+goBtn+"</section>";
   /* the last seven days, the next milestone and the finish date, and all thirty juz */
   {let wk="",on=0,mx=1;const ds=[];for(let k=6;k>=0;k--){const d=addD(t,-k),x=LOG[d],a=active(x)?1+(x.reps||0):0;ds.push([d,a]);mx=Math.max(mx,a);if(a)on++}
     ds.forEach(x=>{wk+='<div class="wd'+(x[0]===t?" now":"")+(isRest(x[0])?" off":"")+'"><span><i style="height:'+(x[1]?Math.max(18,Math.round(100*x[1]/mx)):0)+'%"></i></span>'+"SMTWTFS"[pd(x[0]).getDay()]+"</div>"});
@@ -714,24 +744,39 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   return h}
 /* the plan as a thread of beads: one bead a day for two weeks, then a star at each milestone */
 const AMT_S={0:"One verse",0.25:"Quarter page",0.5:"Half page",1:"One page",2:"Two pages"};
-function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=revPool().length,s=stats(),amt=S.settings.amount,wd=workDay(t),an=ui.viewAnim;
-  const all=S.batches.map(b=>({d:b.d})).concat(S.cur.map(()=>({d:wd})),sim.ch);
-  const part=(o,d)=>new Intl.DateTimeFormat("en-AU",o).format(pd(d)),star='<i class="star"></i>';
+function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=revPool().length,s=stats(),amt=S.settings.amount,wd=workDay(t);
+  const part=(o,d)=>new Intl.DateTimeFormat("en-AU",o).format(pd(d)),rowBy={};sim.rows.forEach((r,i)=>{rowBy[r.d]=i});
+  const doneBy={};S.batches.forEach(b=>{(doneBy[b.d]=doneBy[b.d]||[]).push(b)});const msBy={};ms.forEach(m=>{(msBy[m.d]=msBy[m.d]||[]).push(m)});
   let h='<h1 class="title">Plan</h1><p class="lede">'+(sim.end?"At "+AMT_L[amt].toLowerCase()+" a session, you finish on <b>"+fDY(sim.end)+"</b>.":S.cur.length?"Your last batch is in progress.":"Every verse in your plan is complete.")+"</p>";
-  h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><div class="chips" role="group" aria-labelledby="pl-l">'+AMTS.map(a=>'<button class="chip'+(a===amt?" on":"")+'" data-act="amt" data-v="'+a+'" aria-pressed="'+(a===amt)+'">'+AMT_S[a]+"</button>").join("")+'</div><p class="sub">Tap a portion and every date below moves with it. '+nf(sim.left)+" verses to go"+(s.avg?", and lately you average "+s.avg.toFixed(1)+" pages a day":"")+'. <a href="#settings">Rest days and starting point</a></p></div>';
-  h+='<div class="tl'+(an?" in":"")+'">';
-  let prev=[],mon=t.slice(0,7);{let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)prev=S.batches.filter(b=>b.d===best)}
-  const win=sim.rows.slice(0,14),lastD=win[win.length-1].d;
-  win.forEach((r,i)=>{const c=all.filter(x=>x.d<r.d&&diffD(r.d,x.d)<=30).length,off=isRest(r.d),yp=off?[]:r.d===wd?yDue().concat(i?doneToday():[]):prev,ex=[],mine=ms.filter(m=>m.d===r.d);
-    if(yp.length)ex.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));if(c&&!off)ex.push("Connection: "+c+(c===1?" batch":" batches"));if(revN(pool)&&!off)ex.push("Older revision: "+revN(pool)+" pages");
-    if(r.d.slice(0,7)!==mon){mon=r.d.slice(0,7);h+='<div class="tr mon"><span></span><span class="th"></span><div class="tb">'+part({month:"long",year:"numeric"},r.d)+"</div></div>"}
-    h+='<div class="tr'+(i===0?" today":"")+(r.rest?" rest":"")+'" style="--i:'+i+'"><div class="td"><span>'+(i===0?"Today":part({weekday:"short"},r.d))+'</span><b class="num">'+pd(r.d).getDate()+'</b></div><span class="th">'+(mine.length?star:'<i class="bead"></i>')+'</span><div class="tb"><b>'+(r.list.length?r.list.map(x=>esc(rl(x.a,x.b))+(x.m?" (mastery)":"")).join(", "):r.rest?"Rest day":"Revision only")+"</b>"+mine.map(m=>'<p class="msl">'+esc(m.label)+"</p>").join("")+(ex.length?'<p class="sub">'+ex.join(i===0?"<br>":", ").replace(/, (Connection|Older)/g,(x,y)=>", "+y.toLowerCase())+"</p>":"")+"</div></div>";
-    if(r.list.length)prev=r.list});
-  let at=lastD;const later=ms.filter(m=>m.d>lastD);
-  later.forEach((m,k)=>{const gap=diffD(m.d,at),dd=diffD(m.d,t);at=m.d;
-    if(gap>0)h+='<div class="tr gap" style="height:'+clamp(Math.round(20+Math.sqrt(gap)*6),30,120)+'px"><span></span><span class="th"></span><div class="tb">'+(gap>1?nf(gap)+" days":"")+"</div></div>";
-    h+='<div class="tr far'+(k===later.length-1&&m.d===sim.end?" end":"")+'"><div class="td"><b class="num">'+part({day:"numeric",month:"short"},m.d)+"</b><span class=\"num\">"+m.d.slice(0,4)+'</span></div><span class="th">'+star+'</span><div class="tb"><b>'+esc(m.label)+'</b><p class="sub num">in '+nf(dd)+" days</p></div></div>"});
-  return h+"</div>"}
+  h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><div class="chips" role="group" aria-labelledby="pl-l">'+AMTS.map(a=>'<button class="chip'+(a===amt?" on":"")+'" data-act="amt" data-v="'+a+'" aria-pressed="'+(a===amt)+'">'+AMT_S[a]+"</button>").join("")+'</div><p class="sub">Tap a portion and every date below moves with it. '+nf(sim.left)+' verses to go. <a href="#settings">Rest days and starting point</a></p></div>';
+  /* the month: a dot on each day with new memorisation, a star on each milestone. Tap a day to see what falls on it */
+  const off=ui.pm|0,base=pd(t.slice(0,8)+"01"),first=new Date(base.getFullYear(),base.getMonth()+off,1),y=first.getFullYear(),m=first.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,iso=d=>y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),sel=ui.pd||t;
+  h+='<section class="cal"><div class="calh"><button class="btn" data-act="pm" data-v="-1" aria-label="Previous month">‹</button><b>'+new Intl.DateTimeFormat("en-AU",{month:"long",year:"numeric"}).format(first)+'</b><button class="btn" data-act="pm" data-v="1" aria-label="Next month">›</button></div><div class="calg" aria-hidden="true">'+["M","T","W","T","F","S","S"].map(x=>"<span>"+x+"</span>").join("")+'</div><div class="calg">';
+  for(let k=0;k<lead;k++)h+="<i></i>";
+  for(let d=1;d<=dim;d++){const ds=iso(d),past=ds<t,row=rowBy[ds]!=null?sim.rows[rowBy[ds]]:null,nw=past?!!doneBy[ds]:!!(row&&row.list.length),rest=isRest(ds)&&!nw,star=!!msBy[ds],rev=!past&&!rest&&!nw&&!!row;
+    h+='<button class="cd'+(ds===t?" now":"")+(ds===sel?" sel":"")+(rest?" rest":"")+(past?" past":"")+'" data-act="pday" data-id="'+ds+'" aria-label="'+part({weekday:"long",day:"numeric",month:"long"},ds)+(nw?", new memorisation":rest?", rest day":"")+(star?", milestone":"")+'"><b class="num">'+d+"</b>"+(star?'<i class="cs"></i>':nw?'<i class="cn"></i>':rev?'<i class="cr"></i>':"<i></i>")+"</button>"}
+  h+='</div><p class="call"><span><i class="cn"></i>New memorisation</span><span><i class="cr"></i>Revision only</span><span><i class="cs"></i>Milestone</span></p></section>';
+  /* the chosen day */
+  {const ds=sel,past=ds<t,ri=rowBy[ds],row=ri!=null?sim.rows[ri]:null,L=[];let head=ds===t?"Today":part({weekday:"long",day:"numeric",month:"long",year:ds.slice(0,4)===t.slice(0,4)?undefined:"numeric"},ds),main;
+    if(past){const b=doneBy[ds]||[];main=b.length?"Finished "+b.map(x=>esc(rl(x.a,x.b))).join(", "):active(LOG[ds])?"Revision only":isRest(ds)?"Rest day":"Nothing recorded"}
+    else if(!row)main=sim.end&&ds>sim.end?"After your plan is complete":"Nothing planned";
+    else{main=row.list.length?row.list.map(x=>esc(rl(x.a,x.b))+(x.m?" (mastery)":"")).join(", "):row.rest?"Rest day":"Revision only";
+      if(!row.rest){let yp=[];if(ds===wd)yp=yDue();else{for(let k=ri-1;k>=0;k--)if(sim.rows[k].list.length){yp=sim.rows[k].list;break}if(!yp.length&&ri>0){let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)yp=S.batches.filter(b=>b.d===best)}}
+        if(yp.length)L.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));
+        const all=S.batches.map(b=>b.d).concat(S.cur.map(()=>wd),sim.ch.map(c=>c.d)),c=all.filter(x=>x<ds&&diffD(ds,x)<=30).length;if(c)L.push("Connection: "+c+(c===1?" batch":" batches")+", once each");if(revN(pool))L.push("Older revision: "+revN(pool)+" pages")}}
+    h+='<section class="pdc"><span class="sub">'+head+"</span><b>"+main+"</b>"+(msBy[ds]||[]).map(x=>'<p class="msl">'+esc(x.label)+"</p>").join("")+(L.length?'<p class="sub">'+L.join("<br>")+"</p>":"")+"</section>"}
+  /* the journey: a road through the thirty juz in the order of your plan */
+  {const pos=new Array(30).fill(1e9);for(let k=0;k<N;k++){const j=pageJz[AP[ORD[k]]];if(pos[j]>k)pos[j]=k}const jd={};ms.forEach(x=>{const q=/^Complete Juz (\d+)$/.exec(x.label);if(q)jd[q[1]-1]=x.d});
+    const ord=[];for(let j=0;j<30;j++)ord.push(j);ord.sort((a,b)=>{const da=s.jz[a]>=.999&&!jd[a],db=s.jz[b]>=.999&&!jd[b];return da!==db?(da?-1:1):jd[a]&&jd[b]&&jd[a]!==jd[b]?(jd[a]<jd[b]?-1:1):pos[a]-pos[b]});
+    const G=118,Y0=74,X=[122,238],n=ord.length,H=Y0+n*G+70,pt=i=>[X[i%2],Y0+i*G],seg=(a,b)=>"M"+a[0]+" "+a[1]+"C"+a[0]+" "+(a[1]+G*.55)+" "+b[0]+" "+(b[1]-G*.55)+" "+b[0]+" "+b[1];
+    let cur=ord.findIndex(j=>!(s.jz[j]>=.999&&!jd[j]));if(cur<0)cur=n;let road="",dn="",st="";
+    const end=[180,Y0+n*G];for(let i=0;i<n;i++){const d=seg(pt(i),i<n-1?pt(i+1):end);road+=d;if(i<cur)dn+=d}
+    for(let i=0;i<n;i++){const j=ord[i],p=pt(i),done=i<cur,now=i===cur,left=i%2===0,tx=left?p[0]+34:p[0]-34,an=left?"start":"end",a0=AS[pgStart[JZ[j]]],a1=AS[pgEnd[jzEnd(j)]],pc=Math.floor(s.jz[j]*100+1e-6);
+      st+='<g class="jst'+(done?" done":now?" now":"")+'"><ellipse cx="'+p[0]+'" cy="'+(p[1]+9)+'" rx="24" ry="9" class="jsh"/><ellipse cx="'+p[0]+'" cy="'+(p[1]+3)+'" rx="21" ry="11" class="jsd"/><ellipse cx="'+p[0]+'" cy="'+(p[1]-3)+'" rx="21" ry="11" class="jtp"/><text x="'+p[0]+'" y="'+(p[1]+2)+'" text-anchor="middle" class="jn">'+(j+1)+"</text>"+
+        (now?'<path d="M'+p[0]+" "+(p[1]-14)+"l-7 -12a9 9 0 1 1 14 0z\" class=\"jpin\"/>":"")+
+        '<text x="'+tx+'" y="'+(p[1]-10)+'" text-anchor="'+an+'" class="jt1">Juz '+(j+1)+(now?", you are here":"")+'</text><text x="'+tx+'" y="'+(p[1]+7)+'" text-anchor="'+an+'" class="jt2">'+esc(a0===a1?SN[a0]:SN[a0]+" to "+SN[a1])+'</text><text x="'+tx+'" y="'+(p[1]+24)+'" text-anchor="'+an+'" class="jt3">'+(done?"Complete":jd[j]?(pc?pc+"% held, done ":"Done ")+fDY(jd[j]):pc+"% held")+"</text></g>"}
+    h+='<h2 class="jh">Your journey</h2><p class="sub" style="margin-bottom:6px">The thirty juz in the order of your plan, with the date you complete each one.</p><div class="jr"><svg viewBox="0 0 360 '+H+'" role="img" aria-label="Road through the thirty juz. '+cur+' complete."><path d="'+road+'" class="jr0" transform="translate(0 10)"/><path d="'+road+'" class="jr1" transform="translate(0 5)"/><path d="'+road+'" class="jr2"/>'+(dn?'<path d="'+dn+'" class="jr3"/>':"")+'<path d="'+road+'" class="jr4"/>'+st+'<g class="jst end'+(cur>=n?" done":"")+'"><ellipse cx="180" cy="'+(end[1]+11)+'" rx="34" ry="12" class="jsh"/><ellipse cx="180" cy="'+(end[1]+4)+'" rx="30" ry="15" class="jsd"/><ellipse cx="180" cy="'+(end[1]-4)+'" rx="30" ry="15" class="jtp"/><path class="jstar" transform="translate(180 '+(end[1]-4)+')" d="M0 -10L2.900 -3.500 10 -3 4.500 1.500 6.200 8.500 0 4.700 -6.200 8.500 -4.500 1.500 -10 -3 -2.900 -3.500Z"/><text x="180" y="'+(end[1]+40)+'" text-anchor="middle" class="jt1">The whole Quran</text><text x="180" y="'+(end[1]+57)+'" text-anchor="middle" class="jt3">'+(sim.end?fDY(sim.end):cur>=n?"Complete":"")+"</text></g></svg></div>"}
+  return h}
 function cellHTML(p,t,pgf,mini){let k=0,f=0,s2=0,w=0;const n=pgEnd[p]-pgStart[p]+1;for(let i=pgStart[p];i<=pgEnd[p];i++){const v=C.st[i];if(v===1)k++;else if(v===2){if(diffD(t,C.dt[i])<=30)f++;else s2++}else if(v===3)w++}
   const c=k+f+s2,col=!c?"":f>=s2&&f>=k?"var(--gold)":s2>=k?"var(--accent)":"var(--known)",pc=Math.round(c/n*100);
   const style=c&&c<n?' style="background:linear-gradient(to top,'+col+" "+pc+"%,var(--cell) "+pc+'%)"':c?' style="background:'+col+'"':"",cl="c"+(w?" w":"")+(ui.sel===p&&!mini?" sel":"");
@@ -885,6 +930,8 @@ function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="demo"){if(DEMO){S=REAL.S;LOG=REAL.LOG;REAL=null;DEMO=false}else{REAL={S:S,LOG:LOG};const d=demoData();S=d.S;LOG=d.LOG;DEMO=true}ui.sel=null;ui.form=null;ui.adding=false;render();return}
   if(a==="mushaf"){let p=0;try{p=+localStorage.getItem("tikrar-lastpage")||0}catch(e){}if(!(p>=1&&p<=NP)){const nx=nextStart(C.st);p=nx<0?1:RP[nx]}rdOpen(p,null);return}
   if(a==="retry"){connect();return}
+  if(a==="pm"){ui.pm=clamp((ui.pm|0)+(+ds.v||0),-24,600);render();return}
+  if(a==="pday"){ui.pd=id;render();return}
   if(a==="tafopen"){const x=S.cur.find(x=>x.id===id);if(x)tafOpen(x.a,x.b,x.id);return}
   if(a==="tdl"){tafDownload(id);return}
   if(a==="trm"){tafRemove(id);return}
