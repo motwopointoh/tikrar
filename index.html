@@ -281,7 +281,7 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 @keyframes rise{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
 #reader{position:fixed;inset:0;z-index:20;background:var(--surface);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #reader[hidden]{display:none}
-.rtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rtop{position:absolute;left:0;right:0;top:0;z-index:3;background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-top:calc(10px + env(safe-area-inset-top)) !important;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .rt{display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:0}
 .rt span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rtop select{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px;font-size:14px;max-width:130px}
@@ -291,20 +291,37 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .ml .mi{display:inline-flex;white-space:nowrap;line-height:1.78}
 .ml .mi.mj{display:flex;width:100%;justify-content:space-between}
 .ml .mi.mc{display:flex;width:100%;justify-content:center}
-.ml.mh{position:relative;height:2.1em;margin:.1em 0;color:var(--gold);align-items:stretch;direction:ltr}
+.ml.mh{position:relative;height:2.1em;margin:.1em 0;color:var(--gold);color:color-mix(in srgb,var(--gold) 48%,var(--surface));align-items:stretch;direction:ltr}
 .mh svg{height:100%;display:block;flex:none;overflow:visible}.mh svg.mid{flex:1;min-width:0;margin:0 -1px}.mh svg.flip{transform:scaleX(-1)}
-.mh path{fill:var(--gold-soft);stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke}.mh path.in{fill:none;stroke-width:.9}.mh circle{fill:currentColor}
-.mh .hn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1.45em;line-height:1}
+.mh path{fill:var(--gold-soft);fill:color-mix(in srgb,var(--gold-soft) 55%,var(--surface));stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke}.mh path.in{fill:none;stroke-width:.9}.mh circle{fill:currentColor}
+.mh .hn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1.24em;line-height:1}
 .mh .hn.plain{font-family:var(--arabic);font-size:.8em;font-weight:700}
 .ml.mb{font-family:var(--arabic)}
 .rpage.open{justify-content:center}
 .rpage.open .ml{height:2.2em}
 .rpage.open .ml.mh{height:2.3em;margin:0 0 .7em}
 .rpage{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-#reader{padding-bottom:0}
+#reader{padding-bottom:0;padding-top:0}
+.rpage{padding-top:calc(10px + env(safe-area-inset-top))}
+#reader.nobar .rtop{transform:translateY(-102%);visibility:hidden}
+.rt{border:0;background:none;padding:4px 6px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.rt b::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 0 .22em .45em;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg)}
+.mw.hit{background:var(--gold-soft)}
+.rgo{position:fixed;inset:0;z-index:30;background:var(--surface);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
+.rgo[hidden]{display:none}
+.rgo-in{max-width:600px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0;flex:1}
+.rgo-top{display:flex;gap:8px;padding:10px 12px}
+.rgo-top input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:17px}
+.rgo-hint{padding:0 14px 8px;font-size:13.5px;color:var(--muted)}
+.rgo-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 6px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.rgo-i{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:11px 8px;text-align:left;font:inherit;cursor:pointer}
+.rgo-i .n{flex:none;width:2.1em;text-align:center;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.rgo-i .m{flex:1;min-width:0;display:flex;flex-direction:column}.rgo-i .m b{font-weight:600}.rgo-i .m span{font-size:13px;color:var(--muted)}
+.rgo-i .a{flex:none;font-family:var(--arabic);font-size:19px}
+.rgo-none{padding:22px 14px;color:var(--muted);text-align:center}
 .rdock{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #reader.nobar .rdock{transform:translateY(102%);visibility:hidden}
-@media (prefers-reduced-motion:no-preference){.rdock{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}#reader.nobar .rdock{transition:transform .22s ease-in,visibility 0s .22s}}
+@media (prefers-reduced-motion:no-preference){.rdock,.rtop{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}#reader.nobar .rdock,#reader.nobar .rtop{transition:transform .22s ease-in,visibility 0s .22s}}
 .mw.hold{background:var(--accent-soft)}
 .pc{position:fixed;z-index:2;pointer-events:none}
 .pc .px,.pc-wa>.rpage{position:absolute;left:0;top:0}
@@ -903,7 +920,7 @@ const RFIX="121=5:78,122=5:84,123=5:91,145=6:131,532=55:19,533=55:42,534=55:70,5
 const rS=pgStart.slice(),rE=[0],RP=new Uint16Array(N);RFIX.split(",").forEach(x=>{const y=x.split(/[=:]/).map(Number);rS[y[0]]=idx(y[1],y[2])});
 for(let p=1;p<=NP;p++){rE.push(p<NP?rS[p+1]-1:N-1);for(let i=rS[p];i<=rE[p];i++)RP[i]=p}
 /* ---------- mushaf reader: official Madani page layout (QCF V2 page fonts) with verse-by-verse audio ---------- */
-const RD={p:1,ctx:null,now:-1,playing:false,alt:false,data:{},fonts:{},audio:null,ed:"ar.alafasy",msg:"",seq:0,tok:0,heard:-1,sp:1,bar:true,eat:0,said:"",hideT:0};
+const RD={p:1,ctx:null,now:-1,playing:false,alt:false,data:{},fonts:{},audio:null,ed:"ar.alafasy",msg:"",seq:0,tok:0,heard:-1,sp:1,hit:-1,hitT:0,bar:true,eat:0,said:"",hideT:0};
 const SPEEDS=[1,1.1,1.2,1.3,1.4,1.5];try{const e=+localStorage.getItem("tikrar-speed");if(SPEEDS.includes(e))RD.sp=e}catch(e){}
 const RECITERS=[["ar.alafasy","Mishary Alafasy"],["ar.husary","Mahmoud Al-Husary"]];
 try{const e=localStorage.getItem("tikrar-reciter");if(RECITERS.some(x=>x[0]===e))RD.ed=e}catch(e){}
@@ -950,7 +967,7 @@ async function rdBasmala(){const[w,f]=await Promise.all([rdData(1),rdFont(1)]),b
   return f?'<span style="font-family:'+f+'">'+b.map(x=>esc(x[0])).join("")+"</span>":esc(b.map(x=>x[3]).join(" "))}
 function rdRange(){return RD.ctx?[RD.ctx.a,RD.ctx.b]:[rS[RD.p],rE[RD.p]]}
 function rdOpen(p,ctx){const el=rdEl();RD.bar=true;RD.p=ctx?RP[ctx.a]:clamp(p|0,1,NP);RD.ctx=ctx||null;RD.heard=-1;RD.now=-1;RD.msg="";el.hidden=false;document.body.style.overflow="hidden";curlKill();rdShow()}
-function rdClose(){curlKill();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
+function rdClose(){rgoClose();curlKill();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
 /* ---------- page curl ----------
    The sheet being turned is folded along a line that follows the finger. Right of the line it lies flat; the part
    left of the line is mirrored across it and shown as the back of the paper. Going forward, the sheet is the page
@@ -996,15 +1013,47 @@ function curlKill(){if(TURN)curlDone(TURN)}
 function rdTurn(q){const pg=$("rpage");if(q===RD.p)return;if(reduced()||!pg||!pg.querySelector(".ml")){curlKill();RD.p=q;rdShow();return}
   const T=curlStart(q);if(!T)return;T.commit=true;curlRun(T,T.fwd?T.W:0,680,.5)}
 function rdGo(p){if(p<1||p>NP)return;if(RD.playing)rdStop();RD.msg="";rdTurn(p)}
+/* ---------- go to: type a surah name in English or Arabic, a surah and verse, a page or a juz ---------- */
+const rgoNum=s=>s.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);
+const rgoEn=s=>s.toLowerCase().replace(/[^a-z]/g,"").replace(/ee/g,"i").replace(/oo|ou/g,"u").replace(/(.)\1+/g,"$1");
+const rgoAr=s=>s.replace(/[\u064B-\u065F\u0670\u0640\s]/g,"").replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647");
+const RGO_ART=/^(al|an|ar|as|ash|at|ad|adh|az|aal)[- ]/i;let RGO_K=null;
+function rgoKeys(){if(!RGO_K)RGO_K=SN.map((n,i)=>{const a=rgoAr(SA[i]);return{e:rgoEn(n),e2:rgoEn(n.replace(RGO_ART,"")),a:a,a2:a.replace(/^\u0627\u0644/,"")}});return RGO_K}
+function rgoFind(q0){const out=[],S1=s=>({k:"s",n:s+1,t:SN[s],d:AY[s]+" verses, page "+RP[sOff[s]],ar:SA[s],p:RP[sOff[s]],v:-1}),
+    V=(s,a)=>{const i=sOff[s]+a-1;return{k:"v",n:s+1,t:SN[s]+" "+a,d:"Verse "+(s+1)+":"+a+", page "+RP[i],ar:SA[s],p:RP[i],v:i}},
+    P=n=>({k:"p",n:"",t:"Page "+n,d:SN[AS[rS[n]]]+", Juz "+(pageJz[n]+1),ar:"",p:n,v:-1}),J=n=>({k:"j",n:"",t:"Juz "+n,d:"Starts on page "+JZ[n-1],ar:"",p:JZ[n-1],v:-1});
+  const q=rgoNum(q0).trim().toLowerCase();if(!q){for(let s=0;s<NS;s++)out.push(S1(s));return out}
+  const nums=(q.match(/\d+/g)||[]).map(Number),w=q.replace(/\d+/g," ").replace(/[:.,;\/\-\u060C]/g," ").trim(),[a,b]=nums,okS=n=>n>=1&&n<=NS,okV=(s,v)=>v>=1&&v<=AY[s];
+  const aw=rgoAr(w),isP=/^(page|pg|p)$/.test(w)||/^(\u0635\u0641\u062D\u0647|\u0627\u0644\u0635\u0641\u062D\u0647|\u0635)$/.test(aw),isJ=/^(juz|juzu|para|part)$/.test(w.replace(/[^a-z]/g,""))||/^(\u0627\u0644)?\u062C\u0632\u0621$/.test(aw),isS=/^(surah|sura|surat|chapter|ch|s)$/.test(w)||/^(\u0627\u0644)?\u0633\u0648\u0631\u0647$/.test(aw);
+  if(isP){if(a>=1&&a<=NP)out.push(P(a));return out}
+  if(isJ){if(a>=1&&a<=30)out.push(J(a));return out}
+  if(!w||isS||/^(verse|ayah|aya|ayat|v)$/.test(w.replace(/[^a-z]/g,""))||/^(\u0627\u064A\u0647|\u0627\u0644\u0627\u064A\u0647)$/.test(aw)){if(!nums.length)return w?out:rgoFind("");
+    if(nums.length>1){if(okS(a)&&okV(a-1,b))out.push(V(a-1,b));return out}
+    if(okS(a))out.push(S1(a-1));if(!isS){if(a>=1&&a<=NP)out.push(P(a));if(a>=1&&a<=30)out.push(J(a))}return out}
+  /* a name, with or without a verse number after it */
+  const K=rgoKeys(),e=rgoEn(w.replace(/^(surah|sura|surat|chapter)\s+/,"")),e2=rgoEn(w.replace(/^(surah|sura|surat|chapter)\s+/,"").replace(RGO_ART,"")),ar=aw.replace(/^(\u0627\u0644)?\u0633\u0648\u0631\u0647/,""),ar2=ar.replace(/^\u0627\u0644/,""),hit=[];
+  K.forEach((k,s)=>{let sc=0;if(e){if(k.e===e||k.e2===e||k.e2===e2)sc=4;else if(e.length>1&&(k.e.startsWith(e)||(e2.length>1&&k.e2.startsWith(e2))))sc=3;else if(e.length>1&&(k.e.includes(e)||(e2.length>1&&k.e2.includes(e2))))sc=2}
+    if(!sc&&ar){if(k.a===ar||k.a2===ar2)sc=4;else if(k.a.startsWith(ar)||(ar2&&k.a2.startsWith(ar2)))sc=3;else if(ar2.length>1&&k.a.includes(ar2))sc=2}if(sc)hit.push([sc,s])});
+  hit.sort((x,y)=>y[0]-x[0]||x[1]-y[1]).forEach(h=>{const s=h[1];if(nums.length){if(okV(s,a))out.push(V(s,a))}else out.push(S1(s))});return out}
+let RGO=[];
+function rgoList(){const q=$("rgo-q").value;RGO=rgoFind(q);$("rgo-list").innerHTML=RGO.length?RGO.map((x,i)=>'<button class="rgo-i" data-i="'+i+'"><span class="n num">'+x.n+'</span><span class="m"><b>'+esc(x.t)+"</b><span>"+esc(x.d)+'</span></span><span class="a" lang="ar" dir="rtl">'+esc(x.ar)+"</span></button>").join(""):'<p class="rgo-none">Nothing matches that. Try a surah name, a surah and verse like 2:255, or a page like page 50.</p>';$("rgo-list").scrollTop=0}
+function rgoPick(x){if(!x)return;rgoClose();if(RD.playing)rdStop();RD.msg="";curlKill();clearTimeout(RD.hitT);RD.hit=x.v;if(x.v>=0)RD.hitT=setTimeout(()=>{RD.hit=-1;rdMark()},4000);
+  if(x.p!==RD.p){RD.p=x.p;rdShow()}else rdMark()}
+function rgoOpen(){let el=$("rgoto");if(!el){el=document.createElement("div");el.id="rgoto";el.className="rgo";el.setAttribute("role","dialog");el.setAttribute("aria-label","Go to");
+    el.innerHTML='<div class="rgo-in"><div class="rgo-top"><input id="rgo-q" type="search" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Surah, 2:255 or page 50" aria-label="Surah, verse or page"><button class="btn" data-g="x">Cancel</button></div><p class="rgo-hint">Type a name in English or Arabic, a surah and verse, a page or a juz.</p><div class="rgo-list" id="rgo-list"></div></div>';
+    document.body.appendChild(el);el.addEventListener("input",rgoList);el.addEventListener("click",e=>{if(e.target.closest("[data-g]")){rgoClose();return}const b=e.target.closest(".rgo-i");if(b)rgoPick(RGO[+b.dataset.i])});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();rgoPick(RGO[0])}else if(e.key==="Escape")rgoClose()})}
+  el.hidden=false;$("rgo-q").value="";rgoList();$("rgo-q").focus()}
+function rgoClose(){const el=$("rgoto");if(el)el.hidden=true}
 /* the controls sit over the bottom of the page: a tap on the page shows or hides them */
-function rdDock(on){clearTimeout(RD.hideT);RD.bar=on;$("reader").classList.toggle("nobar",!on);const d=$("rdock");if(d){if(on)d.removeAttribute("inert");else d.setAttribute("inert","")}}
+function rdDock(on){clearTimeout(RD.hideT);RD.bar=on;$("reader").classList.toggle("nobar",!on);[$("rdock"),$("rtop")].forEach(d=>{if(d){if(on)d.removeAttribute("inert");else d.setAttribute("inert","")}})}
 const rdHideSoon=ms=>{clearTimeout(RD.hideT);RD.hideT=setTimeout(()=>{if(RD.playing&&!$("reader").hidden)rdDock(false)},ms)};
 function rdBar(){if(RD.msg&&RD.msg!==RD.said){rdDock(true);if(RD.playing)rdHideSoon(2600)}RD.said=RD.msg;
   const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b)b.textContent=RD.playing?"Pause":(RD.ctx?"Play "+rl(r[0],r[1]):"Play this page");if(m)m.textContent=RD.msg;
   const t=$("r-now");if(t)t.textContent=RD.now>=0?SN[AS[RD.now]]+" "+ayN(RD.now):""}
-function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now)})}
+function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now);x.classList.toggle("hit",v===RD.hit)})}
 async function rdShow(){const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]],turning=el.querySelector(".pc");/* a page mid-turn is kept while the reader is redrawn under it */
-  el.innerHTML='<div class="rtop"><button class="btn" data-r="close">Close</button><div class="rt"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></div><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rdock" id="rdock"'+(RD.bar?"":" inert")+'><div class="rmsg"><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div><div class="rbar"><button class="btn rnav" data-r="next" aria-label="Next page"'+(p>=NP?" disabled":"")+'>‹ Next</button><button class="btn pri" id="r-play" data-r="play"></button><button class="btn rnav" data-r="prev" aria-label="Previous page"'+(p<=1?" disabled":"")+">Back ›</button></div></div>";if(turning)el.appendChild(turning);el.classList.toggle("nobar",!RD.bar);
+  el.innerHTML='<div class="rtop" id="rtop"'+(RD.bar?"":" inert")+'><button class="btn" data-r="close">Close</button><button class="rt" data-r="goto" aria-label="Go to a surah, verse or page. Now on page '+p+'"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></button><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rdock" id="rdock"'+(RD.bar?"":" inert")+'><div class="rmsg"><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div><div class="rbar"><button class="btn rnav" data-r="next" aria-label="Next page"'+(p>=NP?" disabled":"")+'>‹ Next</button><button class="btn pri" id="r-play" data-r="play"></button><button class="btn rnav" data-r="prev" aria-label="Previous page"'+(p<=1?" disabled":"")+">Back ›</button></div></div>";if(turning)el.appendChild(turning);el.classList.toggle("nobar",!RD.bar);
   rdBar();const x=await rdPaint($("rpage"),p,()=>my===RD.seq);if(my!==RD.seq)return;
   if(x==="plain")RD.msg="Showing plain text. The official page font could not load, so lines will not match the printed page.";
   rdBar();rdMark();
@@ -1047,7 +1096,7 @@ function rdPassDone(){RD.playing=false;const r=rdRange(),full=RD.heard===r[1];RD
   if(RD.ctx&&RD.ctx.id&&!DEMO&&!LOCKED){const b=S.cur.find(x=>x.id===RD.ctx.id);if(b){const LN=b.m==="m"?1:3;if(b.l<LN&&!full)RD.msg="Not counted as a listen, because some verses were skipped.";else if(b.l<LN){b.l++;ui.pop={id:b.id,k:"l"};commit();RD.msg="Listen "+b.l+" of "+LN+" counted.";rdBar();if(b.l<LN){rdPlay(r[0]);return}RD.msg="All "+LN+(LN===1?" listen":" listens")+" done."}}}
   rdBar()}
 function rdClick(e){const t=e.target.closest("[data-r]");
-  if(t){const k=t.dataset.r;if(k==="close")rdClose();else if(k==="next")rdGo(RD.p+1);else if(k==="prev")rdGo(RD.p-1);else if(k==="retry")rdShow();
+  if(t){const k=t.dataset.r;if(k==="close")rdClose();else if(k==="goto")rgoOpen();else if(k==="next")rdGo(RD.p+1);else if(k==="prev")rdGo(RD.p-1);else if(k==="retry")rdShow();
     else if(k==="play"){if(RD.playing){rdStop()}else{RD.msg="";const r=rdRange();if(RD.now>=r[0]&&RD.now<=r[1]&&RD.audio&&RD.audio.src===rdUrl(RD.now)&&!RD.audio.ended&&RD.audio.currentTime>0){RD.playing=true;rdTry();rdSee()}else rdPlay(r[0]);rdHideSoon(1500)}}return}
   if(e.target.closest("#rpage")&&!e.target.closest(".rload")&&Date.now()-RD.eat>600)rdDock(!RD.bar)}
 
