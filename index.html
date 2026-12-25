@@ -62,7 +62,8 @@ button,a,select,label{touch-action:manipulation}
 .glance b{color:var(--ink)}
 main{padding:8px 0 calc(96px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:0 6px env(safe-area-inset-bottom)}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 9px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:600}
+.tabs button{border:0;background:none;font-family:inherit;cursor:pointer}
+.tabs a,.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 9px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:600}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current="page"]{color:var(--accent)}
 .title{font-size:34px;margin:10px 0 2px}
@@ -318,6 +319,29 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .rgo-i .n{flex:none;width:2.1em;text-align:center;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .rgo-i .m{flex:1;min-width:0;display:flex;flex-direction:column}.rgo-i .m b{font-weight:600}.rgo-i .m span{font-size:13px;color:var(--muted)}
 .rgo-i .a{flex:none;font-family:var(--arabic);font-size:19px}
+.rtf-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rtf-top h2{font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtf-src{padding:10px 12px;border-bottom:1px solid var(--line)}
+.rtf-src select{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
+.rtf-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px calc(20px + env(safe-area-inset-bottom))}
+.tv{padding:16px 0;border-bottom:1px solid var(--line)}
+.tv-k{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.tv-q{font-family:var(--arabic);font-size:24px;line-height:2;text-align:right;margin-bottom:10px}
+.tv-tr{font-size:16px;line-height:1.55;margin-bottom:12px}
+.tv-t{font-size:16px;line-height:1.65;color:var(--ink)}
+.tv-t.ar{font-family:var(--arabic);font-size:20px;line-height:2;text-align:right}
+.tv-t p,.tv-t h3{margin:0 0 .7em}.tv-t h3{font-family:var(--body);font-size:16px;font-weight:700}
+.tv-t .q{font-family:var(--arabic);color:var(--accent)}.tv-t p.q{font-size:21px;line-height:2;text-align:right;direction:rtl}
+.tv-n{font-size:14px;color:var(--muted)}
+.tv-lab{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.rtf-foot{padding:16px 0 4px}
+.rmenu{position:fixed;inset:0;z-index:29;background:rgba(8,12,30,.38);display:flex;align-items:flex-end;justify-content:center}
+.rmenu[hidden]{display:none}
+.rmenu-in{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:600px;padding:16px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.rmenu-in h2{font-size:16px;margin:0 2px 4px}
+.tdl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tdl:first-of-type{border-top:0}.tdl b{font-weight:600}.tdl .sub{grid-column:1}
+.tdl .btn{grid-column:2;grid-row:1/span 2}
 .rgo-none{padding:22px 14px;color:var(--muted);text-align:center}
 .rdock{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #reader.nobar .rdock{transform:translateY(102%);visibility:hidden}
@@ -384,6 +408,7 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 <nav class="tabs" aria-label="Sections">
   <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Today</a>
   <a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Plan</a>
+  <button type="button" data-act="mushaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19.500"/></svg>Mushaf</button>
   <a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Progress</a>
   <a href="#settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Settings</a>
 </nav>
@@ -569,7 +594,7 @@ function beadRing(n,on,pop){const R=98,c=120,r=n>30?6.6:8.5;let h='<svg viewBox=
 function stepsFor(b){const LN=b.m==="m"?1:3,RN=b.m==="m"?MAS_REPS:NEW_REPS,nx=b.b+1<N?b.b+1:-1,d=' data-id="'+b.id+'"';
   return{LN:LN,RN:RN,list:[
     {t:"Listen "+(LN===1?"once":"3 times"),s:b.l+" of "+LN,done:b.l>=LN,body:'<p>Follow the page while a reciter reads it. Each full play-through counts as one listen.</p><button class="btn pri tall" data-act="read"'+d+'>Open the mushaf and listen</button>'+pips(LN,b.l,popOf(b.id,"l"))+'<button class="btn" data-act="l+"'+d+'>I listened elsewhere, count one</button><button class="btn ghost" data-act="l-"'+d+">Undo</button>"},
-    {t:"Read the tafseer",s:b.t?"Read":"",done:!!b.t,body:'<p>Read what these verses mean, and compare a translation or two.</p><button class="btn pri tall" data-act="taf"'+d+">"+(b.t?"Mark as not read":"I have read it")+"</button>"},
+    {t:"Read the tafseer",s:b.t?"Read":"",done:!!b.t,body:'<p>Read what these verses mean, with a translation beside it.</p><button class="btn pri tall" data-act="tafopen"'+d+'>Open the tafseer</button><button class="btn tall" data-act="taf"'+d+">"+(b.t?"Mark as not read":"I have read it")+"</button>"},
     {t:"Memorise it",s:b.mm?"Memorised":"",done:!!b.mm,body:"<p>Learn the whole portion"+(nx>=0?", plus the opening of "+esc(SN[AS[nx]])+" "+ayN(nx)+" so the two connect":"")+'. Notice where each verse stops and starts.</p><button class="btn pri tall" data-act="mem"'+d+">"+(b.mm?"Mark as not memorised":"I have memorised it")+"</button>"},
     {t:"Record and check",s:b.rec+" of 3",done:b.rec>=3,body:"<p>Recite it from memory into a voice recorder 3 times, then listen back with the mushaf open. One mistake sends you back to zero.</p>"+pips(3,b.rec,popOf(b.id,"rec"))+'<button class="btn pri tall" data-act="rec+"'+d+'>That one was clean</button><button class="btn ghost danger" data-act="rec0"'+d+">Found a mistake, start again</button>"},
     {t:"Repeat "+RN+" times",s:b.rep+" of "+RN,done:b.rep>=RN,body:'<button class="ringbtn" data-act="rep+"'+d+' aria-label="Count a clean repetition. '+b.rep+" of "+RN+' done">'+beadRing(RN,b.rep,popOf(b.id,"rep"))+"</button>"+(b.miss?'<p class="sub center">'+b.miss+" with a mistake, not counted</p>":"")+'<button class="btn pri count" data-act="rep+"'+d+'>Count a clean repetition</button><div class="row even"><button class="btn danger" data-act="miss"'+d+'>Mistake</button><button class="btn" data-act="rep-"'+d+">Undo</button></div>"}]}}
@@ -777,6 +802,11 @@ function vSettings(){const st=S.settings,sec=ui.sec;let kv=0,kp=0;S.known.forEac
   h+='<div class="group">'+disc("backup","Backup",DRE.test(lb)?"Last saved "+fDY(lb):"Never saved");
   if(sec==="backup")h+='<div class="gbody"><p class="sub">Your record is kept on this phone only. Save a backup file now and then, and keep it in Files or iCloud Drive. Deleting the app from your Home Screen deletes its record.</p><button class="btn pri tall" data-act="bfile">Save backup file</button><button class="btn" data-act="copy">Copy backup as text</button><label class="field" for="f-file">Restore from a backup file<input id="f-file" type="file" accept=".txt,.json,text/plain,application/json"></label><label class="field" for="f-imp">Or paste a backup here<textarea id="f-imp" rows="3"></textarea></label><button class="btn danger" data-act="import">Replace my record with the pasted backup</button>'+(ui.msg?'<p class="okmsg" role="status">'+esc(ui.msg)+"</p>":"")+"</div>";
   h+="</div>";
+  const got=tafGot(),ng=TAF_ALL.filter(x=>got[x[0]]).length;
+  h+='<div class="group">'+disc("tafdl","Tafseer and translation",ng?ng+" downloaded":"Loaded as you read");
+  if(sec==="tafdl"){h+='<div class="gbody"><p class="sub">These load from Quran.com when you open them. Download one to keep the whole of it on this phone, so it opens quickly and works offline.</p>';
+    TAF_ALL.forEach(x=>{const d=TAFDL[x[0]];h+='<div class="tdl"><b>'+x[1]+'</b><span class="sub" id="tdl-'+x[0]+'">'+(d?(d.err?"Stopped. "+d.n+" of 114 surahs saved. Check your connection and try again.":"Downloading, "+d.n+" of 114 surahs"):(got[x[0]]?"Downloaded":x[2]+", about "+x[3]+" MB"))+"</span>"+(d&&!d.err?"":'<button class="btn" data-act="'+(got[x[0]]?"trm":"tdl")+'" data-id="'+x[0]+'">'+(got[x[0]]?"Remove":d?"Try again":"Download")+"</button>")+"</div>"});h+="</div>"}
+  h+="</div>";
   h+='<div class="group">'+disc("method","The Tikrar method","");
   if(sec==="method")h+='<div class="gbody"><ol class="method"><li><b>Listen.</b> Hear a reciter read the portion 3 times while you follow in the mushaf. In the mastery period, once is enough.</li><li><b>Understand.</b> Read the tafseer and compare translations.</li><li><b>Memorise.</b> Learn the whole portion plus the start of what follows, minding where verses stop and start.</li><li><b>Record and check.</b> Record yourself reciting it 3 times from memory, then listen back with the mushaf open. Any mistake means recording all three again.</li><li><b>Repeat.</b> Recite from memory 40 times for new memorisation, 30 for mastery. A repetition with a mistake does not count.</li><li><b>Yesterday ×5.</b> The next day, recite yesterday\'s batches 5 times from memory.</li><li><b>Connection.</b> Every day, recite once from memory everything finished in the previous 30 days.</li></ol><p class="sub">The method is written for whole pages. Here a batch is whatever verses you enter, down to a single verse, and each one gets the full cycle. Older revision is an addition: it spreads what you already knew, and anything past the 30 days, over a cycle you choose.</p></div>';
   h+=disc("numbers","How the numbers are worked out","");
@@ -829,7 +859,11 @@ function demoData(){const s=fresh(),lg={},t=today();s.settings.setup=true;s.sett
   s.cur.push({id:"dc",a:a,b:chunkEnd(a,.5,null),m:"n",l:3,t:1,mm:1,rec:3,rep:17,miss:2});s.updatedAt=1;return{S:s,LOG:lg}}
 function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="demo"){if(DEMO){S=REAL.S;LOG=REAL.LOG;REAL=null;DEMO=false}else{REAL={S:S,LOG:LOG};const d=demoData();S=d.S;LOG=d.LOG;DEMO=true}ui.sel=null;ui.form=null;ui.adding=false;render();return}
+  if(a==="mushaf"){let p=0;try{p=+localStorage.getItem("tikrar-lastpage")||0}catch(e){}if(!(p>=1&&p<=NP)){const nx=nextStart(C.st);p=nx<0?1:RP[nx]}rdOpen(p,null);return}
   if(a==="retry"){connect();return}
+  if(a==="tafopen"){const x=S.cur.find(x=>x.id===id);if(x)tafOpen(x.a,x.b,x.id);return}
+  if(a==="tdl"){tafDownload(id);return}
+  if(a==="trm"){tafRemove(id);return}
   if(a==="sel"){ui.sel=p;ui.confirm=null;render();const el=$("selcard");if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest",behavior:"smooth"});return}
   if(a==="noop")return;
   if(a==="open"){const cur=ui.open;ui.open=cur===id?"none":id;if(cur==null){/* first tap on the auto-opened row closes it */const el=document.querySelector('.drow[data-id="'+id+'"]');if(el&&el.getAttribute("aria-expanded")==="true")ui.open="none"}ui.adding=false;ui.step=null;const nxt=ui.open,pan=document.querySelector(".day .panel"),go=()=>{ui.panBusy=false;ui.open=nxt;ui.panAnim=nxt!=="none";ui.lastStep=null;render()};
@@ -929,14 +963,14 @@ function rdEl(){let el=$("reader");if(!el.dataset.on){el.dataset.on="1";el.addEv
     /* the finger drives the page curl. Listeners sit on the touched element itself, because the page under it is redrawn mid-turn */
     el.addEventListener("touchstart",e=>{const tg=e.target;if(e.touches.length!==1||!tg.closest||!tg.closest("#rpage")||tg.closest(".mflow"))return;
       const sx=e.touches[0].clientX,sy=e.touches[0].clientY;let T=null,dead=false,lx=sx,lt=e.timeStamp,vx=0;
-      /* press and hold a verse, then let go, to play from it. The sound starts on letting go because iPhones only allow that */
+      /* press and hold a verse, then let go, for the choices: play from it, or read its tafseer */
       const w=tg.closest(".mw"),hold=on=>{if(w)document.querySelectorAll('#rpage .mw[data-v="'+w.dataset.v+'"]').forEach(x=>x.classList.toggle("hold",on))};let held=false;const ht=w?setTimeout(()=>{if(!T&&!dead){held=true;hold(true)}},420):0;
       const mv=ev=>{const c=ev.touches[0];if(!c||dead)return;const dx=c.clientX-sx,dy=c.clientY-sy;
         if(!T){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;clearTimeout(ht);if(held){held=false;hold(false)}curlKill();const q=RD.p+(dx>0?1:-1);if(Math.abs(dy)>Math.abs(dx)||reduced()||q<1||q>NP){dead=true;return}
           if(RD.playing)rdStop();T=curlStart(q);if(!T){dead=true;return}}
         if(ev.cancelable)ev.preventDefault();if(ev.timeStamp>lt){vx=.6*vx+.4*(c.clientX-lx)/(ev.timeStamp-lt);lx=c.clientX;lt=ev.timeStamp}curlDrag(T,dx,c.clientY)};
       const up=ev=>{tg.removeEventListener("touchmove",mv);tg.removeEventListener("touchend",up);tg.removeEventListener("touchcancel",up);const c=ev.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;clearTimeout(ht);
-        if(held){hold(false);RD.eat=Date.now();if(ev.type==="touchend"){RD.msg="";rdPlay(+w.dataset.v);rdHideSoon(1500)}return}
+        if(held){hold(false);RD.eat=Date.now();if(ev.type==="touchend")rdMenu(+w.dataset.v);return}
         /* a finger that paused before lifting is not a flick */
         if(T)curlRelease(T,ev.type==="touchcancel"?-9:ev.timeStamp-lt>90?0:vx);else if(reduced()&&Math.abs(dx)>70&&Math.abs(dy)<50)rdGo(RD.p+(dx>0?1:-1))};
       tg.addEventListener("touchmove",mv,{passive:false});tg.addEventListener("touchend",up);tg.addEventListener("touchcancel",up)},{passive:true})}
@@ -967,7 +1001,7 @@ async function rdBasmala(){const[w,f]=await Promise.all([rdData(1),rdFont(1)]),b
   return f?'<span style="font-family:'+f+'">'+b.map(x=>esc(x[0])).join("")+"</span>":esc(b.map(x=>x[3]).join(" "))}
 function rdRange(){return RD.ctx?[RD.ctx.a,RD.ctx.b]:[rS[RD.p],rE[RD.p]]}
 function rdOpen(p,ctx){const el=rdEl();RD.bar=true;RD.p=ctx?RP[ctx.a]:clamp(p|0,1,NP);RD.ctx=ctx||null;RD.heard=-1;RD.now=-1;RD.msg="";el.hidden=false;document.body.style.overflow="hidden";curlKill();rdShow()}
-function rdClose(){rgoClose();curlKill();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
+function rdClose(){rgoClose();rdMenuClose();curlKill();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
 /* ---------- page curl ----------
    The sheet being turned is folded along a line that follows the finger. Right of the line it lies flat; the part
    left of the line is mirrored across it and shown as the back of the paper. Going forward, the sheet is the page
@@ -1013,6 +1047,62 @@ function curlKill(){if(TURN)curlDone(TURN)}
 function rdTurn(q){const pg=$("rpage");if(q===RD.p)return;if(reduced()||!pg||!pg.querySelector(".ml")){curlKill();RD.p=q;rdShow();return}
   const T=curlStart(q);if(!T)return;T.commit=true;curlRun(T,T.fwd?T.W:0,680,.5)}
 function rdGo(p){if(p<1||p>NP)return;if(RD.playing)rdStop();RD.msg="";rdTurn(p)}
+/* ---------- tafseer and translation, shown exactly as Quran.com provides them ---------- */
+const TAFS=[["16","Al-Muyassar","Arabic","2.6","ar"],["91","As-Sa'di","Arabic","7.6","ar"],["169","Ibn Kathir (abridged)","English","11.8","en"]],TR=["tr","Saheeh International translation","English","1.1","en"],TAF_ALL=[TR].concat(TAFS),TAFC="tikrar-tafsir-v1",TAFDL={},TAFM={};
+const tafUrl=(id,s)=>id==="tr"?"https://api.quran.com/api/v4/quran/translations/20?chapter_number="+(s+1):"https://api.quran.com/api/v4/tafsirs/"+id+"/by_chapter/"+(s+1)+"?per_page=300";
+function tafGot(){try{const g=JSON.parse(localStorage.getItem("tikrar-tafdl")||"{}");return g&&typeof g==="object"?g:{}}catch(e){return{}}}
+/* one surah of one book: an array with the text for each verse, "" where the source has none. Kept on the phone once fetched */
+async function tafFetch(u){let c=null;try{c=window.caches?await caches.open(TAFC):null}catch(e){}
+  if(c){const m=await c.match(u);if(m)return m.json()}
+  const res=await fetch(u);if(!res.ok)throw new Error("http "+res.status);if(c)c.put(u,res.clone()).catch(()=>{});return res.json()}
+const tafSurah=(id,s)=>once(TAFM,id+"/"+s,async()=>{const j=await tafFetch(tafUrl(id,s)),out=new Array(AY[s]).fill("");
+  if(id==="tr"){const t=j.translations;if(!Array.isArray(t)||t.length!==AY[s])throw new Error("count");t.forEach((x,i)=>{out[i]=String(x.text||"")})}
+  else{if(!Array.isArray(j.tafsirs))throw new Error("shape");j.tafsirs.forEach(x=>{const q=String(x.verse_key).split(":").map(Number);if(q[0]===s+1&&q[1]>=1&&q[1]<=AY[s])out[q[1]-1]=String(x.text||"")})}
+  return out});
+/* the source's own markup is rebuilt from a short list of harmless tags, so nothing it contains can run */
+function tafClean(html,box){const doc=new DOMParser().parseFromString("<div>"+html+"</div>","text/html"),isAr=t=>{const a=(t.match(/[\u0600-\u06FF]/g)||[]).length;return a>0&&a>=t.replace(/[^A-Za-z\u0600-\u06FF]/g,"").length*.6},
+    MAP={P:"p",DIV:"p",H1:"h3",H2:"h3",H3:"h3",H4:"h3",H5:"h3",H6:"h3",B:"b",STRONG:"b",I:"i",EM:"i",BR:"br",UL:"ul",OL:"ol",LI:"li",BLOCKQUOTE:"blockquote",SPAN:"span"};
+  const walk=(from,to)=>{from.childNodes.forEach(n=>{if(n.nodeType===3){to.appendChild(document.createTextNode(n.nodeValue));return}if(n.nodeType!==1||/^(SUP|SCRIPT|STYLE|IFRAME|OBJECT)$/.test(n.tagName))return;
+      const tag=MAP[n.tagName];if(!tag){walk(n,to);return}const el=document.createElement(tag);if(tag!=="br"){const k=n.getAttribute("class")||"";if(/\b(arabic|ar)\b/.test(k)||(tag==="p"&&isAr(n.textContent)))el.className="q";walk(n,el)}to.appendChild(el)})};
+  walk(doc.body.firstChild,box)}
+const TF={a:0,b:0,id:"",src:"16",seq:0};
+function tafOpen(a,b,id){let el=$("rtaf");try{const v=localStorage.getItem("tikrar-tafsir");if(v==="none"||TAFS.some(x=>x[0]===v))TF.src=v}catch(e){}
+  if(!el){el=document.createElement("div");el.id="rtaf";el.className="rgo";el.setAttribute("role","dialog");document.body.appendChild(el);
+    el.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(!t)return;const k=t.dataset.t;if(k==="x")tafClose();else if(k==="retry")tafDraw();else if(k==="done"){const id=TF.id;tafClose();act("taf",{id:id})}});
+    el.addEventListener("change",e=>{if(e.target.id==="rtf-s"){TF.src=e.target.value;try{localStorage.setItem("tikrar-tafsir",TF.src)}catch(x){}tafDraw()}})}
+  TF.a=a;TF.b=Math.min(b,a+79);TF.id=id||"";el.hidden=false;el.setAttribute("aria-label","Tafseer of "+rl(TF.a,TF.b));
+  el.innerHTML='<div class="rgo-in"><div class="rtf-top"><button class="btn" data-t="x">Close</button><h2>'+esc(rl(TF.a,TF.b))+'</h2></div><div class="rtf-src"><select id="rtf-s" aria-label="Tafseer">'+TAFS.map(x=>'<option value="'+x[0]+'"'+(x[0]===TF.src?" selected":"")+">"+x[1]+", "+x[2]+"</option>").join("")+'<option value="none"'+(TF.src==="none"?" selected":"")+'>Translation only</option></select></div><div class="rtf-body" id="rtf-b"></div></div>';tafDraw()}
+function tafClose(){const el=$("rtaf");if(el){el.hidden=true;TF.seq++}}
+async function tafDraw(){const my=++TF.seq,box=$("rtf-b"),src=TF.src,T=TAFS.find(x=>x[0]===src),ss=[];for(let i=TF.a;i<=TF.b;i++)if(!ss.includes(AS[i]))ss.push(AS[i]);
+  box.scrollTop=0;box.innerHTML='<p class="rgo-none">Loading…</p>';let tr={},tf={},qu={};
+  try{await Promise.all(ss.map(async s=>{tr[s]=await tafSurah("tr",s);if(T)tf[s]=await tafSurah(src,s)}))}
+  catch(e){if(my!==TF.seq)return;box.innerHTML='<p class="rgo-none">This could not load. Check your connection.</p><button class="btn pri tall" data-t="retry">Try again</button>';return}
+  /* the verse itself, from the same source as the mushaf pages. Left out if it cannot load */
+  try{const ps=[];for(let p=RP[TF.a];p<=RP[TF.b];p++)ps.push(p);(await Promise.all(ps.map(rdWords))).forEach(W=>W.forEach(w=>{if(!w[2])(qu[w[1]]=qu[w[1]]||[]).push(w[3])}))}catch(e){qu={}}
+  if(my!==TF.seq)return;box.innerHTML="";const mk=(c,t)=>{const e=document.createElement("div");e.className=c;if(t!=null)e.textContent=t;return e};
+  for(let i=TF.a;i<=TF.b;i++){const s=AS[i],n=ayN(i),v=mk("tv");v.appendChild(mk("tv-k",SN[s]+" "+n));
+    if(qu[i]){const q=mk("tv-q",qu[i].join(" "));q.dir="rtl";q.lang="ar";v.appendChild(q)}
+    if(T)v.appendChild(mk("tv-lab","Saheeh International"));const t=mk("tv-tr");tafClean(tr[s][n-1],t);v.appendChild(t);
+    if(T){v.appendChild(mk("tv-lab",T[1]));let k=n;while(k>1&&!tf[s][k-1].trim())k--;const txt=tf[s][k-1];
+      if(!txt.trim())v.appendChild(mk("tv-n","The source has no entry for this verse."));
+      else if(k!==n&&sOff[s]+k-1>=TF.a)v.appendChild(mk("tv-n","Explained together with verse "+k+", above."));
+      else{if(k!==n)v.appendChild(mk("tv-n","The source explains this verse together with verse "+k+":"));const d=mk("tv-t"+(T[4]==="ar"?" ar":""));if(T[4]==="ar"){d.dir="rtl";d.lang="ar"}tafClean(txt,d);v.appendChild(d)}}
+    box.appendChild(v)}
+  if(TF.id){const b=S.cur.find(x=>x.id===TF.id);if(b&&!b.t&&!DEMO&&!LOCKED){const f=mk("rtf-foot");f.innerHTML='<button class="btn pri tall" data-t="done">I have read it</button>';box.appendChild(f)}}}
+/* keeps a whole book on the phone */
+async function tafDownload(id){if(!TAF_ALL.some(x=>x[0]===id)||(TAFDL[id]&&!TAFDL[id].err))return;const d=TAFDL[id]={n:0,err:false};render();let next=0;
+  const note=()=>{const e=$("tdl-"+id);if(e&&!d.err)e.textContent="Downloading, "+d.n+" of 114 surahs"};
+  const worker=async()=>{while(next<NS&&!d.err){const s=next++;try{await tafFetch(tafUrl(id,s));d.n++;note()}catch(e){d.err=true}}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  if(!d.err){delete TAFDL[id];const g=tafGot();g[id]=1;try{localStorage.setItem("tikrar-tafdl",JSON.stringify(g))}catch(e){}}render()}
+async function tafRemove(id){if(!TAF_ALL.some(x=>x[0]===id))return;try{const c=await caches.open(TAFC);for(let s=0;s<NS;s++)await c.delete(tafUrl(id,s))}catch(e){}
+  const g=tafGot();delete g[id];try{localStorage.setItem("tikrar-tafdl",JSON.stringify(g))}catch(e){}delete TAFDL[id];render()}
+/* the choices for one verse, after pressing and holding it */
+function rdMenu(v){let el=$("rmenu");if(!el){el=document.createElement("div");el.id="rmenu";el.className="rmenu";document.body.appendChild(el);
+    el.addEventListener("click",e=>{const t=e.target.closest("[data-m]"),v=+el.dataset.v;if(!t&&e.target!==el)return;rdMenuClose();if(!t)return;
+      if(t.dataset.m==="play"){RD.msg="";rdPlay(v);rdHideSoon(1500)}else if(t.dataset.m==="taf"){if(RD.playing)rdStop();tafOpen(v,v,"")}})}
+  el.dataset.v=v;el.innerHTML='<div class="rmenu-in" role="dialog" aria-label="'+esc(SN[AS[v]])+" "+ayN(v)+'"><h2>'+esc(SN[AS[v]])+" "+ayN(v)+'</h2><button class="btn pri tall" data-m="play">Play from here</button><button class="btn tall" data-m="taf">Tafseer and translation</button><button class="btn ghost tall" data-m="x">Cancel</button></div>';el.hidden=false}
+function rdMenuClose(){const el=$("rmenu");if(el)el.hidden=true}
 /* ---------- go to: type a surah name in English or Arabic, a surah and verse, a page or a juz ---------- */
 const rgoNum=s=>s.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);
 const rgoEn=s=>s.toLowerCase().replace(/[^a-z]/g,"").replace(/ee/g,"i").replace(/oo|ou/g,"u").replace(/(.)\1+/g,"$1");
@@ -1052,7 +1142,7 @@ function rdBar(){if(RD.msg&&RD.msg!==RD.said){rdDock(true);if(RD.playing)rdHideS
   const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b)b.textContent=RD.playing?"Pause":(RD.ctx?"Play "+rl(r[0],r[1]):"Play this page");if(m)m.textContent=RD.msg;
   const t=$("r-now");if(t)t.textContent=RD.now>=0?SN[AS[RD.now]]+" "+ayN(RD.now):""}
 function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now);x.classList.toggle("hit",v===RD.hit)})}
-async function rdShow(){const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]],turning=el.querySelector(".pc");/* a page mid-turn is kept while the reader is redrawn under it */
+async function rdShow(){try{localStorage.setItem("tikrar-lastpage",RD.p)}catch(e){}const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]],turning=el.querySelector(".pc");/* a page mid-turn is kept while the reader is redrawn under it */
   el.innerHTML='<div class="rtop" id="rtop"'+(RD.bar?"":" inert")+'><button class="btn" data-r="close">Close</button><button class="rt" data-r="goto" aria-label="Go to a surah, verse or page. Now on page '+p+'"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></button><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rdock" id="rdock"'+(RD.bar?"":" inert")+'><div class="rmsg"><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div><div class="rbar"><button class="btn rnav" data-r="next" aria-label="Next page"'+(p>=NP?" disabled":"")+'>‹ Next</button><button class="btn pri" id="r-play" data-r="play"></button><button class="btn rnav" data-r="prev" aria-label="Previous page"'+(p<=1?" disabled":"")+">Back ›</button></div></div>";if(turning)el.appendChild(turning);el.classList.toggle("nobar",!RD.bar);
   rdBar();const x=await rdPaint($("rpage"),p,()=>my===RD.seq);if(my!==RD.seq)return;
   if(x==="plain")RD.msg="Showing plain text. The official page font could not load, so lines will not match the printed page.";
