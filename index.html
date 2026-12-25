@@ -464,7 +464,6 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 
 /* ---------- the palace: ivory and gold by day, midnight and gold by night, over a faint lattice of diamonds ---------- */
 body{background:radial-gradient(120% 55% at 50% -8%,var(--glow),transparent 70%),var(--pat),var(--bg);background-size:auto,64px 64px,auto}
-body::before{content:"";position:fixed;inset:6px 6px calc(6px + env(safe-area-inset-bottom));border:1px solid color-mix(in srgb,var(--g2) 70%,transparent);outline:1px solid color-mix(in srgb,var(--g2) 35%,transparent);outline-offset:3px;border-radius:14px;pointer-events:none;z-index:4}
 .dash,.dk,.card,.day,.group,.cal,.pdc,.tt{border-color:var(--line);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 28px -14px var(--shade)}
 .dash{position:relative;border-color:var(--g2);background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 90%,var(--g1)))}
 .dash::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--g2) 45%,transparent);border-radius:15px;pointer-events:none}
@@ -508,7 +507,7 @@ h1,h2,h3,.dwhere h2,.dk b,.pdc b,.tt b,.btn{text-wrap:balance}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="ar" aria-hidden="true">تكرار</span><h1>Tikrar</h1></div>
+    <div class="brand"><h1>Tikrar</h1></div>
     <div class="glance" id="glance"></div>
   </div>
 </header>
