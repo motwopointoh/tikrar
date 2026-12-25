@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tikrar">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131A30" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5EFE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070B1A" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -18,9 +18,10 @@
 <style>
 /* Phone-first single column. Lapis and gold from manuscript illumination; the one loud element is the bead ring that counts repetitions. */
 :root{
-  --bg:#F2F4F9; --surface:#FFFFFF; --ink:#131B33; --muted:#5B647D; --line:#D9DEEA;
-  --accent:#2747A6; --accent-soft:#E3E9FA; --on-accent:#FFFFFF;
-  --gold:#A9761A; --gold-soft:#F6ECD4; --cell:#E2E6F0; --known:#9FB1E8;
+  --bg:#F5EFE2; --surface:#FFFDF7; --ink:#141A33; --muted:#625F6B; --line:#E4D8BC;
+  --accent:#1F3B8F; --accent-soft:#E4E9F8; --on-accent:#FFFFFF;
+  --gold:#A67C1E; --gold-soft:#F5EACB; --cell:#ECE4D2; --known:#9FB1E8;
+  --g1:#F0DC9C; --g2:#CFA748; --g3:#A67C1E; --on-gold:#2B1F06; --glow:rgba(166,124,30,.13); --lat:rgba(166,124,30,.05); --shade:rgba(96,70,14,.09);
   --good:#1E7F5C; --warn:#B4610F; --bad:#B3303A;
   --display:"Reem Kufi","Hanken Grotesk",system-ui,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -29,16 +30,18 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0B1020; --surface:#131A30; --ink:#E9EDF8; --muted:#98A2BF; --line:#263052;
-    --accent:#8AA8FF; --accent-soft:#1C2850; --on-accent:#0B1020;
-    --gold:#E2B552; --gold-soft:#3A2F14; --cell:#1F2847; --known:#465A9C;
+    --bg:#070B1A; --surface:#10172F; --ink:#EEF0F8; --muted:#9CA3BD; --line:#2E3152;
+    --accent:#8FABFF; --accent-soft:#1B2750; --on-accent:#070B1A;
+    --gold:#E6C46A; --gold-soft:#372D12; --cell:#1D2545; --known:#465A9C;
+    --g1:#F6E3A6; --g2:#DDB659; --g3:#B88C2C; --on-gold:#241A04; --glow:rgba(230,196,106,.10); --lat:rgba(230,196,106,.035); --shade:rgba(0,0,0,.35);
     --good:#58C79C; --warn:#F0A04F; --bad:#F2858C; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B1020; --surface:#131A30; --ink:#E9EDF8; --muted:#98A2BF; --line:#263052;
-  --accent:#8AA8FF; --accent-soft:#1C2850; --on-accent:#0B1020;
-  --gold:#E2B552; --gold-soft:#3A2F14; --cell:#1F2847; --known:#465A9C;
+  --bg:#070B1A; --surface:#10172F; --ink:#EEF0F8; --muted:#9CA3BD; --line:#2E3152;
+  --accent:#8FABFF; --accent-soft:#1B2750; --on-accent:#070B1A;
+  --gold:#E6C46A; --gold-soft:#372D12; --cell:#1D2545; --known:#465A9C;
+  --g1:#F6E3A6; --g2:#DDB659; --g3:#B88C2C; --on-gold:#241A04; --glow:rgba(230,196,106,.10); --lat:rgba(230,196,106,.035); --shade:rgba(0,0,0,.35);
   --good:#58C79C; --warn:#F0A04F; --bad:#F2858C; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -441,6 +444,25 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 .drow{scroll-margin-top:12px}
 @keyframes pop{0%{transform:scale(.96);box-shadow:0 0 0 0 var(--good)}60%{transform:scale(1.01);box-shadow:0 0 0 6px transparent}100%{transform:none;box-shadow:none}}
 @keyframes tick{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* ---------- the palace: ivory and gold by day, midnight and gold by night, over a faint lattice of diamonds ---------- */
+body{background:radial-gradient(120% 55% at 50% -8%,var(--glow),transparent 70%),repeating-linear-gradient(45deg,var(--lat) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,var(--lat) 0 1px,transparent 1px 22px),var(--bg);background-attachment:fixed}
+.dash,.dk,.card,.day,.group,.cal,.pdc,.tt{border-color:var(--line);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 28px -14px var(--shade)}
+.dash{position:relative;border-color:var(--g2);background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 90%,var(--g1)))}
+.dash::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--g2) 45%,transparent);border-radius:15px;pointer-events:none}
+.btn.pri{background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));border-color:var(--g3);color:var(--on-gold);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 18px -10px var(--g3)}
+.chip.on{background:linear-gradient(180deg,var(--g1),var(--g2));border-color:var(--g3);color:var(--on-gold)}
+.brand .ar,.title{background:linear-gradient(180deg,var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.title{background-image:linear-gradient(180deg,var(--ink),var(--ink))}
+.title::after{content:"";display:block;width:92px;height:9px;margin:10px 0 2px;background:linear-gradient(90deg,var(--g2),var(--g2)) left center/36px 1px no-repeat,linear-gradient(90deg,var(--g2),var(--g2)) right center/36px 1px no-repeat,conic-gradient(from 45deg at 50% 50%,var(--g1) 0 25%,var(--g3) 0 50%,var(--g2) 0 75%,var(--g1) 0) center/9px 9px no-repeat;-webkit-background-clip:border-box;background-clip:border-box}
+.title::after{clip-path:polygon(0 0,39% 0,39% 50%,50% 0,61% 50%,61% 0,100% 0,100% 100%,61% 100%,61% 50%,50% 100%,39% 50%,39% 100%,0 100%)}
+.tabs{border-top-color:var(--g2);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs a[aria-current="page"]{color:var(--gold)}
+.dstats b,.dwhere h2,.pdc b,.calh b{letter-spacing:0}
+.meter i.on,.wd.now i,.jz30 u{background:linear-gradient(180deg,var(--g1),var(--g2))}
+.wd i{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
+.cd.now{box-shadow:inset 0 0 0 2px var(--g2)}
+.rdock .btn.pri,.rgo .btn.pri,.rmenu .btn.pri{box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
 </style>
 </head>
 <body>
