@@ -463,6 +463,31 @@ body{background:radial-gradient(120% 55% at 50% -8%,var(--glow),transparent 70%)
 .wd i{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
 .cd.now{box-shadow:inset 0 0 0 2px var(--g2)}
 .rdock .btn.pri,.rgo .btn.pri,.rmenu .btn.pri{box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+
+/* text never leaves one word alone on a last line */
+p,li,.sub,.lede,.banner span,.tt span,.dk b,.dk span,.pdc b,.btn,label,.field,.msl,.rgo-hint,.tv-n{text-wrap:pretty}
+h1,h2,h3,.dwhere h2,.dk b,.pdc b,.tt b,.btn{text-wrap:balance}
+.dstats span,.wd,.calg span{white-space:nowrap}
+/* portion slider */
+.pv{font-family:var(--display);font-size:22px;line-height:1.2}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.rng::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--g2) var(--p),var(--cell) var(--p));box-shadow:inset 0 0 0 1px var(--line)}
+.rng::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--g2) var(--p),var(--cell) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;border:2px solid var(--surface);background:radial-gradient(circle at 35% 30%,#fff,var(--g1) 35%,var(--g2) 70%,var(--g3));box-shadow:0 3px 10px -2px var(--g3)}
+.rng::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);background:radial-gradient(circle at 35% 30%,#fff,var(--g1) 35%,var(--g2) 70%,var(--g3))}
+.rng:focus{outline:none}.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}
+.lede{text-wrap:balance}.lede b{white-space:nowrap}
+.rngl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-6px}
+/* sparkles drift past as the page scrolls, and a band of light crosses the gold */
+.spk{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;contain:strict}
+.spk b{position:absolute;left:0;top:0;display:block;will-change:transform}
+.spk i{display:block;width:100%;height:100%;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);background:radial-gradient(circle,var(--g1) 0 18%,var(--g2) 45%,var(--g3));filter:drop-shadow(0 0 3px var(--g1));opacity:0;animation:twk var(--d) ease-in-out var(--w) infinite}
+.spk b.dm i{background:radial-gradient(circle,#fff 0 30%,#DCE8FF 60%,#9DB6F5)}
+.spk.mv i{animation-duration:calc(var(--d)*.45)}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:var(--o);transform:scale(1) rotate(45deg)}}
+.btn.pri,.chip.on,.dash{background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%),linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));background-size:260% 100%,100% 100%;background-position:var(--sh,130%) 0,0 0;background-repeat:no-repeat}
+.dash{background-image:linear-gradient(105deg,transparent 44%,color-mix(in srgb,var(--g1) 55%,transparent) 50%,transparent 56%),linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 90%,var(--g1)))}
+@media (prefers-reduced-motion:reduce){.spk{display:none}}
 </style>
 </head>
 <body>
@@ -725,7 +750,7 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   const ms=milestones(sim);let h="",wkv=0;for(let i=0;i<N;i++)if(C.st[i]===2&&C.dt[i]&&diffD(t,C.dt[i])<7&&C.dt[i]<=t)wkv++;
   if(!S.settings.setup)h+='<div class="banner"><span><b>Not set up yet.</b> Tell it what you already know and where you are starting.</span><a class="btn" href="#settings">Open settings</a></div>';
   /* dashboard */
-  h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+nf(Math.floor(s.pe+1e-6))+'</b><span>of 604 pages memorised</span></div><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+(rest&&ui.restWork!==t?"Rest day":nd+" of 4")+'</b><span>'+(rest&&ui.restWork!==t?"nothing due":"done today")+'</span></div><div><b class="num">'+nf(wkv)+"</b><span>verses memorised this week</span></div></div>"+goBtn+"</section>";
+  h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+nf(Math.floor(s.pe+1e-6))+'</b><span>of 604 pages</span></div><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+(rest&&ui.restWork!==t?"Rest day":nd+" of 4")+'</b><span>'+(rest&&ui.restWork!==t?"nothing due":"done today")+'</span></div><div><b class="num">'+nf(wkv)+"</b><span>verses this week</span></div></div>"+goBtn+"</section>";
   /* the last seven days, the next milestone and the finish date, and all thirty juz */
   {let wk="",on=0,mx=1;const ds=[];for(let k=6;k>=0;k--){const d=addD(t,-k),x=LOG[d],a=active(x)?1+(x.reps||0):0;ds.push([d,a]);mx=Math.max(mx,a);if(a)on++}
     ds.forEach(x=>{wk+='<div class="wd'+(x[0]===t?" now":"")+(isRest(x[0])?" off":"")+'"><span><i style="height:'+(x[1]?Math.max(18,Math.round(100*x[1]/mx)):0)+'%"></i></span>'+"SMTWTFS"[pd(x[0]).getDay()]+"</div>"});
@@ -770,7 +795,7 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
   const part=(o,d)=>new Intl.DateTimeFormat("en-AU",o).format(pd(d)),rowBy={};sim.rows.forEach((r,i)=>{rowBy[r.d]=i});
   const doneBy={};S.batches.forEach(b=>{(doneBy[b.d]=doneBy[b.d]||[]).push(b)});const msBy={};ms.forEach(m=>{(msBy[m.d]=msBy[m.d]||[]).push(m)});
   let h='<h1 class="title">Plan</h1><p class="lede">'+(sim.end?"At "+AMT_L[amt].toLowerCase()+" a session, you finish on <b>"+fDY(sim.end)+"</b>.":S.cur.length?"Your last batch is in progress.":"Every verse in your plan is complete.")+"</p>";
-  h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><div class="chips" role="group" aria-labelledby="pl-l">'+AMTS.map(a=>'<button class="chip'+(a===amt?" on":"")+'" data-act="amt" data-v="'+a+'" aria-pressed="'+(a===amt)+'">'+AMT_S[a]+"</button>").join("")+'</div><p class="sub">Tap a portion and every date below moves with it. '+nf(sim.left)+' verses to go. <a href="#settings">Rest days and starting point</a></p></div>';
+  h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><b class="pv" id="pl-v">'+AMT_L[amt]+'</b><input class="rng" id="pl-r" type="range" min="0" max="'+(AMTS.length-1)+'" step="1" value="'+Math.max(0,AMTS.indexOf(amt))+'" aria-labelledby="pl-l" aria-valuetext="'+AMT_L[amt]+'" style="--p:'+(100*Math.max(0,AMTS.indexOf(amt))/(AMTS.length-1))+'%"><div class="rngl" aria-hidden="true"><span>One verse</span><span>Two pages</span></div><p class="sub">Slide it and every date below moves with it. '+nf(sim.left)+' verses to go. <a href="#settings">Rest days and starting point</a></p></div>';
   /* the month: a dot on each day with new memorisation, a star on each milestone. Tap a day to see what falls on it */
   const off=ui.pm|0,base=pd(t.slice(0,8)+"01"),first=new Date(base.getFullYear(),base.getMonth()+off,1),y=first.getFullYear(),m=first.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,iso=d=>y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),sel=ui.pd||t;
   h+='<section class="cal"><div class="calh"><button class="btn" data-act="pm" data-v="-1" aria-label="Previous month">‹</button><b>'+new Intl.DateTimeFormat("en-AU",{month:"long",year:"numeric"}).format(first)+'</b><button class="btn" data-act="pm" data-v="1" aria-label="Next month">›</button></div><div class="calg" aria-hidden="true">'+["M","T","W","T","F","S","S"].map(x=>"<span>"+x+"</span>").join("")+'</div><div class="calg">';
@@ -906,6 +931,14 @@ function vSettings(){const st=S.settings,sec=ui.sec;let kv=0,kp=0;S.known.forEac
   if(sec==="demo")h+='<div class="gbody"><p class="sub">Loads a pretend month so you can see the charts filled in. Your own record is untouched.</p><button class="btn" data-act="demo">'+(DEMO?"Back to my own data":"Show sample data")+"</button></div>";
   h+="</div></div>";
   return h}
+/* ---------- sparkles and shine, driven by scrolling. Off when Reduce Motion is on ---------- */
+setTimeout(function(){if(reduced())return;const L=document.createElement("div");L.className="spk";L.setAttribute("aria-hidden","true");const P=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let k=0;k<22;k++){const b=document.createElement("b"),sz=11+rnd()*15;b.style.width=b.style.height=sz.toFixed(1)+"px";if(k%4===3)b.className="dm";
+    b.style.setProperty("--d",(2.6+rnd()*3.4).toFixed(2)+"s");b.style.setProperty("--w",(-rnd()*6).toFixed(2)+"s");b.style.setProperty("--o",(.75+rnd()*.25).toFixed(2));b.appendChild(document.createElement("i"));L.appendChild(b);P.push({el:b,x:rnd(),y:rnd(),r:.18+rnd()*.5})}
+  let raf=0,stop=0;const place=()=>{raf=0;const W=innerWidth,H=innerHeight+60,y0=window.scrollY||0;P.forEach(p=>{const y=((p.y*H-y0*p.r)%H+H)%H-30;p.el.style.transform="translate3d("+(p.x*(W-20)).toFixed(1)+"px,"+y.toFixed(1)+"px,0)"});
+    document.documentElement.style.setProperty("--sh",(130-((y0*.35)%260))+"%")};
+  const on=()=>{if(!raf)raf=requestAnimationFrame(place);L.classList.add("mv");clearTimeout(stop);stop=setTimeout(()=>L.classList.remove("mv"),260)};
+  addEventListener("scroll",on,{passive:true});addEventListener("resize",on);document.body.appendChild(L);place()},0);
 /* ---------- render and actions ---------- */
 let RENDERING=false;
 function render(){if(RENDERING)return;RENDERING=true;try{render2()}finally{RENDERING=false}}
@@ -962,7 +995,7 @@ function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="open"){const cur=ui.open;ui.open=cur===id?"none":id;if(cur==null){/* first tap on the auto-opened row closes it */const el=document.querySelector('.drow[data-id="'+id+'"]');if(el&&el.getAttribute("aria-expanded")==="true")ui.open="none"}ui.adding=false;ui.step=null;const nxt=ui.open,pan=document.querySelector(".day .panel"),go=()=>{ui.panBusy=false;ui.open=nxt;ui.panAnim=nxt!=="none";ui.lastStep=null;render()};
     if(ui.panBusy)return;if(pan&&!reduced()){ui.open=cur;ui.panBusy=true;secAnim(pan,false,go)}else go();return}
   if(a==="jump"){ui.open=id;ui.adding=false;ui.panAnim=!document.querySelector('#row-'+id+'[aria-expanded="true"]');ui.lastStep=null;render();const el=$("row-"+id);if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"});return}
-  if(a==="amt"){if(LOCKED)return;const v=+ds.v;S.settings.amount=AMTS.includes(v)?v:.5;ui.form=null;commit();return}
+  if(a==="pamt"){if(LOCKED)return;const v=+ds.v;S.settings.amount=AMTS.includes(v)?v:.5;ui.form=null;commit();return}
   if(a==="restwork"){ui.restWork=t;render();return}
   if(a==="step"){const i=+ds.v;ui.step=ui.step&&ui.step.id===id&&ui.step.i===i?null:{id:id,i:i};render();return}
   if(a==="read"){const b2=S.cur.find(x=>x.id===id)||S.batches.find(x=>x.id===id);if(b2)rdOpen(AP[b2.a],{a:b2.a,b:b2.b,id:S.cur.includes(b2)?b2.id:""});else rdOpen(p||(nextStart(C.st)>=0?RP[nextStart(C.st)]:1),null);return}
@@ -1020,7 +1053,8 @@ function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   commit()}
 function pickVal(cur,part,val){let s=AS[cur],a=ayN(cur);if(part==="s"){s=clamp(val|0,0,NS-1);a=1}else a=clamp(val|0,1,AY[s]);return sOff[s]+a-1}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(el&&!el.disabled)act(el.dataset.act,el.dataset)});
-document.addEventListener("change",e=>{if(RENDERING)return;const el=e.target,dp=el.dataset.pick;
+document.addEventListener("input",e=>{const el=e.target;if(el.id!=="pl-r")return;const v=AMTS[+el.value];el.style.setProperty("--p",100*el.value/(AMTS.length-1)+"%");const l=$("pl-v");if(l&&v!=null)l.textContent=AMT_L[v]});
+document.addEventListener("change",e=>{if(RENDERING)return;const el=e.target,dp=el.dataset.pick;if(el.id==="pl-r"){act("pamt",{v:AMTS[+el.value]});const n=$("pl-r");if(n)n.focus();return}
   if(el.id==="f-file"){const f=el.files&&el.files[0];if(f)f.text().then(x=>{$("f-imp").value=x;act("import",{})});return}
   if(el.dataset.sf&&ui.sf){ui.sf[el.dataset.sf]=+el.value|0;return}
   if(el.dataset.ui){ui[el.dataset.ui]=el.value;return}
