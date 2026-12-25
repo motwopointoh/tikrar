@@ -300,11 +300,14 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .rpage.open{justify-content:center}
 .rpage.open .ml{height:2.2em}
 .rpage.open .ml.mh{height:1.7em;margin:0 0 .7em}
-.rflip{position:fixed;z-index:21;perspective:2800px;pointer-events:none}
-.rflip .rpage{width:100%;height:100%;background:var(--surface);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:right center;box-shadow:0 0 28px rgba(0,0,0,.22);animation:leaf .55s cubic-bezier(.45,.05,.55,.95) forwards}
-.rflip.back .rpage{transform-origin:left center;animation-name:leafb}
-@keyframes leaf{60%{filter:brightness(.88)}100%{transform:rotateY(96deg);filter:brightness(.8)}}
-@keyframes leafb{60%{filter:brightness(.88)}100%{transform:rotateY(-96deg);filter:brightness(.8)}}
+.rpage{touch-action:pan-y}
+.pc{position:fixed;z-index:21;pointer-events:none}
+.pc .rpage{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--surface)}
+.pc-sh,.pc-clip{position:absolute;left:0;top:0;width:100%;height:100%}
+.pc-sh{filter:drop-shadow(0 0 9px rgba(0,0,0,.38))}
+.pc-back{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:var(--surface);background:color-mix(in srgb,var(--surface) 86%,#8a93ad);overflow:hidden}
+.pc-ghost{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.09}
+.pc-grad{position:absolute;left:0;top:0;width:100%;height:3000px;margin-top:-1500px;transform-origin:0 1500px;background:linear-gradient(90deg,rgba(0,0,0,.26),rgba(0,0,0,.08) 5%,rgba(255,255,255,.1) 13%,rgba(0,0,0,.03) 38%,rgba(0,0,0,.14))}
 .mw{cursor:pointer;border-radius:4px}
 .mw.inb{background:var(--gold-soft)}
 .mw.now{background:var(--accent);color:var(--on-accent)}
@@ -897,8 +900,17 @@ const RECITERS=[["ar.alafasy","Mishary Alafasy"],["ar.husary","Mahmoud Al-Husary
 try{const e=localStorage.getItem("tikrar-reciter");if(RECITERS.some(x=>x[0]===e))RD.ed=e}catch(e){}
 function rdEl(){let el=$("reader");if(!el.dataset.on){el.dataset.on="1";el.addEventListener("click",rdClick);el.addEventListener("change",e=>{if(e.target.id==="r-ed"){RD.ed=RECITERS.some(x=>x[0]===e.target.value)?e.target.value:"ar.alafasy";try{localStorage.setItem("tikrar-reciter",RD.ed)}catch(x){}RD.alt=false;rdStop()}
     if(e.target.id==="r-sp"){RD.sp=SPEEDS.includes(+e.target.value)?+e.target.value:1;try{localStorage.setItem("tikrar-speed",RD.sp)}catch(x){}if(RD.audio)RD.audio.defaultPlaybackRate=RD.audio.playbackRate=RD.sp}});
-    let sx=0,sy=0;el.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-    el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50&&e.target.closest("#rpage"))rdGo(RD.p+(dx>0?1:-1))},{passive:true})}
+    /* the finger drives the page curl. Listeners sit on the touched element itself, because the page under it is redrawn mid-turn */
+    el.addEventListener("touchstart",e=>{const tg=e.target;if(e.touches.length!==1||!tg.closest||!tg.closest("#rpage")||tg.closest(".mflow"))return;
+      const sx=e.touches[0].clientX,sy=e.touches[0].clientY;let T=null,dead=false,lx=sx,lt=e.timeStamp,vx=0;
+      const mv=ev=>{const c=ev.touches[0];if(!c||dead)return;const dx=c.clientX-sx,dy=c.clientY-sy;
+        if(!T){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;curlKill();const q=RD.p+(dx>0?1:-1);if(Math.abs(dy)>Math.abs(dx)||reduced()||q<1||q>NP){dead=true;return}
+          if(RD.playing)rdStop();T=curlStart(q);if(!T){dead=true;return}}
+        if(ev.cancelable)ev.preventDefault();if(ev.timeStamp>lt){vx=.6*vx+.4*(c.clientX-lx)/(ev.timeStamp-lt);lx=c.clientX;lt=ev.timeStamp}curlDrag(T,dx,c.clientY)};
+      const up=ev=>{tg.removeEventListener("touchmove",mv);tg.removeEventListener("touchend",up);tg.removeEventListener("touchcancel",up);const c=ev.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;
+        /* a finger that paused before lifting is not a flick */
+        if(T)curlRelease(T,ev.type==="touchcancel"?-9:ev.timeStamp-lt>90?0:vx);else if(reduced()&&Math.abs(dx)>70&&Math.abs(dy)<50)rdGo(RD.p+(dx>0?1:-1))};
+      tg.addEventListener("touchmove",mv,{passive:false});tg.addEventListener("touchend",up);tg.addEventListener("touchcancel",up)},{passive:true})}
   return el}
 const once=(box,p,f)=>box[p]||(box[p]=f(p).catch(e=>{delete box[p];throw e}));
 /* p here is the source's own page number, the same as PG */
@@ -925,28 +937,64 @@ function rdHead(s,nm){return'<div class="ml mh" role="heading" aria-level="2" ar
 async function rdBasmala(){const[w,f]=await Promise.all([rdData(1),rdFont(1)]),b=w.filter(x=>x[1]===0&&!x[2]);
   return f?'<span style="font-family:'+f+'">'+b.map(x=>esc(x[0])).join("")+"</span>":esc(b.map(x=>x[3]).join(" "))}
 function rdRange(){return RD.ctx?[RD.ctx.a,RD.ctx.b]:[rS[RD.p],rE[RD.p]]}
-function rdOpen(p,ctx){const el=rdEl();RD.p=ctx?RP[ctx.a]:clamp(p|0,1,NP);RD.ctx=ctx||null;RD.heard=-1;RD.now=-1;RD.msg="";el.hidden=false;document.body.style.overflow="hidden";rdShow()}
-function rdClose(){const fl=document.querySelector(".rflip");if(fl)fl.remove();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
-/* the page being left lifts and turns over like a leaf; forward turns to the right, as an Arabic book does */
-function rdFlip(fwd){const old=document.querySelector(".rflip");if(old)old.remove();const pg=$("rpage");if(!pg||!pg.querySelector(".ml")||reduced())return;
-  const b=pg.getBoundingClientRect(),w=document.createElement("div"),c=pg.cloneNode(true);c.removeAttribute("id");w.className="rflip"+(fwd?"":" back");w.setAttribute("aria-hidden","true");
-  w.style.cssText="left:"+b.left+"px;top:"+b.top+"px;width:"+b.width+"px;height:"+b.height+"px";w.appendChild(c);document.body.appendChild(w);/* outside the reader, which is redrawn underneath */
-  const done=()=>w.remove();c.addEventListener("animationend",done);setTimeout(done,900)}
-function rdGo(p){if(p<1||p>NP)return;if(RD.playing)rdStop();rdFlip(p>RD.p);RD.p=p;RD.msg="";rdShow()}
+function rdOpen(p,ctx){const el=rdEl();RD.p=ctx?RP[ctx.a]:clamp(p|0,1,NP);RD.ctx=ctx||null;RD.heard=-1;RD.now=-1;RD.msg="";el.hidden=false;document.body.style.overflow="hidden";curlKill();rdShow()}
+function rdClose(){curlKill();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
+/* ---------- page curl ----------
+   The sheet being turned is folded along a line that follows the finger. Right of the line it lies flat; the part
+   left of the line is mirrored across it and shown as the back of the paper. Going forward, the sheet is the page
+   you are on and the next page is already drawn underneath. Going back, the sheet is the previous page, which
+   comes over the top of the page you are on. */
+let TURN=null;const CURL=.6;/* the turned-back part is lifted towards you, so it looks this much narrower than if it lay flat */
+function curlStart(q){curlKill();const pg=$("rpage");if(!pg||q<1||q>NP||q===RD.p)return null;
+  const b=pg.getBoundingClientRect(),fwd=q>RD.p,el=document.createElement("div");let sheet;
+  if(fwd){sheet=pg.cloneNode(true);sheet.removeAttribute("id")}else{sheet=document.createElement("div");sheet.className="rpage";sheet.dir="rtl";sheet.lang="ar"}
+  el.className="pc";el.setAttribute("aria-hidden","true");el.style.cssText="left:"+b.left+"px;top:"+b.top+"px;width:"+b.width+"px;height:"+b.height+"px";
+  el.innerHTML='<div class="pc-sh"><div class="pc-clip"><div class="pc-back"><div class="pc-ghost"></div><i class="pc-grad"></i></div></div></div>';el.insertBefore(sheet,el.firstChild);document.body.appendChild(el);
+  const T={q:q,old:RD.p,fwd:fwd,W:b.width,H:b.height,top:b.top,el:el,sheet:sheet,clip:el.querySelector(".pc-clip"),back:el.querySelector(".pc-back"),grad:el.querySelector(".pc-grad"),raf:0,commit:false,xf:0,th:0};
+  /* a faint mirror image of the print shows through the back of the paper */
+  const ghost=()=>{const g=sheet.cloneNode(true);g.style.clipPath=g.style.webkitClipPath="";const box=el.querySelector(".pc-ghost");box.innerHTML="";box.appendChild(g)};
+  TURN=T;curlSet(T,fwd?0:T.W,0);
+  if(fwd){ghost();RD.p=q;RD.msg="";rdShow()}
+  else rdPaint(sheet,q,()=>TURN===T).then(x=>{if(TURN===T&&x){rdMark(sheet);ghost()}});
+  return T}
+function curlSet(T,xf,th){T.xf=xf;T.th=th;const W=T.W,H=T.H,P=90,tn=Math.tan(th),nx=Math.cos(th),ny=-Math.sin(th),c=1+CURL,k=c*(xf*nx+H/2*ny),f=x=>x.toFixed(2);
+  const poly="polygon("+f(xf-(P+H/2)*tn)+"px "+(-P)+"px,"+f(W)+"px "+(-P)+"px,"+f(W)+"px "+f(H+P)+"px,"+f(xf+(P+H/2)*tn)+"px "+f(H+P)+"px)";
+  T.sheet.style.clipPath=T.sheet.style.webkitClipPath=poly;T.clip.style.clipPath=T.clip.style.webkitClipPath=poly;
+  T.back.style.transform="matrix("+[1-c*nx*nx,-c*nx*ny,-c*nx*ny,1-c*ny*ny,k*nx,k*ny].map(x=>x.toFixed(5)).join(",")+")";
+  T.grad.style.transform="translate("+f(xf)+"px,"+f(H/2)+"px) rotate("+(Math.PI-th).toFixed(5)+"rad)"}
+/* the fold may lean towards the finger, but never so far that it would tear the page off its spine on the right */
+const curlLean=(T,xf,k)=>{const m=Math.atan(2*(T.W-xf)/T.H)*.9;return clamp(k*.32*Math.min(1,xf/(T.W*.22)),-m,m)};
+function curlDrag(T,dx,y){if(TURN!==T)return;const d=clamp(1.05*(T.fwd?dx:-dx)/T.W,0,1),xf=T.fwd?d*T.W:T.W-d*T.W;curlSet(T,xf,curlLean(T,xf,clamp((y-T.top-T.H/2)/(T.H/2),-1,1)))}
+function curlRun(T,to,ms,lean){cancelAnimationFrame(T.raf);const x0=T.xf,t0=T.th,s=performance.now();
+  const step=now=>{if(TURN!==T)return;const u=clamp((now-s)/ms,0,1),e=lean?u*u*(3-2*u):1-Math.pow(1-u,3),xf=x0+(to-x0)*e;curlSet(T,xf,lean?curlLean(T,xf,lean*Math.sin(Math.PI*u)):t0*(1-e));
+    if(u<1)T.raf=requestAnimationFrame(step);else curlDone(T)};T.raf=requestAnimationFrame(step)}
+function curlRelease(T,vx){if(TURN!==T)return;const d=T.fwd?T.xf/T.W:1-T.xf/T.W,v=T.fwd?vx:-vx;T.commit=v>.35||(d>.4&&v>-.2);
+  const to=T.commit===T.fwd?T.W:0;curlRun(T,to,160+280*Math.abs(to-T.xf)/T.W,0)}
+function curlDone(T){if(TURN!==T)return;TURN=null;cancelAnimationFrame(T.raf);const rm=()=>T.el.remove();
+  if(T.fwd){if(T.commit)rm();else{RD.p=T.old;rdShow().then(rm,rm)}}
+  else if(T.commit){RD.p=T.q;RD.msg="";rdShow().then(rm,rm)}else rm()}
+function curlKill(){if(TURN)curlDone(TURN)}
+function rdTurn(q){const pg=$("rpage");if(q===RD.p)return;if(reduced()||!pg||!pg.querySelector(".ml")){curlKill();RD.p=q;rdShow();return}
+  const T=curlStart(q);if(!T)return;T.commit=true;curlRun(T,T.fwd?T.W:0,620,.5)}
+function rdGo(p){if(p<1||p>NP)return;if(RD.playing)rdStop();RD.msg="";rdTurn(p)}
 function rdBar(){const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b)b.textContent=RD.playing?"Pause":(RD.ctx?"Play "+rl(r[0],r[1]):"Play this page");if(m)m.textContent=RD.msg;
   const t=$("r-now");if(t)t.textContent=RD.now>=0?SN[AS[RD.now]]+" "+ayN(RD.now):""}
-function rdMark(){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;document.querySelectorAll("#rpage .mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now)})}
+function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now)})}
 async function rdShow(){const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]];
   el.innerHTML='<div class="rtop"><button class="btn" data-r="close">Close</button><div class="rt"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></div><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rmsg"><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div><div class="rbar"><button class="btn rnav" data-r="next" aria-label="Next page"'+(p>=NP?" disabled":"")+'>‹ Next</button><button class="btn pri" id="r-play" data-r="play"></button><button class="btn rnav" data-r="prev" aria-label="Previous page"'+(p<=1?" disabled":"")+">Back ›</button></div>";
-  rdBar();let words,font="",bsm="",nm="";
+  rdBar();const x=await rdPaint($("rpage"),p,()=>my===RD.seq);if(my!==RD.seq)return;
+  if(x==="plain")RD.msg="Showing plain text. The official page font could not load, so lines will not match the printed page.";
+  rdBar();rdMark();
+  if(RD.ctx&&p<RP[RD.ctx.b]){rdWords(p+1).catch(()=>{});rdFont(p+1)}}
+/* draws page p into pg, which must already be on screen at its final size. Answers "page", "plain" or "" */
+async function rdPaint(pg,p,alive){let words,font="",bsm="",nm="";
   try{let b=p<NP&&ayN(rE[p]+1)===1;for(let i=rS[p];i<=rE[p];i++)if(ayN(i)===1)b=true;
     [words,font,bsm,nm]=await Promise.all([rdWords(p),rdFont(p),b?rdBasmala():"",rdNames()])}
-  catch(e){if(my!==RD.seq)return;$("rpage").innerHTML='<p class="rload" dir="ltr">This page could not be loaded. Pages need an internet connection the first time you open them.</p><p class="rload" dir="ltr"><button class="btn" data-r="retry">Try again</button></p>';return}
-  if(my!==RD.seq)return;
-  const pg=$("rpage");
+  catch(e){if(alive())pg.innerHTML='<p class="rload" dir="ltr">This page could not be loaded. Pages need an internet connection the first time you open them.</p><p class="rload" dir="ltr"><button class="btn" data-r="retry">Try again</button></p>';return""}
+  if(!alive())return"";
   const span=w=>'<span class="mw'+(w[2]?" me":"")+'" data-v="'+w[1]+'">'+esc(font?w[0]:w[3])+"</span>";
   if(!font){let h='<div class="mflow">',last=-1;words.forEach(w=>{if(w[1]!==last){last=w[1];if(ayN(w[1])===1){h+='<div class="mh">سورة '+SA[AS[w[1]]]+"</div>";if(AS[w[1]]!==0&&AS[w[1]]!==8)h+='<div class="mb">'+bsm+"</div>"}}h+=w[2]?'<span class="mw me" data-v="'+w[1]+'"> ﴿'+esc(w[3])+"﴾ </span>":span(w)+" "});
-    pg.innerHTML=h+"</div>";RD.msg="Showing plain text. The official page font could not load, so lines will not match the printed page.";rdBar();rdMark();return}
+    pg.innerHTML=h+"</div>";return"plain"}
   const L={};words.forEach(w=>{(L[w[4]]=L[w[4]]||[]).push(w)});const N=p<=2?8:15,first=l=>L[l]&&L[l][0];let h="";
   for(let l=1;l<=N;l++){if(L[l]){h+='<div class="ml g" style="font-family:'+font+'"><span class="mi">'+L[l].map(span).join("")+"</span></div>";continue}
     let nx=l+1;while(nx<=N&&!L[nx])nx++;const gap=nx-l,f=nx<=N?first(nx):null,sIdx=f?AS[f[1]]:Math.min(NS-1,AS[rE[p]]+1),isStart=f?ayN(f[1])===1&&L[nx].findIndex(w=>w[1]===f[1])===0:true,noB=sIdx===0||sIdx===8;
@@ -959,8 +1007,7 @@ async function rdShow(){const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]];
   if(mx>0){const cs=getComputedStyle(pg),aw=pg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
     const fs=Math.max(10,Math.min(40*aw/mx*.985,ah/(N*(p<=2?2.4:1.78))));pg.style.fontSize=fs.toFixed(2)+"px";/* full lines run edge to edge; the short last lines of a surah, and pages 1 and 2, are centred as printed */
     const full=ws.slice().sort((a,b)=>a-b)[ws.length>>1];mis.forEach((x,i)=>{x.classList.add(p>2&&ws[i]/full>.9?"mj":"mc")})}
-  rdBar();rdMark();
-  if(RD.ctx&&p<RP[RD.ctx.b]){rdWords(p+1).catch(()=>{});rdFont(p+1)}}
+  return"page"}
 function rdUrl(i){return RD.alt?"https://verses.quran.foundation/Alafasy/mp3/"+String(AS[i]+1).padStart(3,"0")+String(ayN(i)).padStart(3,"0")+".mp3":"https://cdn.islamic.network/quran/audio/128/"+RD.ed+"/"+(i+1)+".mp3"}
 function rdAudio(){if(RD.audio)return RD.audio;const a=new Audio();a.preload="auto";a.defaultPlaybackRate=RD.sp;
   /* iPhones can drop the speed when the next verse loads, so it is set again each time */
@@ -971,7 +1018,7 @@ function rdAudio(){if(RD.audio)return RD.audio;const a=new Audio();a.preload="au
 function rdTry(){const my=++RD.tok;RD.audio.play().catch(e=>{if(my!==RD.tok||!e||e.name!=="NotAllowedError")return;RD.playing=false;RD.msg="Tap play to start the audio.";rdBar()})}
 /* the sound starts first and the page turns after it: iPhones only allow audio that starts inside the tap */
 function rdPlay(i){const a=rdAudio();if(i===rdRange()[0])RD.alt=false;RD.now=i;RD.playing=true;a.src=rdUrl(i);rdTry();rdSee()}
-function rdSee(){if(RP[RD.now]!==RD.p){rdFlip(RP[RD.now]>RD.p);RD.p=RP[RD.now];rdShow()}else{rdMark();rdBar()}}
+function rdSee(){if(RP[RD.now]!==RD.p)rdTurn(RP[RD.now]);else{rdMark();rdBar()}}
 function rdStop(){if(RD.audio){RD.audio.pause()}RD.playing=false;rdBar()}
 function rdPassDone(){RD.playing=false;const r=rdRange(),full=RD.heard===r[1];RD.now=-1;if(full)RD.heard=-1;rdMark();
   if(RD.ctx&&RD.ctx.id&&!DEMO&&!LOCKED){const b=S.cur.find(x=>x.id===RD.ctx.id);if(b){const LN=b.m==="m"?1:3;if(b.l<LN&&!full)RD.msg="Not counted as a listen, because some verses were skipped.";else if(b.l<LN){b.l++;ui.pop={id:b.id,k:"l"};commit();RD.msg="Listen "+b.l+" of "+LN+" counted.";rdBar();if(b.l<LN){rdPlay(r[0]);return}RD.msg="All "+LN+(LN===1?" listen":" listens")+" done."}}}
