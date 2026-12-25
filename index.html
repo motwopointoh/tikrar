@@ -217,6 +217,39 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .hrow{padding:14px 0;border-top:1px solid var(--line)}
 .hrow:first-child{border-top:0;padding-top:0}
 .hrow b{font-size:16px}
+.pset{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.tl{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:54px 30px minmax(0,1fr);column-gap:6px}
+.td{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-top:1px}
+.td span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.2}
+.td b{font-family:var(--display);font-size:24px;line-height:1.05}
+.th{position:relative}
+.th::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.tl>.tr:first-child .th::before{top:22px}
+.tl>.tr:last-child .th::before{bottom:auto;height:22px}
+.th .bead,.th .star{position:absolute;left:50%;top:16px}
+.bead{width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--surface);border:2px solid var(--known)}
+.star,.star::after{width:13px;height:13px;background:var(--gold);border-radius:2px}
+.star{margin-left:-6.5px}.star::after{content:"";position:absolute;inset:0;transform:rotate(45deg)}
+.tb{padding:12px 0 22px 4px;min-width:0}
+.tb>b{font-size:16.5px;display:block}
+.tb .sub{margin-top:3px}
+.msl{color:var(--gold);font-weight:700;font-size:14.5px;margin-top:2px}
+.tr.today .td span{color:var(--accent)}
+.tr.today .bead{width:18px;height:18px;margin-left:-9px;top:13px;background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.tr.today .tb>b{font-family:var(--display);font-size:20px;line-height:1.25}
+.tr.rest .bead{width:6px;height:6px;margin-left:-3px;top:19px;border:0;background:var(--line)}
+.tr.rest .td b,.tr.rest .tb>b{color:var(--muted);font-weight:500}
+.tr.rest .tb{padding-bottom:14px}
+.tr.mon .tb{padding:6px 0 6px 4px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tr.gap .th::before{background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 9px)}
+.tr.gap .tb{padding:0 0 0 4px;align-self:center;font-size:13px;color:var(--muted)}
+.tr.far .td b{font-family:var(--body);font-size:14.5px;line-height:1.3;white-space:nowrap}
+.tr.far .td{padding-top:12px}
+.tr.far .tb{padding-bottom:14px}
+.tr.end .star,.tr.end .star::after{width:18px;height:18px}.tr.end .star{margin-left:-9px;top:13px}
+.tr.end .tb>b{font-family:var(--display);font-size:20px}
+@media (prefers-reduced-motion:no-preference){.tl.in .tr:nth-child(-n+9) .bead,.tl.in .tr:nth-child(-n+9) .star{animation:bead .4s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i,0)*45ms + 120ms)}}
 #save{font-size:13px;color:var(--muted);margin-top:18px}
 @media (prefers-reduced-motion:no-preference){
   .track i,.pip,.bd{transition:background .15s,fill .15s,width .25s}
@@ -258,11 +291,15 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .ml .mi{display:inline-flex;white-space:nowrap;line-height:1.78}
 .ml .mi.mj{display:flex;width:100%;justify-content:space-between}
 .ml .mi.mc{display:flex;width:100%;justify-content:center}
-.ml.mh{font-family:var(--arabic);font-size:.62em;font-weight:700;border:1px solid var(--gold);border-radius:8px;background:var(--gold-soft);height:1.9em;margin:.35em 0}
+.ml.mh{position:relative;height:1.5em;margin:.14em 0;color:var(--gold);align-items:stretch;direction:ltr}
+.mh svg{height:100%;display:block;flex:none;overflow:visible}.mh svg.mid{flex:1;min-width:0;margin:0 -1px}.mh svg.flip{transform:scaleX(-1)}
+.mh path{fill:var(--gold-soft);stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke}.mh path.in{fill:none;stroke-width:.9}.mh circle{fill:currentColor}
+.mh .hn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1.08em;line-height:1}
+.mh .hn.plain{font-family:var(--arabic);font-size:.6em;font-weight:700}
 .ml.mb{font-family:var(--arabic)}
 .rpage.open{justify-content:center}
 .rpage.open .ml{height:2.2em}
-.rpage.open .ml.mh{height:1.9em;margin:0 0 .8em}
+.rpage.open .ml.mh{height:1.7em;margin:0 0 .7em}
 .mw{cursor:pointer;border-radius:4px}
 .mw.inb{background:var(--gold-soft)}
 .mw.now{background:var(--accent);color:var(--on-accent)}
@@ -468,12 +505,12 @@ function simulate(){const t=today(),st=C.st.slice(),dt=C.dt.slice(),ch=[],amt=S.
     rows.push({d:d,rest:rest&&!list.length,list:list});i++;
     if(d>=wd&&next()<0)break}
   return{rows:rows,dt:dt,ch:ch,end:ch.length?ch[ch.length-1].d:null,left:left}}
-function milestones(sim){const t=today(),out=[];
+function milestones(sim,all){const t=today(),out=[];
   const span=(x,y)=>{let mx="",open=false;for(let i=x;i<=y;i++){const d=sim.dt[i];if(d){if(d>mx)mx=d}else if(!(C.st[i]===1&&!S.settings.masterKnown))return null;if(C.st[i]!==2)open=true}return open&&mx>=t?mx:null};
   const first=S.cur[0]||sim.ch[0];
   if(first){const s=AS[first.a],d=span(sOff[s],sOff[s+1]-1);if(d)out.push({label:"Finish Surah "+SN[s],d:d})}
   const jz=[];for(let j=0;j<30;j++){const d=span(pgStart[JZ[j]],pgEnd[jzEnd(j)]);if(d)jz.push({label:"Complete Juz "+(j+1),d:d})}
-  jz.sort((a,b)=>a.d<b.d?-1:1).slice(0,5).forEach(x=>out.push(x));
+  jz.sort((a,b)=>a.d<b.d?-1:1).slice(0,all?30:5).forEach(x=>out.push(x));
   if(sim.end)out.push({label:"Complete the whole Quran",d:sim.end});
   return out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 function stats(){const t=today();let cov=0,done=0,known=0,pe=0,mad=0,v30=0;const th=new Array(8).fill(0),su=new Array(NS).fill(0),pg=new Array(NP+1).fill(0);
@@ -590,20 +627,26 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
     h+="</div>"}
   h+="</div>";
   return h}
-function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim),pool=revPool().length,s=stats();
-  const all=S.batches.map(b=>({d:b.d})).concat(S.cur.map(()=>({d:workDay(t)})),sim.ch);
-  let h='<h1 class="title">Plan</h1><p class="lede">At '+AMT_L[S.settings.amount].toLowerCase()+" a session. It re-plans from wherever you actually finish.</p><div class=\"stack\">";
-  h+='<section class="card"><h2>Milestones</h2><div class="list" style="margin-top:6px">';
-  ms.forEach(m=>{const dd=diffD(m.d,t);h+='<div class="li"><span>'+esc(m.label)+'</span><span class="num" style="text-align:right"><b>'+fDY(m.d)+'</b><div class="sub">'+(dd===0?"today":"in "+nf(dd)+(dd===1?" day":" days"))+"</div></span></div>"});
-  if(!ms.length)h+='<div class="li"><span class="sub">Milestones appear once you have verses queued.</span></div>';
-  h+='</div></section><section class="card"><h2>Next 14 days</h2><div style="margin-top:10px">';
-  let prev=[];{let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)prev=S.batches.filter(b=>b.d===best)}
-  sim.rows.slice(0,14).forEach((r,i)=>{const c=all.filter(x=>x.d<r.d&&diffD(r.d,x.d)<=30).length,off=isRest(r.d),yp=off?[]:r.d===workDay(t)?yDue().concat(i?doneToday():[]):prev,ex=[];
+/* the plan as a thread of beads: one bead a day for two weeks, then a star at each milestone */
+const AMT_S={0:"One verse",0.25:"Quarter page",0.5:"Half page",1:"One page",2:"Two pages"};
+function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=revPool().length,s=stats(),amt=S.settings.amount,wd=workDay(t),an=ui.viewAnim;
+  const all=S.batches.map(b=>({d:b.d})).concat(S.cur.map(()=>({d:wd})),sim.ch);
+  const part=(o,d)=>new Intl.DateTimeFormat("en-AU",o).format(pd(d)),star='<i class="star"></i>';
+  let h='<h1 class="title">Plan</h1><p class="lede">'+(sim.end?"At "+AMT_L[amt].toLowerCase()+" a session, you finish on <b>"+fDY(sim.end)+"</b>.":S.cur.length?"Your last batch is in progress.":"Every verse in your plan is complete.")+"</p>";
+  h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><div class="chips" role="group" aria-labelledby="pl-l">'+AMTS.map(a=>'<button class="chip'+(a===amt?" on":"")+'" data-act="amt" data-v="'+a+'" aria-pressed="'+(a===amt)+'">'+AMT_S[a]+"</button>").join("")+'</div><p class="sub">Tap a portion and every date below moves with it. '+nf(sim.left)+" verses to go"+(s.avg?", and lately you average "+s.avg.toFixed(1)+" pages a day":"")+'. <a href="#settings">Rest days and starting point</a></p></div>';
+  h+='<div class="tl'+(an?" in":"")+'">';
+  let prev=[],mon=t.slice(0,7);{let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)prev=S.batches.filter(b=>b.d===best)}
+  const win=sim.rows.slice(0,14),lastD=win[win.length-1].d;
+  win.forEach((r,i)=>{const c=all.filter(x=>x.d<r.d&&diffD(r.d,x.d)<=30).length,off=isRest(r.d),yp=off?[]:r.d===wd?yDue().concat(i?doneToday():[]):prev,ex=[],mine=ms.filter(m=>m.d===r.d);
     if(yp.length)ex.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));if(c&&!off)ex.push("Connection: "+c+(c===1?" batch":" batches"));if(revN(pool)&&!off)ex.push("Older revision: "+revN(pool)+" pages");
-    h+='<div class="hrow"><div class="sub">'+(i===0?"Today":fD(r.d))+"</div><b>"+(r.list.length?r.list.map(x=>esc(rl(x.a,x.b))+(x.m?" (mastery)":"")).join(", "):r.rest?"Rest day":"Revision only")+"</b>"+(ex.length?'<div class="sub">'+ex.join("<br>")+"</div>":"")+"</div>";
+    if(r.d.slice(0,7)!==mon){mon=r.d.slice(0,7);h+='<div class="tr mon"><span></span><span class="th"></span><div class="tb">'+part({month:"long",year:"numeric"},r.d)+"</div></div>"}
+    h+='<div class="tr'+(i===0?" today":"")+(r.rest?" rest":"")+'" style="--i:'+i+'"><div class="td"><span>'+(i===0?"Today":part({weekday:"short"},r.d))+'</span><b class="num">'+pd(r.d).getDate()+'</b></div><span class="th">'+(mine.length?star:'<i class="bead"></i>')+'</span><div class="tb"><b>'+(r.list.length?r.list.map(x=>esc(rl(x.a,x.b))+(x.m?" (mastery)":"")).join(", "):r.rest?"Rest day":"Revision only")+"</b>"+mine.map(m=>'<p class="msl">'+esc(m.label)+"</p>").join("")+(ex.length?'<p class="sub">'+ex.join(i===0?"<br>":", ").replace(/, (Connection|Older)/g,(x,y)=>", "+y.toLowerCase())+"</p>":"")+"</div></div>";
     if(r.list.length)prev=r.list});
-  h+='</div></section><section class="card"><h2>Your pace</h2><div class="list" style="margin-top:6px"><div class="li"><span>Planned portion</span><b>'+AMT_L[S.settings.amount]+'</b></div><div class="li"><span>Recent average per memorising day</span><b class="num">'+(s.avg?s.avg.toFixed(2)+" page":"No days yet")+'</b></div><div class="li"><span>Verses still to do</span><b class="num">'+nf(sim.left)+'</b></div></div><p style="margin-top:10px"><a href="#settings">Change your portion or rest days</a></p></section></div>';
-  return h}
+  let at=lastD;const later=ms.filter(m=>m.d>lastD);
+  later.forEach((m,k)=>{const gap=diffD(m.d,at),dd=diffD(m.d,t);at=m.d;
+    if(gap>0)h+='<div class="tr gap" style="height:'+clamp(Math.round(20+Math.sqrt(gap)*6),30,120)+'px"><span></span><span class="th"></span><div class="tb">'+(gap>1?nf(gap)+" days":"")+"</div></div>";
+    h+='<div class="tr far'+(k===later.length-1&&m.d===sim.end?" end":"")+'"><div class="td"><b class="num">'+part({day:"numeric",month:"short"},m.d)+"</b><span class=\"num\">"+m.d.slice(0,4)+'</span></div><span class="th">'+star+'</span><div class="tb"><b>'+esc(m.label)+'</b><p class="sub num">in '+nf(dd)+" days</p></div></div>"});
+  return h+"</div>"}
 function cellHTML(p,t,pgf,mini){let k=0,f=0,s2=0,w=0;const n=pgEnd[p]-pgStart[p]+1;for(let i=pgStart[p];i<=pgEnd[p];i++){const v=C.st[i];if(v===1)k++;else if(v===2){if(diffD(t,C.dt[i])<=30)f++;else s2++}else if(v===3)w++}
   const c=k+f+s2,col=!c?"":f>=s2&&f>=k?"var(--gold)":s2>=k?"var(--accent)":"var(--known)",pc=Math.round(c/n*100);
   const style=c&&c<n?' style="background:linear-gradient(to top,'+col+" "+pc+"%,var(--cell) "+pc+'%)"':c?' style="background:'+col+'"':"",cl="c"+(w?" w":"")+(ui.sel===p&&!mini?" sel":"");
@@ -756,6 +799,7 @@ function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="open"){const cur=ui.open;ui.open=cur===id?"none":id;if(cur==null){/* first tap on the auto-opened row closes it */const el=document.querySelector('.drow[data-id="'+id+'"]');if(el&&el.getAttribute("aria-expanded")==="true")ui.open="none"}ui.adding=false;ui.step=null;const nxt=ui.open,pan=document.querySelector(".day .panel"),go=()=>{ui.panBusy=false;ui.open=nxt;ui.panAnim=nxt!=="none";ui.lastStep=null;render()};
     if(ui.panBusy)return;if(pan&&!reduced()){ui.open=cur;ui.panBusy=true;secAnim(pan,false,go)}else go();return}
   if(a==="jump"){ui.open=id;ui.adding=false;ui.panAnim=!document.querySelector('#row-'+id+'[aria-expanded="true"]');ui.lastStep=null;render();const el=$("row-"+id);if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"});return}
+  if(a==="amt"){if(LOCKED)return;const v=+ds.v;S.settings.amount=AMTS.includes(v)?v:.5;ui.form=null;commit();return}
   if(a==="restwork"){ui.restWork=t;render();return}
   if(a==="step"){const i=+ds.v;ui.step=ui.step&&ui.step.id===id&&ui.step.i===i?null:{id:id,i:i};render();return}
   if(a==="read"){const b2=S.cur.find(x=>x.id===id)||S.batches.find(x=>x.id===id);if(b2)rdOpen(AP[b2.a],{a:b2.a,b:b2.b,id:S.cur.includes(b2)?b2.id:""});else rdOpen(p||(nextStart(C.st)>=0?RP[nextStart(C.st)]:1),null);return}
@@ -864,6 +908,10 @@ async function rdWords(p){const need=[];for(let q=AP[rS[p]];q<=AP[rE[p]];q++)nee
 const rdFont=p=>once(RD.fonts,p,async()=>{const name="QCF"+p;
   for(const h of["verses.quran.foundation","static.qurancdn.com"]){try{const f=new FontFace(name,"url(https://"+h+"/fonts/quran/hafs/v2/woff2/p"+p+".woff2)");await f.load();document.fonts.add(f);return name}catch(e){}}
   throw new Error("font")}).catch(()=>"");
+/* the surah heading: the calligraphic name is Quran.com's surah-name font; the frame around it is drawn here */
+const rdNames=()=>once(RD.fonts,"sn",async()=>{for(const h of["verses.quran.foundation","static.qurancdn.com"]){try{const f=new FontFace("SuraNames","url(https://"+h+"/fonts/quran/surah-names/v1/sura_names.woff2)");await f.load();document.fonts.add(f);return"SuraNames"}catch(e){}}throw new Error("font")}).catch(()=>"");
+const CAP='<path d="M44 3H24C17 3 17 11 11 14C7 16 2 18 2 20C2 22 7 24 11 26C17 29 17 37 24 37H44"/><path class="in" d="M44 8H26C21 8 21 14 15 17C12 18.500 9 19 9 20C9 21 12 21.500 15 23C21 26 21 32 26 32H44"/><circle cx="15" cy="20" r="1.6"/>';
+function rdHead(s,nm){return'<div class="ml mh" role="heading" aria-level="2" aria-label="Surah '+esc(SN[s])+'"><svg viewBox="0 0 44 40" aria-hidden="true">'+CAP+'</svg><svg class="mid" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H10V37H0" style="stroke:none"/><path d="M0 3H10M0 37H10"/><path class="in" d="M0 8H10M0 32H10"/></svg><svg class="flip" viewBox="0 0 44 40" aria-hidden="true">'+CAP+"</svg>"+(nm?'<span class="hn" dir="ltr" style="font-family:'+nm+'" aria-hidden="true">'+String(s+1).padStart(3,"0")+"surah</span>":'<span class="hn plain">سورة '+SA[s]+"</span>")+"</div>"}
 /* the basmala line above a surah is the source's own verse 1:1, without its verse mark */
 async function rdBasmala(){const[w,f]=await Promise.all([rdData(1),rdFont(1)]),b=w.filter(x=>x[1]===0&&!x[2]);
   return f?'<span style="font-family:'+f+'">'+b.map(x=>esc(x[0])).join("")+"</span>":esc(b.map(x=>x[3]).join(" "))}
@@ -876,9 +924,9 @@ function rdBar(){const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b)b.textContent
 function rdMark(){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;document.querySelectorAll("#rpage .mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now)})}
 async function rdShow(){const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]];
   el.innerHTML='<div class="rtop"><button class="btn" data-r="close">Close</button><div class="rt"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></div><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><p class="rmsg"><span id="r-now"></span> <span id="r-msg" role="status"></span></p><div class="rbar"><button class="btn rnav" data-r="next" aria-label="Next page"'+(p>=NP?" disabled":"")+'>‹ Next</button><button class="btn pri" id="r-play" data-r="play"></button><button class="btn rnav" data-r="prev" aria-label="Previous page"'+(p<=1?" disabled":"")+">Back ›</button></div>";
-  rdBar();let words,font="",bsm="";
+  rdBar();let words,font="",bsm="",nm="";
   try{let b=p<NP&&ayN(rE[p]+1)===1;for(let i=rS[p];i<=rE[p];i++)if(ayN(i)===1)b=true;
-    [words,font,bsm]=await Promise.all([rdWords(p),rdFont(p),b?rdBasmala():""])}
+    [words,font,bsm,nm]=await Promise.all([rdWords(p),rdFont(p),b?rdBasmala():"",rdNames()])}
   catch(e){if(my!==RD.seq)return;$("rpage").innerHTML='<p class="rload" dir="ltr">This page could not be loaded. Pages need an internet connection the first time you open them.</p><p class="rload" dir="ltr"><button class="btn" data-r="retry">Try again</button></p>';return}
   if(my!==RD.seq)return;
   const pg=$("rpage");
@@ -890,7 +938,7 @@ async function rdShow(){const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]];
     let nx=l+1;while(nx<=N&&!L[nx])nx++;const gap=nx-l,f=nx<=N?first(nx):null,sIdx=f?AS[f[1]]:Math.min(NS-1,AS[rE[p]]+1),isStart=f?ayN(f[1])===1&&L[nx].findIndex(w=>w[1]===f[1])===0:true,noB=sIdx===0||sIdx===8;
     let prevEmpty=l>1&&!L[l-1];
     if(!isStart){h+='<div class="ml"></div>';continue}
-    if(gap>=2&&!prevEmpty||(gap===1&&(noB||l>1||nx>N))&&!prevEmpty)h+='<div class="ml mh">سورة '+SA[sIdx]+"</div>";
+    if(gap>=2&&!prevEmpty||(gap===1&&(noB||l>1||nx>N))&&!prevEmpty)h+=rdHead(sIdx,nm);
     else h+=noB?'<div class="ml"></div>':'<div class="ml mb">'+bsm+"</div>"}
   pg.innerHTML=h;pg.classList.toggle("open",p<=2);pg.style.fontSize="40px";
   let mx=0;const mis=[...pg.querySelectorAll(".ml.g .mi")],ws=mis.map(x=>{const w=x.offsetWidth;if(w>mx)mx=w;return w});
