@@ -440,6 +440,8 @@ async function connect(){
 
 /* ---------- schedule logic ---------- */
 const isRest=d=>S.settings.rest.includes(pd(d).getDay());
+/* a rest day is a full day off: what was due waits for the next working day */
+function workDay(t){for(let i=0;i<7;i++){const d=addD(t,i);if(!isRest(d))return d}return t}
 const byPos=(x,y)=>x.a-y.a;
 function doneToday(){const t=today();return S.batches.filter(b=>b.d===t).sort(byPos)}
 function yDue(){const t=today();return S.batches.filter(b=>b.d<t&&b.y<5&&diffD(t,b.d)<=7).sort(byPos)}
@@ -455,16 +457,16 @@ const active=x=>x&&(x.n||x.y||x.c||x.r||x.reps);
 function streaks(){const t=today();const ks=Object.keys(LOG).filter(k=>active(LOG[k])).sort();if(!ks.length)return{cur:0,best:0,days:0};
   let best=0,run=0;for(let d=ks[0];d<=t;d=addD(d,1)){if(active(LOG[d])){run++;best=Math.max(best,run)}else if(!isRest(d)&&d!==t)run=0}
   return{cur:run,best:best,days:ks.length}}
-function simulate(){const t=today(),st=C.st.slice(),dt=C.dt.slice(),ch=[],amt=S.settings.amount;
-  S.cur.forEach(b=>{for(let i=b.a;i<=b.b;i++){st[i]=2;if(!dt[i])dt[i]=t}});
+function simulate(){const t=today(),st=C.st.slice(),dt=C.dt.slice(),ch=[],amt=S.settings.amount,wd=workDay(t);
+  S.cur.forEach(b=>{for(let i=b.a;i<=b.b;i++){st[i]=2;if(!dt[i])dt[i]=wd}});
   let ptr=0;const next=()=>{while(ptr<N&&!elig(st[ORD[ptr]]))ptr++;return ptr<N?ORD[ptr]:-1};
   let left=0;for(let i=0;i<N;i++)if(elig(st[i]))left++;
   const rows=[];let i=0;
   while(i<20000){const d=addD(t,i),rest=isRest(d);let list=[];
-    if(i===0)list=doneToday().map(b=>({a:b.a,b:b.b,d:t})).concat(S.cur.map(b=>({a:b.a,b:b.b,d:t})));
+    if(i===0)list=doneToday().map(b=>({a:b.a,b:b.b,d:t}));if(d===wd)list=list.concat(S.cur.map(b=>({a:b.a,b:b.b,d:d})));
     if(!list.length&&!rest){const a=next();if(a>=0){const b=chunkEnd(a,amt,st),m=st[a]===1;for(let k=a;k<=b;k++){st[k]=2;dt[k]=d}const c={a:a,b:b,d:d,m:m,plan:true};list.push(c);ch.push(c)}}
     rows.push({d:d,rest:rest&&!list.length,list:list});i++;
-    if(next()<0)break}
+    if(d>=wd&&next()<0)break}
   return{rows:rows,dt:dt,ch:ch,end:ch.length?ch[ch.length-1].d:null,left:left}}
 function milestones(sim){const t=today(),out=[];
   const span=(x,y)=>{let mx="",open=false;for(let i=x;i<=y;i++){const d=sim.dt[i];if(d){if(d>mx)mx=d}else if(!(C.st[i]===1&&!S.settings.masterKnown))return null;if(C.st[i]!==2)open=true}return open&&mx>=t?mx:null};
@@ -522,7 +524,7 @@ function settingFields(){const st=S.settings;let h='<label class="field" for="f-
   h+='<label class="field" for="f-order">Direction<select id="f-order" data-set="order"><option value="front"'+(st.order==="front"?" selected":"")+'>Forward through the mushaf</option><option value="back"'+(st.order==="back"?" selected":"")+">Surah by surah toward Al-Fatihah</option></select></label>";
   h+='<label class="field" for="f-rev">Revise all older memorisation every (days)<input id="f-rev" type="number" min="0" max="60" value="'+st.cycle+'" data-set="cycle"></label>';
   h+='<div class="field">Rest days<div class="days">';["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach((n,i)=>{h+='<label for="f-r'+i+'"><input type="checkbox" id="f-r'+i+'" data-set="rest" value="'+i+'"'+(st.rest.includes(i)?" checked":"")+">"+n+"</label>"});
-  h+='</div></div><label class="field" for="f-mk" style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="f-mk" data-set="masterKnown"'+(st.masterKnown?" checked":"")+">Put verses I already know through the mastery period (30 repetitions)</label>";
+  h+='</div><span class="sub" style="font-weight:400">A full day off. Nothing is due, and your streak is kept.</span></div><label class="field" for="f-mk" style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="f-mk" data-set="masterKnown"'+(st.masterKnown?" checked":"")+">Put verses I already know through the mastery period (30 repetitions)</label>";
   return h}
 function okMsg(src){const l=ui.last;if(!l||l.src!==src)return"";const f=ui.flash;return'<p class="okmsg'+(l.on?"":" rm")+(f?" flash":"")+'" role="status"><span class="tick" aria-hidden="true">'+(l.on?"✓":"−")+"</span><span>"+(l.on?"Added ":"Removed ")+esc(rl(l.a,l.b))+" · "+(l.b-l.a+1)+" verses</span></p>"}
 function knownEntry(full){let kv=0,kp=0;S.known.forEach(r=>{kv+=r[1]-r[0]+1;kp+=pEq(r[0],r[1])});const pool=revPool().length;
@@ -556,7 +558,8 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   if(!S.settings.setup)h+='<div class="banner"><span><b>Not set up yet.</b> Tell it what you already know and where you are starting.</span><a class="btn" href="#settings">Open settings</a></div>';
   /* dashboard */
   h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+nf(s.cov)+'</b><span>verses held</span></div><div><b class="num">'+(lg.reps||0)+"</b><span>repetitions today</span></div></div></section>";
-  h+='<div class="dhead"><h2>Due today</h2><span class="sub num">'+nd+' of 4 done</span></div><div class="meter" aria-hidden="true">'+items.map(x=>'<i class="'+(x[1]?"on":"")+(J[x[0]]?" just":"")+'"></i>').join("")+"</div>";
+  if(rest&&ui.restWork!==t){h+='<div class="dhead"><h2>Rest day</h2></div><p>Nothing is due today. '+(S.cur.length?"Your batch in progress, "+esc(rl(S.cur[0].a,S.cur[0].b))+", will wait for you.":"Everything picks up again on your next working day.")+'</p><button class="btn" style="margin-top:14px" data-act="restwork">Do some work anyway</button>';return h}
+  h+='<div class="dhead"><h2>'+(rest?"Optional today":"Due today")+'</h2><span class="sub num">'+nd+' of 4 done</span></div><div class="meter" aria-hidden="true">'+items.map(x=>'<i class="'+(x[1]?"on":"")+(J[x[0]]?" just":"")+'"></i>').join("")+"</div>";
   h+='<div class="tgrid">'+items.map(x=>'<button class="tt'+(x[1]?" done":"")+'" data-act="jump" data-id="'+x[0]+'"><span class="dot'+(J[x[0]]?" just":"")+'">'+(x[1]?"✓":"")+"</span><b>"+x[2]+"</b><span>"+x[3]+"</span></button>").join("")+"</div>";
   if(ms.length){const m=ms[0],dd=diffD(m.d,t);h+='<div class="mnext"><span class="sub">Next milestone</span><b>'+esc(m.label)+'</b><span class="sub num">'+fDY(m.d)+", "+(dd===0?"today":"in "+nf(dd)+(dd===1?" day":" days"))+"</span></div>"}
   if(first)h+='<button class="btn pri count" data-act="jump" data-id="'+first[0]+'">'+(first[0]==="new"?(S.cur.length?"Continue "+esc(rl(S.cur[0].a,S.cur[0].b)):"Start today\'s memorisation"):first[0]==="yest"?"Recite yesterday\'s batches":first[0]==="conn"?"Recite your Connection":"Do older revision")+"</button>";
@@ -588,15 +591,15 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   h+="</div>";
   return h}
 function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim),pool=revPool().length,s=stats();
-  const all=S.batches.map(b=>({d:b.d})).concat(S.cur.map(()=>({d:t})),sim.ch);
+  const all=S.batches.map(b=>({d:b.d})).concat(S.cur.map(()=>({d:workDay(t)})),sim.ch);
   let h='<h1 class="title">Plan</h1><p class="lede">At '+AMT_L[S.settings.amount].toLowerCase()+" a session. It re-plans from wherever you actually finish.</p><div class=\"stack\">";
   h+='<section class="card"><h2>Milestones</h2><div class="list" style="margin-top:6px">';
   ms.forEach(m=>{const dd=diffD(m.d,t);h+='<div class="li"><span>'+esc(m.label)+'</span><span class="num" style="text-align:right"><b>'+fDY(m.d)+'</b><div class="sub">'+(dd===0?"today":"in "+nf(dd)+(dd===1?" day":" days"))+"</div></span></div>"});
   if(!ms.length)h+='<div class="li"><span class="sub">Milestones appear once you have verses queued.</span></div>';
   h+='</div></section><section class="card"><h2>Next 14 days</h2><div style="margin-top:10px">';
   let prev=[];{let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)prev=S.batches.filter(b=>b.d===best)}
-  sim.rows.slice(0,14).forEach((r,i)=>{const c=all.filter(x=>x.d<r.d&&diffD(r.d,x.d)<=30).length,yp=i===0?yDue():prev,ex=[];
-    if(yp.length)ex.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));if(c)ex.push("Connection: "+c+(c===1?" batch":" batches"));if(revN(pool))ex.push("Older revision: "+revN(pool)+" pages");
+  sim.rows.slice(0,14).forEach((r,i)=>{const c=all.filter(x=>x.d<r.d&&diffD(r.d,x.d)<=30).length,off=isRest(r.d),yp=off?[]:r.d===workDay(t)?yDue().concat(i?doneToday():[]):prev,ex=[];
+    if(yp.length)ex.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));if(c&&!off)ex.push("Connection: "+c+(c===1?" batch":" batches"));if(revN(pool)&&!off)ex.push("Older revision: "+revN(pool)+" pages");
     h+='<div class="hrow"><div class="sub">'+(i===0?"Today":fD(r.d))+"</div><b>"+(r.list.length?r.list.map(x=>esc(rl(x.a,x.b))+(x.m?" (mastery)":"")).join(", "):r.rest?"Rest day":"Revision only")+"</b>"+(ex.length?'<div class="sub">'+ex.join("<br>")+"</div>":"")+"</div>";
     if(r.list.length)prev=r.list});
   h+='</div></section><section class="card"><h2>Your pace</h2><div class="list" style="margin-top:6px"><div class="li"><span>Planned portion</span><b>'+AMT_L[S.settings.amount]+'</b></div><div class="li"><span>Recent average per memorising day</span><b class="num">'+(s.avg?s.avg.toFixed(2)+" page":"No days yet")+'</b></div><div class="li"><span>Verses still to do</span><b class="num">'+nf(sim.left)+'</b></div></div><p style="margin-top:10px"><a href="#settings">Change your portion or rest days</a></p></section></div>';
@@ -753,6 +756,7 @@ function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="open"){const cur=ui.open;ui.open=cur===id?"none":id;if(cur==null){/* first tap on the auto-opened row closes it */const el=document.querySelector('.drow[data-id="'+id+'"]');if(el&&el.getAttribute("aria-expanded")==="true")ui.open="none"}ui.adding=false;ui.step=null;const nxt=ui.open,pan=document.querySelector(".day .panel"),go=()=>{ui.panBusy=false;ui.open=nxt;ui.panAnim=nxt!=="none";ui.lastStep=null;render()};
     if(ui.panBusy)return;if(pan&&!reduced()){ui.open=cur;ui.panBusy=true;secAnim(pan,false,go)}else go();return}
   if(a==="jump"){ui.open=id;ui.adding=false;ui.panAnim=!document.querySelector('#row-'+id+'[aria-expanded="true"]');ui.lastStep=null;render();const el=$("row-"+id);if(el&&el.scrollIntoView)el.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"});return}
+  if(a==="restwork"){ui.restWork=t;render();return}
   if(a==="step"){const i=+ds.v;ui.step=ui.step&&ui.step.id===id&&ui.step.i===i?null:{id:id,i:i};render();return}
   if(a==="read"){const b2=S.cur.find(x=>x.id===id)||S.batches.find(x=>x.id===id);if(b2)rdOpen(AP[b2.a],{a:b2.a,b:b2.b,id:S.cur.includes(b2)?b2.id:""});else rdOpen(p||(nextStart(C.st)>=0?RP[nextStart(C.st)]:1),null);return}
   if(a==="jz"){ui.jz=+id.slice(1);ui.sel=null;ui.jzAnim=true;render();return}
