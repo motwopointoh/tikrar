@@ -810,7 +810,9 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
     else{main=row.list.length?row.list.map(x=>esc(rl(x.a,x.b))+(x.m?" (mastery)":"")).join(", "):row.rest?"Rest day":"Revision only";
       if(!row.rest){let yp=[];if(ds===wd)yp=yDue();else{for(let k=ri-1;k>=0;k--)if(sim.rows[k].list.length){yp=sim.rows[k].list;break}if(!yp.length&&ri>0){let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)yp=S.batches.filter(b=>b.d===best)}}
         if(yp.length)L.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));
-        const all=S.batches.map(b=>b.d).concat(S.cur.map(()=>wd),sim.ch.map(c=>c.d)),c=all.filter(x=>x<ds&&diffD(ds,x)<=30).length;if(c)L.push("Connection: "+c+(c===1?" batch":" batches")+", once each");if(revN(pool))L.push("Older revision: "+revN(pool)+" pages")}}
+        const all=S.batches.map(b=>b.d).concat(S.cur.map(()=>wd),sim.ch.map(c=>c.d)),c=all.filter(x=>x<ds&&diffD(ds,x)<=30).length;if(c)L.push("Connection: "+c+(c===1?" batch":" batches")+", once each");/* by that day, everything finished more than 30 days before it has joined the rotation */
+        let pl=0;for(let p=1;p<=NP;p++)for(let i=pgStart[p];i<=pgEnd[p];i++){const d=sim.dt[i];if(C.st[i]===1||(d&&d<ds&&diffD(ds,d)>30)){pl++;break}}
+        if(revN(pl))L.push("Older revision: "+revN(pl)+(revN(pl)===1?" page":" pages")+" that day, from "+nf(pl)+" in rotation")}}
     h+='<section class="pdc"><span class="sub">'+head+"</span><b>"+main+"</b>"+(msBy[ds]||[]).map(x=>'<p class="msl">'+esc(x.label)+"</p>").join("")+(L.length?'<p class="sub">'+L.join("<br>")+"</p>":"")+"</section>"}
   /* the journey: a road through the thirty juz in the order of your plan */
   {const pos=new Array(30).fill(1e9);for(let k=0;k<N;k++){const j=pageJz[AP[ORD[k]]];if(pos[j]>k)pos[j]=k}const jd={};ms.forEach(x=>{const q=/^Complete Juz (\d+)$/.exec(x.label);if(q)jd[q[1]-1]=x.d});
