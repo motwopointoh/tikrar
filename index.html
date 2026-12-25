@@ -380,6 +380,22 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 .dstats div{display:flex;flex-direction:column}
 .dstats b{font-family:var(--display);font-size:24px;line-height:1.1}
 .dstats span{font-size:13px;color:var(--muted)}
+.dash .btn.count{margin:0}
+.dash{margin-top:8px}
+.dk{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;min-width:0}
+.dk b{font-size:16px;line-height:1.25}
+.dkh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.dk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.wd span{display:flex;align-items:flex-end;width:100%;height:34px;border-radius:8px;background:var(--cell);overflow:hidden}
+.wd.off span{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.wd i{display:block;width:100%;background:var(--accent);border-radius:8px}
+.wd.now{color:var(--ink)}.wd.now i{background:var(--gold)}
+.jz30{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;height:30px}
+.jz30 i{display:flex;align-items:flex-end;background:var(--cell);border-radius:3px;overflow:hidden}
+.jz30 u{display:block;width:100%;background:var(--gold)}
+.title.today{margin-top:34px;scroll-margin-top:12px}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
 .dhead+.meter{margin:0 0 12px}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -641,7 +657,7 @@ function knownEntry(full){let kv=0,kp=0;S.known.forEach(r=>{kv+=r[1]-r[0]+1;kp+=
 function setupCard(){const g=S.settings.setup?"card":"card gold";return'<section class="'+g+'"><p class="eyebrow">Already memorised</p><h2 style="margin-top:4px">What you have already memorised</h2><p class="sub">Add every portion you hold, verse to verse. This sets your coverage and how much older revision falls due each day.</p>'+knownEntry(false)+'</section><section class="'+g+'"><p class="eyebrow">Your plan</p><h2 style="margin:4px 0 14px">Starting point and daily portion</h2><div class="form">'+settingFields()+'</div><p class="sub" style="margin-top:12px">Changing the starting point moves where the next batch is suggested. It never alters what you have already finished.</p>'+(S.settings.setup?"":'<div class="row" style="margin-top:16px"><button class="btn pri big" data-act="setupdone">Finish setup</button></div>')+"</section>"}
 function dayRow(key,done,title,detail,open,just){return'<button id="row-'+key+'" class="drow'+(done?" done":" due")+(just?" just":"")+'" data-act="open" data-id="'+key+'" aria-expanded="'+open+'"><span class="dot">'+(done?"✓":"")+'</span><span class="dt"><b>'+title+"</b><span>"+detail+'</span></span><span class="chev" aria-hidden="true">'+(open?"−":"+")+"</span></button>"}
 function miniRing(pct){const r=40,c=2*Math.PI*r;return'<svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="'+pct.toFixed(1)+' percent of the Quran memorised"><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="var(--cell)" stroke-width="9"/><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+Math.max(.5,c*pct/100).toFixed(1)+" "+c.toFixed(1)+'" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" class="mr">'+pct.toFixed(1)+"%</text></svg>"}
-function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=revToday(),nx=nextStart(C.st),s=stats(),rest=isRest(t),st=streaks(),lg=LOG[t]||{},ms=milestones(simulate());
+function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=revToday(),nx=nextStart(C.st),s=stats(),rest=isRest(t),st=streaks(),lg=LOG[t]||{};
   const cd=cn.filter(x=>S.conn.done[x.id]).length;
   const dNew=!S.cur.length&&!ui.adding&&(dn.length>0||rest||nx<0),dY=!due.length,dC=!cn.length||cd===cn.length,dR=rv.done||!rv.portion.length;
   let det;if(S.cur.length){const b=S.cur[0],L=stepsFor(b).list;det=esc(rl(b.a,b.b))+", step "+Math.min(5,L.filter(x=>x.done).length+1)+" of 5"}
@@ -652,16 +668,24 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   const items=[["new",dNew,"New memorisation",det],["yest",dY,"Yesterday ×5",due.length?due.length+(due.length===1?" batch":" batches")+" to recite 5 times":"Nothing due"],["conn",dC,"Connection",cn.length?cd+" of "+cn.length+" recited":"Starts after your first batch"],["rev",dR,"Older revision",rv.off?"Switched off":rv.done?"Done, "+rv.n+" pages":rv.portion.length?"Pages "+ranges(rv.portion):"Nothing yet"]];
   const first=items.find(x=>!x[1]),open=ui.open==null?(first?first[0]:"none"):ui.open,nd=items.filter(x=>x[1]).length,pv=ui.prevDone,just=k=>!!(pv&&pv[k]===false&&items.find(x=>x[0]===k)[1]);
   const J={};items.forEach(x=>{J[x[0]]=just(x[0])});ui.prevDone={};items.forEach(x=>{ui.prevDone[x[0]]=x[1]});
-  let h='<h1 class="title">Today</h1><p class="lede">'+new Intl.DateTimeFormat("en-AU",{weekday:"long",day:"numeric",month:"long"}).format(pd(t))+"</p>";
+  const sim=simulate(),head='<h1 class="title today">Today</h1><p class="lede">'+new Intl.DateTimeFormat("en-AU",{weekday:"long",day:"numeric",month:"long"}).format(pd(t))+"</p>";
+  const goBtn=first&&!(rest&&ui.restWork!==t)?'<button class="btn pri count" data-act="jump" data-id="'+first[0]+'">'+(first[0]==="new"?(S.cur.length?"Continue "+esc(rl(S.cur[0].a,S.cur[0].b)):"Start today\'s memorisation"):first[0]==="yest"?"Recite yesterday\'s batches":first[0]==="conn"?"Recite your Connection":"Do older revision")+"</button>":"";
+  const ms=milestones(sim);let h="";
   if(!S.settings.setup)h+='<div class="banner"><span><b>Not set up yet.</b> Tell it what you already know and where you are starting.</span><a class="btn" href="#settings">Open settings</a></div>';
   /* dashboard */
-  h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+nf(s.cov)+'</b><span>verses held</span></div><div><b class="num">'+(lg.reps||0)+"</b><span>repetitions today</span></div></div></section>";
+  h+='<section class="dash"><div class="dtop">'+miniRing(s.pe/NP*100)+'<div class="dwhere"><span class="sub">You are up to</span><h2>'+(nx<0?"The end of your plan":esc(SN[AS[nx]])+" "+ayN(nx))+"</h2>"+(nx<0?"":'<span class="sub">Page '+AP[nx]+", Juz "+(pageJz[AP[nx]]+1)+"</span>")+'</div></div><div class="dstats"><div><b class="num">'+st.cur+'</b><span>day streak</span></div><div><b class="num">'+nf(s.cov)+'</b><span>verses held</span></div><div><b class="num">'+(lg.reps||0)+"</b><span>repetitions today</span></div></div>"+goBtn+"</section>";
+  /* the last seven days, the next milestone and the finish date, and all thirty juz */
+  {let wk="",on=0,mx=1;const ds=[];for(let k=6;k>=0;k--){const d=addD(t,-k),x=LOG[d],a=active(x)?1+(x.reps||0):0;ds.push([d,a]);mx=Math.max(mx,a);if(a)on++}
+    ds.forEach(x=>{wk+='<div class="wd'+(x[0]===t?" now":"")+(isRest(x[0])?" off":"")+'"><span><i style="height:'+(x[1]?Math.max(18,Math.round(100*x[1]/mx)):0)+'%"></i></span>'+"SMTWTFS"[pd(x[0]).getDay()]+"</div>"});
+    h+='<section class="dk"><div class="dkh"><b>Last 7 days</b><span class="sub num">'+on+" of 7 active</span></div><div class=\"wk\" aria-hidden=\"true\">"+wk+"</div></section>";
+    const m=ms[0],dd=m?diffD(m.d,t):0;
+    h+='<div class="dk2"><section class="dk"><span class="sub">Next milestone</span><b>'+(m?esc(m.label):"None ahead")+'</b><span class="sub num">'+(m?(dd===0?"Today":"In "+nf(dd)+(dd===1?" day":" days")):"")+'</span></section><section class="dk"><span class="sub">Whole plan finishes</span><b class="num">'+(sim.end?fDY(sim.end):nx<0&&!S.cur.length?"Complete":"Soon")+'</b><span class="sub">At '+AMT_L[S.settings.amount].toLowerCase()+" a session</span></section></div>";
+    h+='<a class="dk" href="#mushaf" style="text-decoration:none;color:inherit"><div class="dkh"><b>30 juz</b><span class="sub num">'+s.jd+" complete</span></div><div class=\"jz30\" aria-hidden=\"true\">"+s.jz.map(x=>'<i><u style="height:'+Math.round(100*Math.min(1,x))+'%"></u></i>').join("")+"</div></a>"}
+  h+=head;
   if(rest&&ui.restWork!==t){h+='<div class="dhead"><h2>Rest day</h2></div><p>Nothing is due today. '+(S.cur.length?"Your batch in progress, "+esc(rl(S.cur[0].a,S.cur[0].b))+", will wait for you.":"Everything picks up again on your next working day.")+'</p><button class="btn" style="margin-top:14px" data-act="restwork">Do some work anyway</button>';return h}
   h+='<div class="dhead"><h2>'+(rest?"Optional today":"Due today")+'</h2><span class="sub num">'+nd+' of 4 done</span></div><div class="meter" aria-hidden="true">'+items.map(x=>'<i class="'+(x[1]?"on":"")+(J[x[0]]?" just":"")+'"></i>').join("")+"</div>";
   h+='<div class="tgrid">'+items.map(x=>'<button class="tt'+(x[1]?" done":"")+'" data-act="jump" data-id="'+x[0]+'"><span class="dot'+(J[x[0]]?" just":"")+'">'+(x[1]?"✓":"")+"</span><b>"+x[2]+"</b><span>"+x[3]+"</span></button>").join("")+"</div>";
-  if(ms.length){const m=ms[0],dd=diffD(m.d,t);h+='<div class="mnext"><span class="sub">Next milestone</span><b>'+esc(m.label)+'</b><span class="sub num">'+fDY(m.d)+", "+(dd===0?"today":"in "+nf(dd)+(dd===1?" day":" days"))+"</span></div>"}
-  if(first)h+='<button class="btn pri count" data-act="jump" data-id="'+first[0]+'">'+(first[0]==="new"?(S.cur.length?"Continue "+esc(rl(S.cur[0].a,S.cur[0].b)):"Start today\'s memorisation"):first[0]==="yest"?"Recite yesterday\'s batches":first[0]==="conn"?"Recite your Connection":"Do older revision")+"</button>";
-  else h+='<p class="alldone">Everything for today is done.</p>';
+  if(!first)h+='<p class="alldone">Everything for today is done.</p>';
   /* the work */
   h+='<h2 class="worktitle" id="work">Today\'s work</h2><div class="day">';
   h+=dayRow("new",dNew,"New memorisation",det,open==="new",J.new);
