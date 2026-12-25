@@ -839,10 +839,12 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
     let sd=91+S.settings.start;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,n=ord.length,PT=[];let yy=190,side=0;
     /* each gate lands at a different spot and distance, and the road swerves on its way between them */
     for(let i=0;i<n;i++){if(i&&rnd()<.6)side=1-side;PT.push([side?206+rnd()*88:66+rnd()*88,yy]);yy+=128+rnd()*66}
-    const YE=yy-30,H=YE+250,pt=i=>PT[i],SG=[],seg=(a,b)=>{const g=b[1]-a[1],q=[a[0],a[1],clamp(a[0]+(rnd()-.5)*190,26,334),a[1]+g*(.25+rnd()*.5),clamp(b[0]+(rnd()-.5)*190,26,334),b[1]-g*(.25+rnd()*.5),b[0],b[1]];SG.push(q);return"C"+q.slice(2).map(v=>v.toFixed(1)).join(" ")};
+    const YE=yy-30,H=YE+250,pt=i=>PT[i],SG=[],SL=PT.map(p=>(rnd()*2-1)*Math.min(1.15,Math.min(p[0]-30,330-p[0])/78)),
+      /* the road leaves each gate in the same direction it arrived, so there is never a corner */
+      seg=(a,b,sa,sb)=>{const g=b[1]-a[1],q=[a[0],a[1],a[0]+sa*g*.4,a[1]+g*.4,b[0]-sb*g*.4,b[1]-g*.4,b[0],b[1]];SG.push(q);return"C"+q.slice(2).map(v=>v.toFixed(1)).join(" ")};
     let cur=ord.findIndex(j=>!(s.jz[j]>=.999&&!jd[j]));if(cur<0)cur=n;const end=[180,YE];
-    let road="M180 96"+seg([180,96],pt(0)),dn=cur>0?road:"";
-    for(let i=0;i<n;i++){const d=seg(pt(i),i<n-1?pt(i+1):end);road+=d;if(i<cur-1||cur>=n)dn+=d}
+    let road="M180 96"+seg([180,96],pt(0),0,SL[0]),dn=cur>0?road:"";
+    for(let i=0;i<n;i++){const d=seg(pt(i),i<n-1?pt(i+1):end,SL[i],i<n-1?SL[i+1]:0);road+=d;if(i<cur-1||cur>=n)dn+=d}
     let sky="",land="",st="";
     for(let k=0;k<90;k++){const fy=Math.pow(rnd(),1.6)*.6,x=8+rnd()*344,y=14+fy*H,rr=.6+rnd()*1.5;sky+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(2)+'" class="jstar'+(k%5===0?" tw":"")+'" style="--w:'+(-rnd()*5).toFixed(2)+"s;opacity:"+(1-fy*1.4).toFixed(2)+'"/>'}
     [.16,.3,.44,.57,.68,.78,.87].forEach((f,k)=>{const y=f*H,a=30+rnd()*30,b=60+rnd()*60;land+='<path d="M0 '+y+"q"+b+" -"+a+" "+(2*b)+" 0t"+(360-2*b)+" 0V"+(y+260)+'H0Z" class="jhill" style="fill:'+(f<.5?"rgba(160,180,255,.07)":f<.7?"rgba(255,190,150,.13)":"rgba(255,236,180,.3)")+'"/>'});
