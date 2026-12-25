@@ -415,20 +415,35 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 .pdc{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
 .pdc b{font-family:var(--display);font-size:19px;line-height:1.25}.pdc .sub{line-height:1.6;margin-top:4px}
 .jh{margin:30px 0 4px}
+.jr{border-radius:26px;overflow:hidden;border:1px solid var(--g2);box-shadow:0 14px 34px -18px var(--shade)}
 .jr svg{display:block;width:100%;height:auto}
-.jr path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.jr0{stroke:#0B1230;stroke-opacity:.1;stroke-width:44}
-.jr1{stroke:var(--line);stroke-width:44}.jr2{stroke:var(--cell);stroke-width:44}
-.jr3{stroke:var(--gold-soft);stroke-width:44}
-.jr4{stroke:var(--surface);stroke-width:2.5;stroke-dasharray:9 11;stroke-linecap:butt}
-.jsh{fill:#0B1230;fill-opacity:.14}.jsd{fill:var(--line)}.jtp{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
-.jn{font-family:var(--display);font-size:13px;font-weight:700;fill:var(--muted)}
-.jst.done .jsd{fill:var(--gold)}.jst.done .jtp{fill:var(--gold-soft);stroke:var(--gold)}.jst.done .jn{fill:var(--ink)}
-.jst.now .jsd{fill:var(--accent)}.jst.now .jtp{fill:var(--accent);stroke:var(--accent)}.jst.now .jn{fill:var(--on-accent)}
-.jr .jpin{fill:var(--accent);stroke:var(--surface);stroke-width:2}
-.jt1{font-size:14.5px;font-weight:700;fill:var(--ink)}.jt2{font-size:12.5px;fill:var(--muted)}.jt3{font-size:12.5px;fill:var(--muted)}
-.jst.done .jt3{fill:var(--good)}.jst.now .jt1{fill:var(--accent)}
-.jr .jstar{fill:var(--gold);stroke:none}.jst.end .jtp{stroke:var(--gold)}
+.jr path{stroke-linecap:round;stroke-linejoin:round}
+.jr0,.jr2,.jr3,.jr4{fill:none}
+.jr0{stroke:#000;stroke-opacity:.22;stroke-width:40}
+.jr2{stroke:rgba(255,255,255,.26);stroke-width:38}
+.jr3{stroke:url(#jgold);stroke-width:38}
+.jr4{stroke:rgba(255,255,255,.75);stroke-width:2;stroke-dasharray:8 12;stroke-linecap:butt}
+.jstar{fill:#fff}.jmoon{fill:#FBEFC4}
+.jbeg{font-size:13px;font-weight:600;fill:rgba(255,255,255,.75)}
+.jdec .s{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2}.jdec .f{fill:rgba(255,255,255,.3)}.jdec .glow{fill:#FFE9A8}
+.jdec.day .s{stroke:rgba(110,70,20,.5)}.jdec.day .f{fill:rgba(110,70,20,.4)}
+.jsh{fill:#000;fill-opacity:.25}
+.jarch{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.8);stroke-width:1.6}.jdoor{fill:rgba(10,14,40,.55)}
+.jn{font-family:var(--display);font-size:13px;font-weight:700;fill:#fff}
+.jst.done .jarch{fill:url(#jgold);stroke:#FFF3C4}.jst.done .jdoor{fill:rgba(60,40,6,.55)}
+.jst.now .jarch{fill:#fff;stroke:#fff}.jst.now .jdoor{fill:#1F3B8F}.jst.now .jn{fill:#fff}
+.jr .jfin{fill:none;stroke:#F2D27A;stroke-width:2}
+.jhalo{fill:none;stroke:#fff;stroke-width:2;opacity:.7}
+.jpl{fill:var(--surface);fill-opacity:.94;stroke:var(--line)}
+.jst.now .jpl{stroke:var(--g2);stroke-width:2;fill-opacity:1}
+.jt1{font-size:14.5px;font-weight:700;fill:var(--ink)}.jt2,.jt3{font-size:12px;fill:var(--muted)}
+.jst.done .jt3{fill:var(--good)}
+.jsun{fill:url(#jsung)}
+.jr .jw{fill:#FFF8E2;stroke:#C9A04A;stroke-width:1.6}.jpal.done .jw{fill:url(#jgold)}
+.jr .jgate{fill:#7A5A1A}
+.jend1{font-family:var(--display);font-size:19px;font-weight:700;fill:#3A2A08}.jend2{font-size:13px;fill:#5A4514}
+@media (prefers-reduced-motion:no-preference){.jstar.tw{animation:jtw 3.2s ease-in-out var(--w) infinite}.jhalo{animation:jha 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes jtw{50%{opacity:.15}}@keyframes jha{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.25);opacity:0}}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
 .dhead+.meter{margin:0 0 12px}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -817,14 +832,21 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
   /* the journey: a road through the thirty juz in the order of your plan */
   {const pos=new Array(30).fill(1e9);for(let k=0;k<N;k++){const j=pageJz[AP[ORD[k]]];if(pos[j]>k)pos[j]=k}const jd={};ms.forEach(x=>{const q=/^Complete Juz (\d+)$/.exec(x.label);if(q)jd[q[1]-1]=x.d});
     const ord=[];for(let j=0;j<30;j++)ord.push(j);ord.sort((a,b)=>{const da=s.jz[a]>=.999&&!jd[a],db=s.jz[b]>=.999&&!jd[b];return da!==db?(da?-1:1):jd[a]&&jd[b]&&jd[a]!==jd[b]?(jd[a]<jd[b]?-1:1):pos[a]-pos[b]});
-    const G=118,Y0=74,X=[122,238],n=ord.length,H=Y0+n*G+70,pt=i=>[X[i%2],Y0+i*G],seg=(a,b)=>"M"+a[0]+" "+a[1]+"C"+a[0]+" "+(a[1]+G*.55)+" "+b[0]+" "+(b[1]-G*.55)+" "+b[0]+" "+b[1];
-    let cur=ord.findIndex(j=>!(s.jz[j]>=.999&&!jd[j]));if(cur<0)cur=n;let road="",dn="",st="";
-    const end=[180,Y0+n*G];for(let i=0;i<n;i++){const d=seg(pt(i),i<n-1?pt(i+1):end);road+=d;if(i<cur)dn+=d}
-    for(let i=0;i<n;i++){const j=ord[i],p=pt(i),done=i<cur,now=i===cur,left=i%2===0,tx=left?p[0]+34:p[0]-34,an=left?"start":"end",a0=AS[pgStart[JZ[j]]],a1=AS[pgEnd[jzEnd(j)]],pc=Math.floor(s.jz[j]*100+1e-6);
-      st+='<g class="jst'+(done?" done":now?" now":"")+'"><ellipse cx="'+p[0]+'" cy="'+(p[1]+9)+'" rx="24" ry="9" class="jsh"/><ellipse cx="'+p[0]+'" cy="'+(p[1]+3)+'" rx="21" ry="11" class="jsd"/><ellipse cx="'+p[0]+'" cy="'+(p[1]-3)+'" rx="21" ry="11" class="jtp"/><text x="'+p[0]+'" y="'+(p[1]+2)+'" text-anchor="middle" class="jn">'+(j+1)+"</text>"+
-        (now?'<path d="M'+p[0]+" "+(p[1]-14)+"l-7 -12a9 9 0 1 1 14 0z\" class=\"jpin\"/>":"")+
-        '<text x="'+tx+'" y="'+(p[1]-10)+'" text-anchor="'+an+'" class="jt1">Juz '+(j+1)+(now?", you are here":"")+'</text><text x="'+tx+'" y="'+(p[1]+7)+'" text-anchor="'+an+'" class="jt2">'+esc(a0===a1?SN[a0]:SN[a0]+" to "+SN[a1])+'</text><text x="'+tx+'" y="'+(p[1]+24)+'" text-anchor="'+an+'" class="jt3">'+(done?"Complete":jd[j]?(pc?pc+"% held, done ":"Done ")+fDY(jd[j]):pc+"% held")+"</text></g>"}
-    h+='<h2 class="jh">Your journey</h2><p class="sub" style="margin-bottom:6px">The thirty juz in the order of your plan, with the date you complete each one.</p><div class="jr"><svg viewBox="0 0 360 '+H+'" role="img" aria-label="Road through the thirty juz. '+cur+' complete."><path d="'+road+'" class="jr0" transform="translate(0 10)"/><path d="'+road+'" class="jr1" transform="translate(0 5)"/><path d="'+road+'" class="jr2"/>'+(dn?'<path d="'+dn+'" class="jr3"/>':"")+'<path d="'+road+'" class="jr4"/>'+st+'<g class="jst end'+(cur>=n?" done":"")+'"><ellipse cx="180" cy="'+(end[1]+11)+'" rx="34" ry="12" class="jsh"/><ellipse cx="180" cy="'+(end[1]+4)+'" rx="30" ry="15" class="jsd"/><ellipse cx="180" cy="'+(end[1]-4)+'" rx="30" ry="15" class="jtp"/><path class="jstar" transform="translate(180 '+(end[1]-4)+')" d="M0 -10L2.900 -3.500 10 -3 4.500 1.500 6.200 8.500 0 4.700 -6.200 8.500 -4.500 1.500 -10 -3 -2.900 -3.500Z"/><text x="180" y="'+(end[1]+40)+'" text-anchor="middle" class="jt1">The whole Quran</text><text x="180" y="'+(end[1]+57)+'" text-anchor="middle" class="jt3">'+(sim.end?fDY(sim.end):cur>=n?"Complete":"")+"</text></g></svg></div>"}
+    /* a night journey that ends at the palace at sunrise: the sky, the land and the landmarks change all the way down */
+    const G=134,Y0=190,X=[118,242],n=ord.length,YE=Y0+n*G+40,H=YE+250,pt=i=>[X[i%2],Y0+i*G],seg=(a,b)=>"C"+a[0]+" "+(a[1]+G*.55)+" "+b[0]+" "+(b[1]-G*.55)+" "+b[0]+" "+b[1];
+    let cur=ord.findIndex(j=>!(s.jz[j]>=.999&&!jd[j]));if(cur<0)cur=n;const end=[180,YE];
+    let road="M180 96"+seg([180,96-G*.3],pt(0)),dn=cur>0?road:"",sd=91;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    for(let i=0;i<n;i++){const d=seg(pt(i),i<n-1?pt(i+1):end);road+=d;if(i<cur-1||cur>=n)dn+=d}
+    let sky="",land="",st="";
+    for(let k=0;k<90;k++){const fy=Math.pow(rnd(),1.6)*.6,x=8+rnd()*344,y=14+fy*H,rr=.6+rnd()*1.5;sky+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(2)+'" class="jstar'+(k%5===0?" tw":"")+'" style="--w:'+(-rnd()*5).toFixed(2)+"s;opacity:"+(1-fy*1.4).toFixed(2)+'"/>'}
+    [.16,.3,.44,.57,.68,.78,.87].forEach((f,k)=>{const y=f*H,a=30+rnd()*30,b=60+rnd()*60;land+='<path d="M0 '+y+"q"+b+" -"+a+" "+(2*b)+" 0t"+(360-2*b)+" 0V"+(y+260)+'H0Z" class="jhill" style="fill:'+(f<.5?"rgba(160,180,255,.07)":f<.7?"rgba(255,190,150,.13)":"rgba(255,236,180,.3)")+'"/>'});
+    const DEC=['<path d="M0 18V-14M-7 -14h14l-3 -9h-8zM-4 -23q4 -8 8 0" class="s"/><circle cy="-17" r="3.4" class="glow"/>','<path d="M0 20q-3 -20 2 -34" class="s"/><path d="M2 -14q-16 -10 -22 2M2 -14q-10 -16 -20 -12M2 -14q0 -16 -6 -22M2 -14q10 -14 20 -10M2 -14q16 -8 20 4"class="s"/>','<path d="M0 -30q9 14 7 34q-7 12 -14 0q-2 -20 7 -34z" class="f"/><path d="M0 16v8" class="s"/>','<path d="M-14 20V2q0 -16 14 -22q14 6 14 22v18M-8 20V6q0 -8 8 -12q8 4 8 12v14M0 -20v-8" class="s"/>','<path d="M-16 16h32l-4 6h-24zM0 16V0M0 0q-10 -10 -12 4M0 0q10 -10 12 4M0 0q-4 -12 0 -16q4 4 0 16" class="s"/>'];
+    for(let i=0;i<n;i++){const j=ord[i],p=pt(i),done=i<cur,now=i===cur,left=i%2===0,big=(i+1)%5===0,sc=big?1.3:1,a0=AS[pgStart[JZ[j]]],a1=AS[pgEnd[jzEnd(j)]],pc=Math.floor(s.jz[j]*100+1e-6),px=left?p[0]+34:10,pw=left?350-px:p[0]-34-10,f=p[1]/H;
+      st+='<g transform="translate('+(left?46:314)+" "+(p[1]+4)+')" class="jdec'+(f>.66?" day":"")+'">'+DEC[i%DEC.length]+"</g>";
+      st+='<g class="jst'+(done?" done":now?" now":"")+'">'+(now?'<circle cx="'+p[0]+'" cy="'+(p[1]-4)+'" r="34" class="jhalo"/>':"")+'<ellipse cx="'+p[0]+'" cy="'+(p[1]+22*sc)+'" rx="'+26*sc+'" ry="'+7*sc+'" class="jsh"/><g transform="translate('+p[0]+" "+p[1]+") scale("+sc+')"><path d="M-21 22V-3C-21 -17 -8 -20 0 -31C8 -20 21 -17 21 -3V22Z" class="jarch"/><path d="M-14 22V-1C-14 -11 -6 -14 0 -21C6 -14 14 -11 14 -1V22Z" class="jdoor"/>'+(big?'<path d="M0 -31v-9M-3 -42a4 4 0 1 0 5 -4a3 3 0 1 1 -5 4" class="jfin"/>':"")+'<text y="12" text-anchor="middle" class="jn">'+(j+1)+"</text></g>"+
+        '<rect x="'+px+'" y="'+(p[1]-31)+'" width="'+pw+'" height="62" rx="12" class="jpl"/><text x="'+(px+12)+'" y="'+(p[1]-11)+'" class="jt1">Juz '+(j+1)+(now?", you are here":"")+'</text><text x="'+(px+12)+'" y="'+(p[1]+5)+'" class="jt2">'+esc(a0===a1?SN[a0]:SN[a0]+" to "+SN[a1])+'</text><text x="'+(px+12)+'" y="'+(p[1]+21)+'" class="jt3">'+(done?"Complete":jd[j]?(pc?pc+"% held, done ":"Done ")+fDY(jd[j]):pc+"% held")+(big?", "+(i+1)+" of 30":"")+"</text></g>"}
+    const py=YE+20,pal='<g transform="translate(180 '+py+')" class="jpal'+(cur>=n?" done":"")+'"><circle r="150" cy="40" class="jsun"/><path d="M-120 150V70h240v80zM-120 70l12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10" class="jw"/><path d="M-52 70V40C-52 4 -22 0 0 -34C22 0 52 4 52 40V70Z" class="jw"/><path d="M-108 70V44c0 -16 12 -18 20 -30c8 12 20 14 20 30v26zM68 70V44c0 -16 12 -18 20 -30c8 12 20 14 20 30v26z" class="jw"/><path d="M-146 150V10l8 -22 8 22v140zM130 150V10l8 -22 8 22v140z" class="jw"/><path d="M0 -34v-16M-88 14v-10M88 14v-10M-138 -12v-10M138 -12v-10" class="jfin"/><path d="M-5 -54a7 7 0 1 0 9 -7a5.500 5.500 0 1 1 -9 7" class="jfin"/><path d="M-20 150V112C-20 96 -8 94 0 82C8 94 20 96 20 112V150Z" class="jgate"/><text y="182" text-anchor="middle" class="jend1">The whole Quran</text><text y="202" text-anchor="middle" class="jend2">'+(sim.end?fDY(sim.end):cur>=n?"Complete":"")+"</text></g>";
+    h+='<h2 class="jh">Your journey</h2><p class="sub" style="margin-bottom:10px">From night to sunrise through the thirty juz, in the order of your plan. Scroll and the light travels the road with you.</p><div class="jr"><svg id="jsvg" viewBox="0 0 360 '+H+'" role="img" aria-label="Journey through the thirty juz. '+cur+' complete."><defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070A22"/><stop offset=".3" stop-color="#172466"/><stop offset=".52" stop-color="#4B3C8A"/><stop offset=".68" stop-color="#B8688A"/><stop offset=".8" stop-color="#EDA868"/><stop offset=".92" stop-color="#F8DD9C"/><stop offset="1" stop-color="#FFF4D2"/></linearGradient><linearGradient id="jgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E7AE"/><stop offset=".5" stop-color="#D9B04E"/><stop offset="1" stop-color="#A67C1E"/></linearGradient><radialGradient id="jorbg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFF1B8" stop-opacity=".95"/><stop offset="1" stop-color="#F2C860" stop-opacity="0"/></radialGradient><radialGradient id="jsung"><stop offset="0" stop-color="#FFFDF0" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><rect width="360" height="'+H+'" fill="url(#jsky)"/>'+sky+'<path d="M300 44a26 26 0 1 0 22 40a20 20 0 1 1 -22 -40" class="jmoon"/><text x="180" y="56" text-anchor="middle" class="jbeg">The journey begins</text>'+land+'<path d="'+road+'" class="jr0" transform="translate(0 8)"/><path d="'+road+'" class="jr2" id="jroad"/>'+(dn?'<path d="'+dn+'" class="jr3"/>':"")+'<path d="'+road+'" class="jr4"/>'+pal+st+'<circle id="jorb" r="26" fill="url(#jorbg)" cx="180" cy="96"/></svg></div>';JR={G:G,H:H,P:[[180,96]].concat(ord.map((x,i)=>pt(i)),[end])};setTimeout(jOrb,0)}
   return h}
 function cellHTML(p,t,pgf,mini){let k=0,f=0,s2=0,w=0;const n=pgEnd[p]-pgStart[p]+1;for(let i=pgStart[p];i<=pgEnd[p];i++){const v=C.st[i];if(v===1)k++;else if(v===2){if(diffD(t,C.dt[i])<=30)f++;else s2++}else if(v===3)w++}
   const c=k+f+s2,col=!c?"":f>=s2&&f>=k?"var(--gold)":s2>=k?"var(--accent)":"var(--known)",pc=Math.round(c/n*100);
@@ -933,6 +955,14 @@ function vSettings(){const st=S.settings,sec=ui.sec;let kv=0,kp=0;S.known.forEac
   if(sec==="demo")h+='<div class="gbody"><p class="sub">Loads a pretend month so you can see the charts filled in. Your own record is untouched.</p><button class="btn" data-act="demo">'+(DEMO?"Back to my own data":"Show sample data")+"</button></div>";
   h+="</div></div>";
   return h}
+/* the light on the journey road follows the middle of the screen */
+let JR=null;
+function jOrb(){const sv=$("jsvg"),o=$("jorb");if(!sv||!o||!JR)return;if(reduced()){o.style.display="none";return}const b=sv.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
+  const P=JR.P,c=JR.G*.55,ty=clamp(clamp((innerHeight*.5-b.top)/b.height,0,1)*JR.H,96,P[P.length-1][1]);let k=0;while(k<P.length-2&&P[k+1][1]<ty)k++;
+  const A=P[k],B=P[k+1],bz=(a,b2,c2,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b2+3*u*t*t*c2+t*t*t*d},c1=k===0?96+JR.G*.25:A[1]+c;let lo=0,hi=1;
+  for(let n=0;n<22;n++){const m=(lo+hi)/2;if(bz(A[1],c1,B[1]-c,B[1],m)<ty)lo=m;else hi=m}
+  o.setAttribute("cx",bz(A[0],A[0],B[0],B[0],lo).toFixed(1));o.setAttribute("cy",bz(A[1],c1,B[1]-c,B[1],lo).toFixed(1))}
+addEventListener("scroll",()=>{if(!jOrb.r)jOrb.r=requestAnimationFrame(()=>{jOrb.r=0;jOrb()})},{passive:true});
 /* ---------- sparkles and shine, driven by scrolling. Off when Reduce Motion is on ---------- */
 setTimeout(function(){if(reduced())return;const L=document.createElement("div");L.className="spk";L.setAttribute("aria-hidden","true");const P=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   for(let k=0;k<22;k++){const b=document.createElement("b"),sz=11+rnd()*15;b.style.width=b.style.height=sz.toFixed(1)+"px";if(k%4===3)b.className="dm";
