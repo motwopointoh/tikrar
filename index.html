@@ -629,6 +629,14 @@ function doneToday(){const t=today();return S.batches.filter(b=>b.d===t).sort(by
 function yDue(){const t=today();return S.batches.filter(b=>b.d<t&&b.y<5&&diffD(t,b.d)<=7).sort(byPos)}
 function connList(){const t=today();return S.batches.filter(b=>b.d<t&&diffD(t,b.d)<=30).sort(byPos)}
 function revPool(){const t=today(),o=[];for(let p=1;p<=NP;p++){for(let i=pgStart[p];i<=pgEnd[p];i++){if(C.st[i]===1||(C.st[i]===2&&diffD(t,C.dt[i])>30)){o.push(p);break}}}return o}
+/* which old pages fall on a given day: walks forward from today the way the daily rotation does, a rest day moving nothing */
+function revOn(ds,sim){if(!S.settings.cycle)return null;const t=today(),join=new Array(NP+1).fill("z");
+  for(let p=1;p<=NP;p++)for(let i=pgStart[p];i<=pgEnd[p];i++){if(C.st[i]===1){join[p]="";break}const d=sim.dt[i];if(d){const j=addD(d,31);if(j<join[p])join[p]=j}}
+  const far=diffD(ds,t)>1500;let ptr=S.rev.ptr,out=null;
+  for(let k=far?diffD(ds,t):0;k<=1500;k++){const d=addD(t,k);if(d>ds)break;const pool=[];for(let p=1;p<=NP;p++)if(join[p]<=d)pool.push(p);const n=Math.min(revN(pool.length),pool.length);
+    if(d===ds){if(k===0&&S.rev.date===t)return{done:true,n:S.rev.n,pages:[],pool:pool.length};const pages=[];if(!far&&pool.length)for(let i=0;i<n;i++)pages.push(pool[(ptr+i)%pool.length]);out={pages:pages.sort((a,b)=>a-b),n:n,pool:pool.length};break}
+    if(isRest(d)||(k===0&&S.rev.date===t)||!pool.length)continue;ptr=(ptr%pool.length+n)%pool.length}
+  return out}
 const revN=n=>S.settings.cycle?Math.ceil(n/S.settings.cycle):0;
 function revToday(){const pool=revPool(),n=revN(pool.length);if(!n)return{pool:pool,portion:[],done:false,off:!S.settings.cycle};
   if(S.rev.date===today())return{pool:pool,portion:[],done:true,n:S.rev.n};
@@ -775,7 +783,7 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
   if(open==="rev"){h+='<div class="panel">';
     if(rv.off)h+='<p class="sub">Switched off. Turn it back on in Settings by giving the cycle a number of days.</p>';
     else if(rv.done)h+='<p class="sub">Done for today. The rotation moves on tomorrow.</p>';
-    else if(rv.portion.length)h+="<p>Recite what you hold on pages <b class=\"num\">"+ranges(rv.portion)+'</b>.</p><p class="sub">'+rv.pool.length+" pages are in the rotation, all covered every "+S.settings.cycle+' days.</p><button class="btn pri tall" data-act="rev">Recited</button>';
+    else if(rv.portion.length)h+="<p>Recite what you hold on pages <b class=\"num\">"+ranges(rv.portion)+'</b>.</p><p class="sub">Chosen for you out of '+rv.pool.length+" old pages. You get through all of them every "+S.settings.cycle+' days.</p><button class="btn tall" data-act="revopen" style="margin-bottom:8px">Open in the mushaf</button><button class="btn pri tall" data-act="rev">Recited</button>';
     else h+='<p class="sub">What you already knew, and anything older than 30 days, rotates through here.</p>';
     h+="</div>"}
   h+="</div>";
@@ -802,8 +810,9 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
       if(!row.rest){let yp=[];if(ds===wd)yp=yDue();else{for(let k=ri-1;k>=0;k--)if(sim.rows[k].list.length){yp=sim.rows[k].list;break}if(!yp.length&&ri>0){let best="";S.batches.forEach(b=>{if(b.d<t&&b.d>best)best=b.d});if(best)yp=S.batches.filter(b=>b.d===best)}}
         if(yp.length)L.push("Yesterday ×5: "+yp.map(x=>rs(x.a,x.b)).join(", "));
         const all=S.batches.map(b=>b.d).concat(S.cur.map(()=>wd),sim.ch.map(c=>c.d)),c=all.filter(x=>x<ds&&diffD(ds,x)<=30).length;if(c)L.push("Connection: "+c+(c===1?" batch":" batches")+", once each");/* by that day, everything finished more than 30 days before it has joined the rotation */
-        let pl=0;for(let p=1;p<=NP;p++)for(let i=pgStart[p];i<=pgEnd[p];i++){const d=sim.dt[i];if(C.st[i]===1||(d&&d<ds&&diffD(ds,d)>30)){pl++;break}}
-        if(revN(pl))L.push("Older revision: "+revN(pl)+(revN(pl)===1?" page":" pages")+" that day, from "+nf(pl)+" in rotation")}}
+        const rv=revOn(ds,sim);if(rv&&rv.done)L.push("Older revision: done today, "+rv.n+(rv.n===1?" page":" pages"));
+        else if(rv&&rv.pages.length)L.push("Older revision: "+(rv.pages.length===1?"page ":"pages ")+ranges(rv.pages)+", out of "+nf(rv.pool)+" old pages");
+        else if(rv&&rv.n)L.push("Older revision: "+rv.n+(rv.n===1?" page":" pages")+", out of "+nf(rv.pool)+" old pages")}}
     h+='<section class="pdc"><span class="sub">'+head+"</span><b>"+main+"</b>"+(msBy[ds]||[]).map(x=>'<p class="msl">'+esc(x.label)+"</p>").join("")+(L.length?'<p class="sub">'+L.join("<br>")+"</p>":"")+"</section>"}
   return h}
 function cellHTML(p,t,pgf,mini){let k=0,f=0,s2=0,w=0;const n=pgEnd[p]-pgStart[p]+1;for(let i=pgStart[p];i<=pgEnd[p];i++){const v=C.st[i];if(v===1)k++;else if(v===2){if(diffD(t,C.dt[i])<=30)f++;else s2++}else if(v===3)w++}
@@ -957,6 +966,7 @@ function demoData(){const s=fresh(),lg={},t=today();s.settings.setup=true;s.sett
   s.cur.push({id:"dc",a:a,b:chunkEnd(a,.5,null),m:"n",l:3,t:1,mm:1,rec:3,rep:17,miss:2});s.updatedAt=1;return{S:s,LOG:lg}}
 function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="demo"){if(DEMO){S=REAL.S;LOG=REAL.LOG;REAL=null;DEMO=false}else{REAL={S:S,LOG:LOG};const d=demoData();S=d.S;LOG=d.LOG;DEMO=true}ui.sel=null;ui.form=null;ui.adding=false;render();return}
+  if(a==="revopen"){const rv=revToday(),pp=rv.portion.slice().sort((x,y)=>x-y);if(!pp.length)return;let e=0;while(e+1<pp.length&&pp[e+1]===pp[e]+1)e++;rdOpen(pp[0],null,[rS[pp[0]],rE[pp[e]]]);return}
   if(a==="mushaf"){/* always opens on the portion you are up to, with that portion tinted */
     let por=null;if(S.cur.length)por=[S.cur[0].a,S.cur[0].b];else{const nx=nextStart(C.st);if(nx>=0)por=[nx,chunkEnd(nx,S.settings.amount,C.st)]}
     let p=por?RP[por[0]]:0;if(!p){try{p=+localStorage.getItem("tikrar-lastpage")||1}catch(e){p=1}}rdOpen(p,null,por);return}
