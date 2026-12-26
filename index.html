@@ -415,37 +415,6 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 .pdc{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
 .pdc b{font-family:var(--display);font-size:19px;line-height:1.25}.pdc .sub{line-height:1.6;margin-top:4px}
 .jh{margin:30px 0 4px}
-.jr{border-radius:26px;overflow:hidden;border:1px solid var(--g2);box-shadow:0 14px 34px -18px var(--shade)}
-.jr svg{display:block;width:100%;height:auto}
-.jr path{stroke-linecap:round;stroke-linejoin:round}
-.jr0,.jr2,.jr3,.jr4{fill:none}
-.jr0{stroke:#000;stroke-opacity:.22;stroke-width:40}
-.jr2{stroke:rgba(255,255,255,.26);stroke-width:38}
-.jr3{stroke:url(#jgold);stroke-width:38}
-.jr4{stroke:rgba(255,255,255,.75);stroke-width:2;stroke-dasharray:8 12;stroke-linecap:butt}
-.jstar{fill:#fff}.jmoon{fill:#FBEFC4}
-.jbeg{font-size:13px;font-weight:600;fill:rgba(255,255,255,.75)}
-.jdec .s{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2}.jdec .f{fill:rgba(255,255,255,.3)}.jdec .glow{fill:#FFE9A8}
-.jdec.day .s{stroke:rgba(110,70,20,.5)}.jdec.day .f{fill:rgba(110,70,20,.4)}
-.jsh{fill:#000;fill-opacity:.25}
-.jarch{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.8);stroke-width:1.6}.jdoor{fill:rgba(10,14,40,.55)}
-.jn{font-family:var(--display);font-size:13px;font-weight:700;fill:#fff}
-.jst.done .jarch{fill:url(#jgold);stroke:#FFF3C4}.jst.done .jdoor{fill:rgba(60,40,6,.55)}
-.jst.now .jarch{fill:#fff;stroke:#fff}.jst.now .jdoor{fill:#1F3B8F}.jst.now .jn{fill:#fff}
-.jr .jfin{fill:none;stroke:#F2D27A;stroke-width:2}
-.jhalo{fill:none;stroke:#fff;stroke-width:2;opacity:.7}
-.jpl{fill:var(--surface);fill-opacity:.94;stroke:var(--line)}
-.jst.now .jpl{stroke:var(--g2);stroke-width:2;fill-opacity:1}
-.jt1{font-size:14.5px;font-weight:700;fill:var(--ink)}.jt2,.jt3{font-size:12px;fill:var(--muted)}
-.jst.done .jt3{fill:var(--good)}
-.jt0{font-size:12.5px;font-weight:600;fill:var(--gold)}
-.jmed circle{fill:var(--surface);stroke:var(--g2);stroke-width:1.5}.jmed g *{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.jst.done .jmed>circle{fill:url(#jgold)}.jst.done .jmed g *{stroke:#3A2A08}
-.jsun{fill:url(#jsung)}
-.jr .jw{fill:#FFF8E2;stroke:#C9A04A;stroke-width:1.6}.jpal.done .jw{fill:url(#jgold)}
-.jr .jgate{fill:#7A5A1A}
-.jend1{font-family:var(--display);font-size:19px;font-weight:700;fill:#3A2A08}.jend2{font-size:13px;fill:#5A4514}
-@media (prefers-reduced-motion:no-preference){.jhalo{animation:jha 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
-@keyframes jtw{50%{opacity:.15}}@keyframes jha{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.25);opacity:0}}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
 .dhead+.meter{margin:0 0 12px}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -466,7 +435,6 @@ svg text.mr{font-family:var(--display);font-size:17px;font-weight:700;fill:var(-
 body{background:var(--bg)}
 .dash,.dk,.card,.day,.group,.cal,.pdc,.tt{border-color:var(--line);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 28px -14px var(--shade)}
 .dash{position:relative;border-color:var(--g2);background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 90%,var(--g1)))}
-.dash::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--g2) 45%,transparent);border-radius:15px;pointer-events:none}
 .btn.pri{background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));border-color:var(--g3);color:var(--on-gold);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 18px -10px var(--g3)}
 .chip.on{background:linear-gradient(180deg,var(--g1),var(--g2));border-color:var(--g3);color:var(--on-gold)}
 .brand .ar,.title{background:linear-gradient(180deg,var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -486,18 +454,25 @@ p,li,.sub,.lede,.banner span,.tt span,.dk b,.dk span,.pdc b,.btn,label,.field,.m
 h1,h2,h3,.dwhere h2,.dk b,.pdc b,.tt b,.btn{text-wrap:balance}
 .dstats span,.wd,.calg span{white-space:nowrap}
 /* portion slider */
-.pv{font-family:var(--display);font-size:22px;line-height:1.2}
+.rngt{position:relative;height:24px;margin:6px 0 2px}
+.rngt button{position:absolute;left:calc(13px + (100% - 26px)*var(--i)/4);transform:translateX(-50%);border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer;transition:color .2s}
+.rngt button:first-child{left:0;transform:none}.rngt button:last-child{left:auto;right:0;transform:none}
+.rngt button.on{color:var(--ink);font-weight:700}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
-.rng::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--g2) var(--p),var(--cell) var(--p));box-shadow:inset 0 0 0 1px var(--line)}
-.rng::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--g2) var(--p),var(--cell) var(--p))}
-.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;border:2px solid var(--surface);background:radial-gradient(circle at 35% 30%,#fff,var(--g1) 35%,var(--g2) 70%,var(--g3));box-shadow:0 3px 10px -2px var(--g3)}
-.rng::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);background:radial-gradient(circle at 35% 30%,#fff,var(--g1) 35%,var(--g2) 70%,var(--g3))}
-.rng:focus{outline:none}.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}
+.rng::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--g2) var(--p),var(--cell) var(--p))}
+.rng::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--g2) var(--p),var(--cell) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;border:0;background:var(--g2)}
+.rng::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:var(--g2)}
+.rng:focus{outline:none}
 .lede{text-wrap:balance}.lede b{white-space:nowrap}
-.rngl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-6px}
 
 
 
+
+/* minimal: no shape carries an outline in a different colour from its fill */
+.dash,.dk,.card,.day,.group,.cal,.pdc,.tt,.banner,.btn,.btn.pri,.chip,.chip.on,.tile,.tabs{border-color:transparent}
+.btn:not(.pri):not(.ghost){background:var(--cell)}
+.cd.now{box-shadow:none;background:var(--cell)}
 </style>
 </head>
 <body>
@@ -687,7 +662,7 @@ function stats(){const t=today();let cov=0,done=0,known=0,pe=0,mad=0,v30=0;const
   return{cov:cov,done:done,known:known,pe:pe,mad:mad,v30:v30,th:th,su:su,pg:pg,jz:jz,jd:jd,sd:sd,longest:longest,reps:reps,saj:SAJI.filter(i=>C.st[i]===1||C.st[i]===2).length,avg:dk.length?dk.reduce((x,k)=>x+days[k],0)/dk.length:0}}
 
 /* ---------- views ---------- */
-const AMT_L={0:"One verse",0.25:"A quarter page",0.5:"Half a page",1:"A whole page",2:"Two pages"};
+const AMT_T=["1 verse","¼ page","½ page","1 page","2 pages"],AMT_L={0:"One verse",0.25:"A quarter page",0.5:"Half a page",1:"A whole page",2:"Two pages"};
 function surahOpts(sel){let h="";for(let i=0;i<NS;i++)h+="<option value="+i+(i===sel?" selected":"")+">"+(i+1)+". "+esc(SN[i])+"</option>";return h}
 function pick(id,label,i,key){return'<div class="field"><span id="'+id+'-l">'+label+'</span><div class="pick"><select id="'+id+'-s" aria-labelledby="'+id+'-l" data-pick="'+key+'" data-part="s">'+surahOpts(AS[i])+'</select><input id="'+id+'-a" type="number" min="1" max="'+AY[AS[i]]+'" value="'+ayN(i)+'" aria-label="'+label+' verse number" data-pick="'+key+'" data-part="a"></div></div>'}
 function beadRing(n,on,pop){const R=98,c=120,r=n>30?6.6:8.5;let h='<svg viewBox="0 0 240 240" class="ring" aria-hidden="true">';
@@ -799,16 +774,13 @@ function vToday(){const t=today(),dn=doneToday(),due=yDue(),cn=connList(),rv=rev
     h+="</div>"}
   h+="</div>";
   return h}
-/* one well-known thing from each juz, and a small emblem for it */
-const JUZ_T=["The Opening, and Adam","The qibla turns to the Kaaba","Ayat al-Kursi","The rope of Allah","Stand firm for justice","The religion perfected","The table from heaven","The Heights","Musa and the staff","The two in the cave","Surah Yunus","The ark, and Yusuf\'s dream","The thunder glorifies","The bee","The night journey","Maryam and the palm","The call to Hajj","The verse of light","Sulayman and the ant","The spider\'s house","Luqman\'s counsel","The gardens of Saba","Yunus and the great fish","Never despair of mercy","A blessed night","The clear victory","The star and the moon","The Friday prayer","The pen","Peace until the dawn"];
-const JUZ_I=["M-9 -5q5 -3 9 0q4 -3 9 0v11q-5 -3 -9 0q-4 -3 -9 0zM0 -5v11","M-7 -6h14v13h-14zM-7 -2h14","M0 -9l2.500 6.500 6.500 2.500-6.500 2.500-2.500 6.500-2.500-6.500-6.500-2.500 6.500-2.500z","M-8 5q4 -12 8 -6t8 -6M-8 9q4 -12 8 -6t8 -6","M0 -8v16M-8 -5h16M-8 -5l-3 7h6zM8 -5l-3 7h6zM-4 8h8",'<circle r="4.500"/><path d="M0 -9v2M0 7v2M-9 0h2M7 0h2M-6.400 -6.400l1.400 1.400M5 5l1.400 1.400M-6.400 6.400l1.400 -1.400M5 -5l1.400 -1.400"/>',"M-9 -2h18M-7 -2v10M7 -2v10M-4 -2q4 -8 8 0","M-9 7l6 -13 4 7 3 -4 5 10z","M-3 9l6 -16q1 -3 -2 -3q-3 0 -3 3","M-9 8q0 -16 9 -16t9 16zM-3 8q0 -7 3 -7t3 7","M-9 3h18l-3 5h-12zM0 3v-11l6 8h-6","M-9 1q9 8 18 0zM-5 1v-5h10v5M-9 8q2.200 -2 4.500 0t4.500 0 4.500 0 4.500 0","M2 -9l-7 10h5l-2 8 7 -10h-5z","M0 -8l6.500 3.800v7.600l-6.500 3.800-6.500-3.800v-7.600zM0 -3.500l2.800 1.600v3.200l-2.800 1.600-2.800-1.600v-3.200z","M3 -8a8 8 0 1 0 5 12a6.500 6.500 0 1 1 -5 -12","M0 9q-1 -9 1 -14M1 -5q-7 -4 -9 1M1 -5q-4 -6 -8 -4M1 -5q0 -5 3 -4M1 -5q6 -4 8 1M1 -5q5 0 6 5",'<circle r="9"/><path d="M-4 -4h8v8h-8zM-4 -1.500h8"/>',"M-4 -2q4 -7 8 0v6q-4 4 -8 0zM0 -9v3M-3 9h6M0 -1v4",'<circle cx="-6" r="2.500"/><circle r="2"/><circle cx="5.500" r="3"/><path d="M-1.500 -2l-2 -5M1.500 -2l2 -5M-1.500 2l-2 5M1.500 2l2 5"/>',"M0 -9v18M-9 0h18M-6.500 -6.500l13 13M-6.500 6.500l13 -13M0 -5l3.500 1.500 1.500 3.500-1.500 3.500-3.500 1.500-3.500-1.500-1.500-3.500 1.500-3.500z","M-6 -8h9q3 0 3 3v10q0 3 -3 3h-9zM-3 -3h6M-3 1h6M-3 5h3",'<circle cx="-5" cy="-2" r="4"/><circle cx="5" cy="-4" r="4.500"/><path d="M-5 2v7M5 .5v8.500M-9 9h18"/>',"M-9 0q6 -7 12 0q-6 7 -12 0zM3 0l6 -5v10z","M-6 1a4 4 0 0 1 1 -8a5 5 0 0 1 9 1a3.500 3.500 0 0 1 1 7zM-4 4l-1 4M0 4l-1 4M4 4l-1 4","M0 -8a8 8 0 1 0 7 12a6.500 6.500 0 1 1 -7 -12M5 -6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z",'<circle cx="-4" cy="-4" r="3.500"/><path d="M-1.500 -1.500l9 9M4.500 4.500l2.500 -2.500M7 7l2 -2"/>',"M0 -9l2.600 6 6.400 .5-4.900 4.200 1.500 6.300-5.600-3.400-5.600 3.400 1.500-6.300-4.900-4.200 6.400-.5z","M-7 9v-7q0 -7 7 -10q7 3 7 10v7zM0 -8v-2M-9 9h18","M6 -9l3 3-11 11-4 1 1 -4zM-9 9h8","M0 -9v4M-5.500 -7l2 3.500M5.500 -7l-2 3.500M-8 6a8 8 0 0 1 16 0zM-9 6h18"];
 /* the plan as a thread of beads: one bead a day for two weeks, then a star at each milestone */
 const AMT_S={0:"One verse",0.25:"Quarter page",0.5:"Half page",1:"One page",2:"Two pages"};
 function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=revPool().length,s=stats(),amt=S.settings.amount,wd=workDay(t);
   const part=(o,d)=>new Intl.DateTimeFormat("en-AU",o).format(pd(d)),rowBy={};sim.rows.forEach((r,i)=>{rowBy[r.d]=i});
   const doneBy={};S.batches.forEach(b=>{(doneBy[b.d]=doneBy[b.d]||[]).push(b)});const msBy={};ms.forEach(m=>{(msBy[m.d]=msBy[m.d]||[]).push(m)});
   let h='<h1 class="title">Plan</h1><p class="lede">'+(sim.end?"At "+AMT_L[amt].toLowerCase()+" a session, you finish on <b>"+fDY(sim.end)+"</b>.":S.cur.length?"Your last batch is in progress.":"Every verse in your plan is complete.")+"</p>";
-  h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><b class="pv" id="pl-v">'+AMT_L[amt]+'</b><input class="rng" id="pl-r" type="range" min="0" max="'+(AMTS.length-1)+'" step="1" value="'+Math.max(0,AMTS.indexOf(amt))+'" aria-labelledby="pl-l" aria-valuetext="'+AMT_L[amt]+'" style="--p:'+(100*Math.max(0,AMTS.indexOf(amt))/(AMTS.length-1))+'%"><div class="rngl" aria-hidden="true"><span>One verse</span><span>Two pages</span></div><p class="sub">Slide it and every date below moves with it. '+nf(sim.left)+' verses to go. <a href="#settings">Rest days and starting point</a></p></div>';
+  {const ai=Math.max(0,AMTS.indexOf(amt));h+='<div class="pset"><span class="sub" id="pl-l">Portion per session</span><div class="rngt">'+AMTS.map((v,i)=>'<button type="button" class="'+(i===ai?"on":"")+'" data-act="pamt" data-v="'+v+'" style="--i:'+i+'">'+AMT_T[i]+"</button>").join("")+'</div><input class="rng" id="pl-r" type="range" min="0" max="'+(AMTS.length-1)*100+'" step="1" value="'+ai*100+'" aria-labelledby="pl-l" aria-valuetext="'+AMT_L[amt]+'" style="--p:'+(100*ai/(AMTS.length-1))+'%"><p class="sub">Slide it and every date below moves with it. '+nf(sim.left)+' verses to go. <a href="#settings">Rest days and starting point</a></p></div>'}
   /* the month: a dot on each day with new memorisation, a star on each milestone. Tap a day to see what falls on it */
   const off=ui.pm|0,base=pd(t.slice(0,8)+"01"),first=new Date(base.getFullYear(),base.getMonth()+off,1),y=first.getFullYear(),m=first.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,iso=d=>y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),sel=ui.pd||t;
   h+='<section class="cal"><div class="calh"><button class="btn" data-act="pm" data-v="-1" aria-label="Previous month">‹</button><b>'+new Intl.DateTimeFormat("en-AU",{month:"long",year:"numeric"}).format(first)+'</b><button class="btn" data-act="pm" data-v="1" aria-label="Next month">›</button></div><div class="calg" aria-hidden="true">'+["M","T","W","T","F","S","S"].map(x=>"<span>"+x+"</span>").join("")+'</div><div class="calg">';
@@ -827,29 +799,6 @@ function vPlan(){const t=today(),sim=simulate(),ms=milestones(sim,true),pool=rev
         let pl=0;for(let p=1;p<=NP;p++)for(let i=pgStart[p];i<=pgEnd[p];i++){const d=sim.dt[i];if(C.st[i]===1||(d&&d<ds&&diffD(ds,d)>30)){pl++;break}}
         if(revN(pl))L.push("Older revision: "+revN(pl)+(revN(pl)===1?" page":" pages")+" that day, from "+nf(pl)+" in rotation")}}
     h+='<section class="pdc"><span class="sub">'+head+"</span><b>"+main+"</b>"+(msBy[ds]||[]).map(x=>'<p class="msl">'+esc(x.label)+"</p>").join("")+(L.length?'<p class="sub">'+L.join("<br>")+"</p>":"")+"</section>"}
-  /* the journey: a road through the thirty juz in the order of your plan */
-  {const pos=new Array(30).fill(1e9);for(let k=0;k<N;k++){const j=pageJz[AP[ORD[k]]];if(pos[j]>k)pos[j]=k}const jd={};ms.forEach(x=>{const q=/^Complete Juz (\d+)$/.exec(x.label);if(q)jd[q[1]-1]=x.d});
-    const ord=[];for(let j=0;j<30;j++)ord.push(j);ord.sort((a,b)=>{const da=s.jz[a]>=.999&&!jd[a],db=s.jz[b]>=.999&&!jd[b];return da!==db?(da?-1:1):pos[a]-pos[b]});
-    /* a night journey that ends at the palace at sunrise: the sky, the land and the landmarks change all the way down */
-    let sd=91+S.settings.start;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,n=ord.length,PT=[];let yy=190,side=0;
-    /* each gate lands at a different spot and distance, and the road swerves on its way between them */
-    for(let i=0;i<n;i++){if(i&&rnd()<.6)side=1-side;PT.push([side?206+rnd()*88:66+rnd()*88,yy]);yy+=128+rnd()*66}
-    const YE=yy-30,H=YE+250,pt=i=>PT[i],SG=[],SL=PT.map(p=>(rnd()*2-1)*Math.min(1.15,Math.min(p[0]-30,330-p[0])/78)),
-      /* the road leaves each gate in the same direction it arrived, so there is never a corner */
-      seg=(a,b,sa,sb)=>{const g=b[1]-a[1],q=[a[0],a[1],a[0]+sa*g*.4,a[1]+g*.4,b[0]-sb*g*.4,b[1]-g*.4,b[0],b[1]];SG.push(q);return"C"+q.slice(2).map(v=>v.toFixed(1)).join(" ")};
-    let cur=ord.findIndex(j=>!(s.jz[j]>=.999&&!jd[j]));if(cur<0)cur=n;const end=[180,YE];
-    let road="M180 96"+seg([180,96],pt(0),0,SL[0]),dn=cur>0?road:"";
-    for(let i=0;i<n;i++){const d=seg(pt(i),i<n-1?pt(i+1):end,SL[i],i<n-1?SL[i+1]:0);road+=d;if(i<cur-1||cur>=n)dn+=d}
-    let sky="",land="",st="";
-    for(let k=0;k<90;k++){const fy=Math.pow(rnd(),1.6)*.6,x=8+rnd()*344,y=14+fy*H,rr=.6+rnd()*1.5;sky+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(2)+'" class="jstar'+(k%5===0?" tw":"")+'" style="--w:'+(-rnd()*5).toFixed(2)+"s;opacity:"+(1-fy*1.4).toFixed(2)+'"/>'}
-    [.16,.3,.44,.57,.68,.78,.87].forEach((f,k)=>{const y=f*H,a=30+rnd()*30,b=60+rnd()*60;land+='<path d="M0 '+y+"q"+b+" -"+a+" "+(2*b)+" 0t"+(360-2*b)+" 0V"+(y+260)+'H0Z" class="jhill" style="fill:'+(f<.5?"rgba(160,180,255,.07)":f<.7?"rgba(255,190,150,.13)":"rgba(255,236,180,.3)")+'"/>'});
-    const DEC=['<path d="M0 18V-14M-7 -14h14l-3 -9h-8zM-4 -23q4 -8 8 0" class="s"/><circle cy="-17" r="3.4" class="glow"/>','<path d="M0 20q-3 -20 2 -34" class="s"/><path d="M2 -14q-16 -10 -22 2M2 -14q-10 -16 -20 -12M2 -14q0 -16 -6 -22M2 -14q10 -14 20 -10M2 -14q16 -8 20 4"class="s"/>','<path d="M0 -30q9 14 7 34q-7 12 -14 0q-2 -20 7 -34z" class="f"/><path d="M0 16v8" class="s"/>','<path d="M-14 20V2q0 -16 14 -22q14 6 14 22v18M-8 20V6q0 -8 8 -12q8 4 8 12v14M0 -20v-8" class="s"/>','<path d="M-16 16h32l-4 6h-24zM0 16V0M0 0q-10 -10 -12 4M0 0q10 -10 12 4M0 0q-4 -12 0 -16q4 4 0 16" class="s"/>'];
-    for(let i=0;i<n;i++){const j=ord[i],p=pt(i),done=i<cur,now=i===cur,left=p[0]<180,nx=i<n-1?pt(i+1):end,big=(i+1)%5===0,sc=big?1.3:1,a0=AS[pgStart[JZ[j]]],a1=AS[pgEnd[jzEnd(j)]],pc=Math.floor(s.jz[j]*100+1e-6),px=left?p[0]+34:10,pw=left?350-px:p[0]-34-10,f=p[1]/H;
-      if(nx[1]-p[1]>128)st+='<g transform="translate('+((p[0]+nx[0])/2<180?300:60)+" "+((p[1]+nx[1])/2+4)+')" class="jdec'+(f>.66?" day":"")+'">'+DEC[i%DEC.length]+"</g>";
-      st+='<g class="jst'+(done?" done":now?" now":"")+'">'+(now?'<circle cx="'+p[0]+'" cy="'+(p[1]-4)+'" r="34" class="jhalo"/>':"")+'<ellipse cx="'+p[0]+'" cy="'+(p[1]+22*sc)+'" rx="'+26*sc+'" ry="'+7*sc+'" class="jsh"/><g transform="translate('+p[0]+" "+p[1]+") scale("+sc+')"><path d="M-21 22V-3C-21 -17 -8 -20 0 -31C8 -20 21 -17 21 -3V22Z" class="jarch"/><path d="M-14 22V-1C-14 -11 -6 -14 0 -21C6 -14 14 -11 14 -1V22Z" class="jdoor"/>'+(big?'<path d="M0 -31v-9M-3 -42a4 4 0 1 0 5 -4a3 3 0 1 1 -5 4" class="jfin"/>':"")+'<text y="12" text-anchor="middle" class="jn">'+(j+1)+"</text></g>"+
-        '<rect x="'+px+'" y="'+(p[1]-39)+'" width="'+pw+'" height="78" rx="12" class="jpl"/><g transform="translate('+(px+pw-22)+" "+(p[1]-39)+')" class="jmed"><circle r="16"/><g>'+(JUZ_I[j].charAt(0)==="<"?JUZ_I[j]:'<path d="'+JUZ_I[j]+'"/>')+'</g></g><text x="'+(px+12)+'" y="'+(p[1]-18)+'" class="jt1">Juz '+(j+1)+(now?", you are here":"")+'</text><text x="'+(px+12)+'" y="'+(p[1]-1)+'" class="jt0">'+JUZ_T[j]+'</text><text x="'+(px+12)+'" y="'+(p[1]+15)+'" class="jt2">'+esc(a0===a1?SN[a0]:SN[a0]+" to "+SN[a1])+'</text><text x="'+(px+12)+'" y="'+(p[1]+31)+'" class="jt3">'+(done?"Complete":jd[j]?(pc?pc+"% held, done ":"Done ")+fDY(jd[j]):pc+"% held")+"</text></g>"}
-    const py=YE+20,pal='<g transform="translate(180 '+py+')" class="jpal'+(cur>=n?" done":"")+'"><circle r="150" cy="40" class="jsun"/><path d="M-120 150V70h240v80zM-120 70l12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10 12 -10 12 10" class="jw"/><path d="M-52 70V40C-52 4 -22 0 0 -34C22 0 52 4 52 40V70Z" class="jw"/><path d="M-108 70V44c0 -16 12 -18 20 -30c8 12 20 14 20 30v26zM68 70V44c0 -16 12 -18 20 -30c8 12 20 14 20 30v26z" class="jw"/><path d="M-146 150V10l8 -22 8 22v140zM130 150V10l8 -22 8 22v140z" class="jw"/><path d="M0 -34v-16M-88 14v-10M88 14v-10M-138 -12v-10M138 -12v-10" class="jfin"/><path d="M-5 -54a7 7 0 1 0 9 -7a5.500 5.500 0 1 1 -9 7" class="jfin"/><path d="M-20 150V112C-20 96 -8 94 0 82C8 94 20 96 20 112V150Z" class="jgate"/><text y="182" text-anchor="middle" class="jend1">The whole Quran</text><text y="202" text-anchor="middle" class="jend2">'+(sim.end?fDY(sim.end):cur>=n?"Complete":"")+"</text></g>";
-    h+='<h2 class="jh">Your journey</h2><p class="sub" style="margin-bottom:10px">From night to sunrise through the thirty juz, in the order of your plan.</p><div class="jr"><svg id="jsvg" viewBox="0 0 360 '+H+'" role="img" aria-label="Journey through the thirty juz. '+cur+' complete."><defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070A22"/><stop offset=".3" stop-color="#172466"/><stop offset=".52" stop-color="#4B3C8A"/><stop offset=".68" stop-color="#B8688A"/><stop offset=".8" stop-color="#EDA868"/><stop offset=".92" stop-color="#F8DD9C"/><stop offset="1" stop-color="#FFF4D2"/></linearGradient><linearGradient id="jgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E7AE"/><stop offset=".5" stop-color="#D9B04E"/><stop offset="1" stop-color="#A67C1E"/></linearGradient><radialGradient id="jorbg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFF1B8" stop-opacity=".95"/><stop offset="1" stop-color="#F2C860" stop-opacity="0"/></radialGradient><radialGradient id="jsung"><stop offset="0" stop-color="#FFFDF0" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><rect width="360" height="'+H+'" fill="url(#jsky)"/>'+sky+'<path d="M300 44a26 26 0 1 0 22 40a20 20 0 1 1 -22 -40" class="jmoon"/><text x="180" y="56" text-anchor="middle" class="jbeg">The journey begins</text>'+land+'<path d="'+road+'" class="jr0" transform="translate(0 8)"/><path d="'+road+'" class="jr2" id="jroad"/>'+(dn?'<path d="'+dn+'" class="jr3"/>':"")+'<path d="'+road+'" class="jr4"/>'+pal+st+'</svg></div>'}
   return h}
 function cellHTML(p,t,pgf,mini){let k=0,f=0,s2=0,w=0;const n=pgEnd[p]-pgStart[p]+1;for(let i=pgStart[p];i<=pgEnd[p];i++){const v=C.st[i];if(v===1)k++;else if(v===2){if(diffD(t,C.dt[i])<=30)f++;else s2++}else if(v===3)w++}
   const c=k+f+s2,col=!c?"":f>=s2&&f>=k?"var(--gold)":s2>=k?"var(--accent)":"var(--known)",pc=Math.round(c/n*100);
@@ -1072,8 +1021,12 @@ function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   commit()}
 function pickVal(cur,part,val){let s=AS[cur],a=ayN(cur);if(part==="s"){s=clamp(val|0,0,NS-1);a=1}else a=clamp(val|0,1,AY[s]);return sOff[s]+a-1}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(el&&!el.disabled)act(el.dataset.act,el.dataset)});
-document.addEventListener("input",e=>{const el=e.target;if(el.id!=="pl-r")return;const v=AMTS[+el.value];el.style.setProperty("--p",100*el.value/(AMTS.length-1)+"%");const l=$("pl-v");if(l&&v!=null)l.textContent=AMT_L[v]});
-document.addEventListener("change",e=>{if(RENDERING)return;const el=e.target,dp=el.dataset.pick;if(el.id==="pl-r"){act("pamt",{v:AMTS[+el.value]});const n=$("pl-r");if(n)n.focus();return}
+/* the portion slider moves freely under the finger, then glides to the nearest stop */
+function rngShow(el){const k=clamp(Math.round(el.value/100),0,AMTS.length-1);el.style.setProperty("--p",el.value/(AMTS.length-1)+"%");el.setAttribute("aria-valuetext",AMT_L[AMTS[k]]);const t=el.parentNode.querySelectorAll(".rngt button");for(let i=0;i<t.length;i++)t[i].classList.toggle("on",i===k);return k}
+function rngSettle(el){const k=rngShow(el),a=+el.value,b=k*100,done=()=>{el.value=b;rngShow(el);if(AMTS[k]!==S.settings.amount){act("pamt",{v:AMTS[k]});const n=$("pl-r");if(n)n.focus()}};
+  if(reduced()||a===b){done();return}const t0=performance.now(),step=t=>{const u=Math.min(1,(t-t0)/260),e=1-Math.pow(1-u,3);el.value=a+(b-a)*e;rngShow(el);if(u<1&&el.isConnected)requestAnimationFrame(step);else done()};requestAnimationFrame(step)}
+document.addEventListener("input",e=>{if(e.target.id==="pl-r")rngShow(e.target)});
+document.addEventListener("change",e=>{if(RENDERING)return;const el=e.target,dp=el.dataset.pick;if(el.id==="pl-r"){rngSettle(el);return}
   if(el.id==="f-file"){const f=el.files&&el.files[0];if(f)f.text().then(x=>{$("f-imp").value=x;act("import",{})});return}
   if(el.dataset.sf&&ui.sf){ui.sf[el.dataset.sf]=+el.value|0;return}
   if(el.dataset.ui){ui[el.dataset.ui]=el.value;return}
