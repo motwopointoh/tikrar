@@ -306,7 +306,8 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .rpage.open .ml.mh{height:2.3em;margin:0 0 .7em}
 .rpage{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #reader{padding-bottom:0;padding-top:0}
-.rpage{padding-top:calc(10px + env(safe-area-inset-top))}
+.rpage{padding-top:calc(40px + env(safe-area-inset-top))}
+.rx{position:absolute;z-index:2;left:10px;top:calc(6px + env(safe-area-inset-top));width:32px;height:32px;border:0;border-radius:50%;background:var(--cell);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}
 #reader.nobar .rtop{transform:translateY(-102%);visibility:hidden}
 .rt{border:0;background:none;padding:4px 6px;border-radius:10px;cursor:pointer;color:var(--ink)}
 .rt b::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 0 .22em .45em;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg)}
@@ -367,8 +368,8 @@ ol.method{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px
 .mflow{font-family:var(--arabic);font-size:24px;line-height:2.1;text-align:justify;overflow:auto;height:100%}
 .mflow .mh{font-weight:700;text-align:center;border:1px solid var(--gold);border-radius:8px;background:var(--gold-soft);margin:6px 0}
 .mflow .mb{text-align:center}
-.rmsg{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;font-size:14px;color:var(--muted);text-align:center}
-.rmsg .rm{flex:1;min-width:0;padding-left:64px}
+.rmsg{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 12px;font-size:14px;color:var(--muted);text-align:center}
+.rmsg .rm{flex:1;min-width:0}.rmsg #r-play{flex:none;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rmsg #r-play[hidden]{display:none}
 .rmsg select{flex:none;width:64px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 6px;font-size:14px;font-weight:600;color:var(--ink)}
 .rmsg #r-now{color:var(--ink);font-weight:600}
 .rbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:8px 12px 12px}
@@ -1240,11 +1241,11 @@ function rgoClose(){const el=$("rgoto");if(el)el.hidden=true}
 function rdDock(on){clearTimeout(RD.hideT);RD.bar=on;$("reader").classList.toggle("nobar",!on);[$("rdock"),$("rtop")].forEach(d=>{if(d){if(on)d.removeAttribute("inert");else d.setAttribute("inert","")}})}
 const rdHideSoon=ms=>{clearTimeout(RD.hideT);RD.hideT=setTimeout(()=>{if(RD.playing&&!$("reader").hidden)rdDock(false)},ms)};
 function rdBar(){if(RD.msg&&RD.msg!==RD.said){rdDock(true);if(RD.playing)rdHideSoon(2600)}RD.said=RD.msg;
-  const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b)b.textContent=RD.playing?"Pause":(RD.ctx?"Play "+rl(r[0],r[1]):"Play this page");if(m)m.textContent=RD.msg;
+  const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b){b.hidden=!RD.playing&&!RD.ctx;b.textContent=RD.playing?"Pause":(RD.ctx?"Play "+rl(r[0],r[1]):"")}if(m)m.textContent=RD.msg;
   const t=$("r-now");if(t)t.textContent=RD.now>=0?SN[AS[RD.now]]+" "+ayN(RD.now):""}
 function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now);x.classList.toggle("hit",v===RD.hit)})}
 async function rdShow(){try{localStorage.setItem("tikrar-lastpage",RD.p)}catch(e){}const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]],turning=el.querySelector(".pc");/* a page mid-turn is kept while the reader is redrawn under it */
-  el.innerHTML='<div class="rtop" id="rtop"'+(RD.bar?"":" inert")+'><button class="btn" data-r="close">Close</button><button class="rt" data-r="goto" aria-label="Go to a surah, verse or page. Now on page '+p+'"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></button><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rdock" id="rdock"'+(RD.bar?"":" inert")+'><div class="rmsg"><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div><div class="rbar"><button class="btn rnav" data-r="next" aria-label="Next page"'+(p>=NP?" disabled":"")+'>‹ Next</button><button class="btn pri" id="r-play" data-r="play"></button><button class="btn rnav" data-r="prev" aria-label="Previous page"'+(p<=1?" disabled":"")+">Back ›</button></div></div>";if(turning)el.appendChild(turning);el.classList.toggle("nobar",!RD.bar);
+  el.innerHTML='<div class="rtop" id="rtop"'+(RD.bar?"":" inert")+'><button class="btn" data-r="close">Close</button><button class="rt" data-r="goto" aria-label="Go to a surah, verse or page. Now on page '+p+'"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></button><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><button class="rx" data-r="close" aria-label="Close the mushaf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rdock" id="rdock"'+(RD.bar?"":" inert")+'><div class="rmsg"><button class="btn pri" id="r-play" data-r="play" hidden></button><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div></div>';if(turning)el.appendChild(turning);el.classList.toggle("nobar",!RD.bar);
   rdBar();const x=await rdPaint($("rpage"),p,()=>my===RD.seq);if(my!==RD.seq)return;
   if(x==="plain")RD.msg="Showing plain text. The official page font could not load, so lines will not match the printed page.";
   rdBar();rdMark();
