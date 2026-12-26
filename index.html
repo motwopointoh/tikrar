@@ -476,6 +476,9 @@ h1,h2,h3,.dwhere h2,.dk b,.pdc b,.tt b,.btn{text-wrap:balance}
 .btn,.btn.pri,.chip,.chip.on,.rdock .btn.pri,.rgo .btn.pri,.rmenu .btn.pri{box-shadow:none}
 .btn.pri,.chip.on{background:var(--g2);color:var(--on-gold)}
 .cd.now{box-shadow:none;background:var(--cell)}
+/* a highlight covers a verse as one band, not word by word */
+.mw.inb,.mw.now,.mw.hit,.mw.hold{border-radius:0;box-shadow:calc(var(--g,0px)/2 + .6px) 0 0 var(--hl),calc(var(--g,0px)/-2 - .6px) 0 0 var(--hl)}
+.mw.inb,.mw.hit{--hl:var(--gold-soft)}.mw.hold{--hl:var(--accent-soft)}.mw.now{--hl:var(--accent);position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -954,7 +957,9 @@ function demoData(){const s=fresh(),lg={},t=today();s.settings.setup=true;s.sett
   s.cur.push({id:"dc",a:a,b:chunkEnd(a,.5,null),m:"n",l:3,t:1,mm:1,rec:3,rep:17,miss:2});s.updatedAt=1;return{S:s,LOG:lg}}
 function act(a,ds){const t=today(),id=ds.id||"",p=+ds.p||0;
   if(a==="demo"){if(DEMO){S=REAL.S;LOG=REAL.LOG;REAL=null;DEMO=false}else{REAL={S:S,LOG:LOG};const d=demoData();S=d.S;LOG=d.LOG;DEMO=true}ui.sel=null;ui.form=null;ui.adding=false;render();return}
-  if(a==="mushaf"){let p=0;try{p=+localStorage.getItem("tikrar-lastpage")||0}catch(e){}if(!(p>=1&&p<=NP)){const nx=nextStart(C.st);p=nx<0?1:RP[nx]}rdOpen(p,null);return}
+  if(a==="mushaf"){/* always opens on the portion you are up to, with that portion tinted */
+    let por=null;if(S.cur.length)por=[S.cur[0].a,S.cur[0].b];else{const nx=nextStart(C.st);if(nx>=0)por=[nx,chunkEnd(nx,S.settings.amount,C.st)]}
+    let p=por?RP[por[0]]:0;if(!p){try{p=+localStorage.getItem("tikrar-lastpage")||1}catch(e){p=1}}rdOpen(p,null,por);return}
   if(a==="retry"){connect();return}
   if(a==="pm"){ui.pm=clamp((ui.pm|0)+(+ds.v||0),-24,600);render();return}
   if(a==="pday"){ui.pd=id;render();return}
@@ -1102,7 +1107,7 @@ function rdHead(s,nm){return'<div class="ml mh" role="heading" aria-level="2" ar
 async function rdBasmala(){const[w,f]=await Promise.all([rdData(1),rdFont(1)]),b=w.filter(x=>x[1]===0&&!x[2]);
   return f?'<span style="font-family:'+f+'">'+b.map(x=>esc(x[0])).join("")+"</span>":esc(b.map(x=>x[3]).join(" "))}
 function rdRange(){return RD.ctx?[RD.ctx.a,RD.ctx.b]:[rS[RD.p],rE[RD.p]]}
-function rdOpen(p,ctx){const el=rdEl();RD.bar=true;RD.p=ctx?RP[ctx.a]:clamp(p|0,1,NP);RD.ctx=ctx||null;RD.heard=-1;RD.now=-1;RD.msg="";el.hidden=false;document.body.style.overflow="hidden";curlKill();rdShow()}
+function rdOpen(p,ctx,por){const el=rdEl();RD.bar=!!ctx;RD.por=por||null;RD.p=ctx?RP[ctx.a]:clamp(p|0,1,NP);RD.ctx=ctx||null;RD.heard=-1;RD.now=-1;RD.msg="";el.hidden=false;document.body.style.overflow="hidden";curlKill();rdShow()}
 function rdClose(){rgoClose();rdMenuClose();curlKill();rdStop();$("reader").hidden=true;document.body.style.overflow=""}
 /* ---------- page curl ----------
    The sheet being turned is folded along a line that follows the finger. Right of the line it lies flat; the part
@@ -1243,7 +1248,7 @@ const rdHideSoon=ms=>{clearTimeout(RD.hideT);RD.hideT=setTimeout(()=>{if(RD.play
 function rdBar(){if(RD.msg&&RD.msg!==RD.said){rdDock(true);if(RD.playing)rdHideSoon(2600)}RD.said=RD.msg;
   const r=rdRange(),b=$("r-play"),m=$("r-msg");if(b){b.hidden=!RD.playing&&!RD.ctx;b.textContent=RD.playing?"Pause":(RD.ctx?"Play "+rl(r[0],r[1]):"")}if(m)m.textContent=RD.msg;
   const t=$("r-now");if(t)t.textContent=RD.now>=0?SN[AS[RD.now]]+" "+ayN(RD.now):""}
-function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now);x.classList.toggle("hit",v===RD.hit)})}
+function rdMark(root){const r=RD.ctx?[RD.ctx.a,RD.ctx.b]:RD.por||null;(root||$("rpage")||document.createElement("i")).querySelectorAll(".mw").forEach(x=>{const v=+x.dataset.v;x.classList.toggle("inb",!!r&&v>=r[0]&&v<=r[1]);x.classList.toggle("now",v===RD.now);x.classList.toggle("hit",v===RD.hit)})}
 async function rdShow(){try{localStorage.setItem("tikrar-lastpage",RD.p)}catch(e){}const el=rdEl(),p=RD.p,my=++RD.seq,s0=AS[rS[p]],turning=el.querySelector(".pc");/* a page mid-turn is kept while the reader is redrawn under it */
   el.innerHTML='<div class="rtop" id="rtop"'+(RD.bar?"":" inert")+'><button class="btn" data-r="close">Close</button><button class="rt" data-r="goto" aria-label="Go to a surah, verse or page. Now on page '+p+'"><b class="num">Page '+p+"</b><span>"+esc(SN[s0])+", Juz "+(pageJz[p]+1)+'</span></button><select id="r-ed" aria-label="Reciter">'+RECITERS.map(x=>'<option value="'+x[0]+'"'+(x[0]===RD.ed?" selected":"")+">"+x[1]+"</option>").join("")+'</select></div><button class="rx" data-r="close" aria-label="Close the mushaf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="rpage" id="rpage" dir="rtl" lang="ar"><p class="rload" dir="ltr">Loading page '+p+'…</p></div><div class="rdock" id="rdock"'+(RD.bar?"":" inert")+'><div class="rmsg"><button class="btn pri" id="r-play" data-r="play" hidden></button><span class="rm"><span id="r-now"></span> <span id="r-msg" role="status"></span></span><select id="r-sp" aria-label="Audio speed">'+SPEEDS.map(x=>'<option value="'+x+'"'+(x===RD.sp?" selected":"")+">×"+x+"</option>").join("")+'</select></div></div>';if(turning)el.appendChild(turning);el.classList.toggle("nobar",!RD.bar);
   rdBar();const x=await rdPaint($("rpage"),p,()=>my===RD.seq);if(my!==RD.seq)return;
@@ -1270,7 +1275,9 @@ async function rdPaint(pg,p,alive){let words,font="",bsm="",nm="";
   let mx=0;const mis=[...pg.querySelectorAll(".ml.g .mi")],ws=mis.map(x=>{const w=x.offsetWidth;if(w>mx)mx=w;return w});
   if(mx>0){const cs=getComputedStyle(pg),aw=pg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
     const fs=Math.max(10,Math.min(40*aw/mx*.985,ah/(N*(p<=2?2.4:1.78)+pg.querySelectorAll(".mh").length*.6)));pg.style.fontSize=fs.toFixed(2)+"px";/* full lines run edge to edge; the short last lines of a surah, and pages 1 and 2, are centred as printed */
-    const full=ws.slice().sort((a,b)=>a-b)[ws.length>>1];mis.forEach((x,i)=>{x.classList.add(p>2&&ws[i]/full>.9?"mj":"mc")})}
+    const full=ws.slice().sort((a,b)=>a-b)[ws.length>>1];mis.forEach((x,i)=>{x.classList.add(p>2&&ws[i]/full>.9?"mj":"mc")});
+    /* how far apart the words of each full line sit, so a highlight can run unbroken along a verse */
+    mis.forEach(x=>{const n=x.children.length;if(!x.classList.contains("mj")||n<2){x.style.setProperty("--g","0px");return}let w=0;for(const c of x.children)w+=c.getBoundingClientRect().width;x.style.setProperty("--g",Math.max(0,(x.getBoundingClientRect().width-w)/(n-1)).toFixed(2)+"px")})}
   return"page"}
 function rdUrl(i){return RD.alt?"https://verses.quran.foundation/Alafasy/mp3/"+String(AS[i]+1).padStart(3,"0")+String(ayN(i)).padStart(3,"0")+".mp3":"https://cdn.islamic.network/quran/audio/128/"+RD.ed+"/"+(i+1)+".mp3"}
 function rdAudio(){if(RD.audio)return RD.audio;const a=new Audio();a.preload="auto";a.defaultPlaybackRate=RD.sp;
